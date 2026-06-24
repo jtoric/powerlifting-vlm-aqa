@@ -1,0 +1,37 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "Upright start and finish with knees locked.",
+      "Continuous ascent without downward movement."
+    ],
+    "issues": [
+      "No thigh support observed during the lift."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "passed_criteria": [
+      "Upright start and finish with knees locked.",
+      "Continuous ascent without downward movement"
+    ],
+    "failed_criteria": [
+      "No thigh support observed during the lift."
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "Foot steps",
+    "Assistance",
+    "Whole-bar downward movement",
+    "Deliberate contact with uprights"
+  ],
+  "summary": "The video shows a lifter performing a deadlift. The exercise technique appears to be generally correct, but the thigh support during the lift is not observed."
+}

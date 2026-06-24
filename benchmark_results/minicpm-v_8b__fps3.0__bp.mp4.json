@@ -1,0 +1,34 @@
+{
+  "exercise": {
+    "label": "bench_press",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "Lifter maintains a flat back on the bench.",
+      "Bar is pressed from chest level to shoulder height."
+    ],
+    "issues": [
+      "No clear evidence of locked elbow start or finish.",
+      "Possible heave/sink motion during press"
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "passed_criteria": [],
+    "failed_criteria": [
+      "Head, shoulders, and buttocks remain on the bench.",
+      "Bar touches chest or abdominal area."
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "No referee commands visible",
+    "No audio cues provided"
+  ],
+  "summary": "The video depicts a lifter performing a bench press exercise. The technique assessment indicates uncertainty due to lack of clear evidence for locked elbow start or finish, and possible heave/sink motion during the press."
+}

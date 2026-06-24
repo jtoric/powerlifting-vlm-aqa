@@ -1,0 +1,37 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "Controlled re-rack"
+    ],
+    "issues": [
+      "No thigh support",
+      "Foot steps visible during descent or ascent",
+      "Bar not held motionless at finish"
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "passed_criteria": [
+      "Controlled return with both hands"
+    ],
+    "failed_criteria": [
+      "No thigh support",
+      "Foot steps visible during descent or ascent",
+      "Bar not held motionless at finish"
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "Hidden referee commands and measurements are unverifiable.",
+    "Audio-dependent cues such as the Down command cannot be confirmed without clear evidence."
+  ],
+  "summary": "The video depicts a lifter performing a deadlift. The technique assessment indicates uncertainty due to visible issues like lack of thigh support, foot steps during descent or ascent, and not holding the bar motionless at finish. Under IPF competition validity rules for March 1, 2026, it is uncertain whether this lift meets all criteria."
+}

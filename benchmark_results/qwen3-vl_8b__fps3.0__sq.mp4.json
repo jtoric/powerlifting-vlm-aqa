@@ -1,0 +1,40 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.95,
+    "strengths": [
+      "Upright locked-knee start and finish visible in frames 1 and 5",
+      "One descent observed (frames 2-4)",
+      "Hip joint below top of knees during descent (frames 2-4)"
+    ],
+    "issues": []
+  },
+  "ipf_assessment": {
+    "verdict": "valid",
+    "confidence": 0.98,
+    "passed_criteria": [
+      "Upright locked-knee start and finish",
+      "One descent",
+      "Hip joint below top of knees during descent",
+      "No double bounce or downward movement during ascent (smooth ascent from frame 3 to 5)",
+      "No foot steps (feet stationary on ground)",
+      "No assistance (lifter alone)",
+      "No supportive elbow/arm contact with legs (arms holding bar, not touching legs)",
+      "Controlled re-rack (bar returned to start position in frame 5)"
+    ],
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "Bar path and exact depth beyond visible frames",
+      "Exact knee angle during descent (only visible as hip below knees)"
+    ]
+  },
+  "visibility_limitations": [
+    "Camera angle does not show full body for foot placement or bar path details"
+  ],
+  "summary": "Squat performed with correct technique; all IPF criteria visible and passed."
+}

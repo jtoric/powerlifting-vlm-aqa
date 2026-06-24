@@ -1,0 +1,32 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.85,
+    "strengths": [
+      "The lifter maintains an upright torso throughout the descent and ascent.",
+      "Knees track in line with the feet during movement."
+    ],
+    "issues": [
+      "Depth appears slightly insufficient; the hip joint may not descend below the top of the knees (visible only at peak depth)."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 0.9,
+    "passed_criteria": [],
+    "failed_criteria": [
+      "The lifter's ascent appears to involve a slight upward shift of the torso (hip rise) rather than a continuous vertical drive from the hips and knees."
+    ],
+    "unverifiable_criteria": [
+      "Whether the start position was fully locked out at the knees.",
+      "If the descent was controlled throughout the entire range of motion."
+    ]
+  },
+  "visibility_limitations": [],
+  "summary": "The lift is technically sound but fails IPF standards due to an observable upward shift in the torso during the ascent phase."
+}

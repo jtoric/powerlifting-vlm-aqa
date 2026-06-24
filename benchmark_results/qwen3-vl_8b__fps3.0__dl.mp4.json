@@ -1,0 +1,37 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.9,
+    "strengths": [
+      "continuous ascent from floor to standing position visible in frames 1-3",
+      "no foot steps observed (feet stationary on platform)",
+      "bar held motionless at finish (frame 3)"
+    ],
+    "issues": [
+      "knee lock status unverifiable due to camera angle"
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.7,
+    "passed_criteria": [
+      "continuous ascent without downward movement (frames 1-3 show lift from floor to standing)",
+      "no thigh support visible (bar held by hands)"
+    ],
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "erect finish with shoulders back and knees locked (knee lock status hidden)",
+      "bar motion during ascent (not explicitly shown as downward movement)"
+    ]
+  },
+  "visibility_limitations": [
+    "camera angle obscures knee position",
+    "no clear view of shoulder alignment"
+  ],
+  "summary": "Deadlift performed with visible continuous lift from floor to standing, but unverifiable criteria (knee lock) prevent IPF validity confirmation."
+}

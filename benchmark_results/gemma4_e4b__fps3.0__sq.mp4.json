@@ -1,0 +1,31 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "needs_correction",
+    "confidence": 0.85,
+    "strengths": [
+      "The lifter maintains a generally upright torso throughout the descent and ascent."
+    ],
+    "issues": [
+      "The depth achieved appears insufficient; the hip joint does not visibly descend below the top of the knees.",
+      "There is visible knee valgus (knees caving inward) during the bottom portion of the squat."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "not_applicable",
+    "confidence": 0.9,
+    "passed_criteria": [],
+    "failed_criteria": [
+      "The hip joint did not visibly descend below the top of the knees (depth failure)."
+    ],
+    "unverifiable_criteria": [
+      "No visible evidence regarding knee tracking or foot placement relative to IPF rules."
+    ]
+  },
+  "visibility_limitations": [],
+  "summary": "The squat depth was insufficient according to IPF standards. The lifter also exhibited noticeable knee valgus during the movement."
+}

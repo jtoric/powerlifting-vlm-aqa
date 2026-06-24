@@ -1,0 +1,46 @@
+# Runs the benchmark on a server with an NVIDIA GPU.
+#
+#   ollama     - the model server, GPU-accelerated
+#   benchmark  - our benchmark.py, talks to the ollama service over the network
+#
+# Prereqs on the host: Docker, NVIDIA driver, NVIDIA Container Toolkit.
+# Usage:
+#   docker compose run --rm benchmark        # run the grid, results land in ./benchmark_results
+#   (the ollama service starts automatically as a dependency)
+
+services:
+  ollama:
+    image: ollama/ollama
+    # Persist pulled models between runs so we don't re-download 25+ GB each time.
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  benchmark:
+    build: .
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    # benchmark.py pulls any missing models (via the ollama python API) over the
+    # network to the ollama service, then runs the grid.
+    # Write results back to the host so we can scp them down.
+    volumes:
+      - ./benchmark_results:/app/benchmark_results
+
+volumes:
+  ollama_models:

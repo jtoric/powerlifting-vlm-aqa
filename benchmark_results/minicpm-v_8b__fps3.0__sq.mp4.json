@@ -1,0 +1,34 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "controlled ascent without downward movement"
+    ],
+    "issues": [
+      "no thigh support",
+      "foot steps visible during descent or ascent"
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 1.0,
+    "passed_criteria": [
+      "continuous ascent without downward movement"
+    ],
+    "failed_criteria": [
+      "no thigh support",
+      "foot steps visible during descent or ascent"
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "Foot steps and thigh support are not clearly visible, making it difficult to assess the adherence strictly based on these criteria."
+  ],
+  "summary": "The video depicts a lifter performing a deadlift. The exercise technique is questionable due to potential issues with thigh support and foot steps during descent or ascent. However, there's clear evidence of an upright locked-knee start and finish, which aligns with general squat standards."
+}

@@ -1,0 +1,35 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "Controlled re-rack"
+    ],
+    "issues": [
+      "No visible evidence of thigh support or foot steps.",
+      "Hip joint below the top of the knees during descent."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 1.0,
+    "passed_criteria": [
+      "Controlled return with both hands"
+    ],
+    "failed_criteria": [
+      "No visible evidence of thigh support or foot steps.",
+      "Hip joint below the top of the knees during descent."
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "Hidden reasoning",
+    "Command-dependent rules"
+  ],
+  "summary": "The video shows a lifter performing a deadlift. The technique assessment indicates that while some aspects of the lift are executed correctly (controlled re-rack), there is uncertainty regarding other criteria such as thigh support and foot steps, which could affect competition validity under IPF Technical Rulebook."
+}

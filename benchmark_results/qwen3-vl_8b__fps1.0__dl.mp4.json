@@ -1,0 +1,31 @@
+{
+  "exercise": {
+    "label": "deadlift",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.95,
+    "strengths": [
+      "continuous ascent from bent-over position without downward movement during ascent"
+    ],
+    "issues": []
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.3,
+    "passed_criteria": [
+      "continuous ascent without downward movement during ascent",
+      "no foot steps"
+    ],
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "erect finish",
+      "bar motionless at finish",
+      "no thigh support"
+    ]
+  },
+  "visibility_limitations": [],
+  "summary": "deadlift with continuous ascent from bent-over position; IPF verdict uncertain due to unverifiable criteria"
+}

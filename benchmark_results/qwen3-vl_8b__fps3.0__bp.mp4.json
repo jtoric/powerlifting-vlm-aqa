@@ -1,0 +1,41 @@
+{
+  "exercise": {
+    "label": "bench_press",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 1.0,
+    "strengths": [
+      "head, shoulders, and buttocks remain on bench (visible in all frames)",
+      "feet remain flat (visible in all frames)",
+      "bar starts at chest level (visible in frame 1)",
+      "locked-elbow finish (frame 7 shows arms extended)",
+      "no heave/sink observed (continuous controlled ascent)"
+    ],
+    "issues": [
+      "spotter assistance visible during ascent (frames 4-6 show hands on bar)"
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 1.0,
+    "passed_criteria": [
+      "head, shoulders, and buttocks remain on bench",
+      "feet remain flat",
+      "legal-looking grip (hands gripping bar visible)",
+      "bar touches chest or abdominal area (initial position visible)",
+      "both elbows reach shoulder level or below (elbows extended at lockout)"
+    ],
+    "failed_criteria": [
+      "no assistance (spotter touching bar during ascent is visible assistance)"
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "no audio cues to verify commands",
+    "no referee presence visible"
+  ],
+  "summary": "Bench press with correct technique but invalid under IPF due to spotter assistance."
+}

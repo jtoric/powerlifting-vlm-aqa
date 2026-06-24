@@ -1,0 +1,35 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.85,
+    "strengths": [
+      "The lifter maintains a relatively upright torso throughout the descent and ascent.",
+      "Knees appear to track over the feet during movement."
+    ],
+    "issues": [
+      "Depth is difficult to assess definitively due to limited view of hip joint relative to knee top in both frames."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.7,
+    "passed_criteria": [],
+    "failed_criteria": [
+      "The required depth (hip joint below the top of the knees) cannot be definitively confirmed from the provided frames."
+    ],
+    "unverifiable_criteria": [
+      "Start position (upright locked-knee start)",
+      "No double bounce or downward movement during ascent",
+      "Controlled re-rack"
+    ]
+  },
+  "visibility_limitations": [
+    "Only two distinct frames are provided, making a full assessment of the dynamic movement difficult. The view is limited to the front/side."
+  ],
+  "summary": "The lifter appears to execute a controlled squat with good torso positioning. However, due to the static nature and limited angle of the evidence (two frames), key criteria such as achieving sufficient depth or confirming the absence of downward movement during ascent cannot be verified for an IPF verdict."
+}

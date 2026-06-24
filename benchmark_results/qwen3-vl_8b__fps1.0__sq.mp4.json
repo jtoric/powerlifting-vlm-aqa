@@ -1,0 +1,40 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.95,
+    "strengths": [
+      "Upright locked-knee start and finish visible in frames 1-3",
+      "One descent observed from frame 1 to frame 2",
+      "Hip joint below top of knees visible in frame 1",
+      "No double bounce or downward movement during ascent (frames 2-3)",
+      "No foot steps observed"
+    ],
+    "issues": []
+  },
+  "ipf_assessment": {
+    "verdict": "valid",
+    "confidence": 0.95,
+    "passed_criteria": [
+      "Upright locked-knee start and finish visible in frames 1-3",
+      "One descent observed from frame 1 to frame 2",
+      "Hip joint below top of knees visible in frame 1",
+      "No double bounce or downward movement during ascent (frames 2-3)",
+      "No foot steps observed"
+    ],
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "Down command audible evidence: Not visible in frames",
+      "Bar path precision (e.g., no bar drift): Camera angle does not show full bar path"
+    ]
+  },
+  "visibility_limitations": [
+    "Down command audible evidence",
+    "Bar path precision (e.g., no bar drift)"
+  ],
+  "summary": "Squat with visible correct technique and IPF validity based on observable criteria."
+}

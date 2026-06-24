@@ -1,0 +1,38 @@
+{
+  "exercise": {
+    "label": "bench_press",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 1.0,
+    "strengths": [
+      "Lifter lying on bench, bar pressed from chest"
+    ],
+    "issues": []
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 1.0,
+    "passed_criteria": [
+      "feet flat",
+      "bar touches chest area"
+    ],
+    "failed_criteria": [
+      "no assistance (spotter hands on bar)"
+    ],
+    "unverifiable_criteria": [
+      "head/shoulders/buttocks on bench",
+      "legal grip",
+      "locked-elbow finish",
+      "elbows at shoulder level"
+    ]
+  },
+  "visibility_limitations": [
+    "camera angle obscures head/shoulders/buttocks",
+    "grip not clearly visible",
+    "elbow position not clearly visible"
+  ],
+  "summary": "Bench press with visible assistance violation."
+}

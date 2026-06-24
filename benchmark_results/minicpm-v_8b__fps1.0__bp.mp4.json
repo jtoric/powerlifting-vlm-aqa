@@ -1,0 +1,39 @@
+{
+  "exercise": {
+    "label": "bench_press",
+    "other_name": null,
+    "confidence": 1.0
+  },
+  "technique": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "strengths": [
+      "Lifter maintains a flat back on the bench.",
+      "Bar is pressed from chest level to shoulder height."
+    ],
+    "issues": [
+      "No evidence of head, shoulders, and buttocks remaining on the bench.",
+      "Feet not visible; hence no confirmation if they remain flat.",
+      "Grip type unclear due to camera angle.",
+      "Motionless pause during press is visually indeterminate.",
+      "Possible heave/sink or whole-bar downward movement."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.5,
+    "passed_criteria": [
+      "Bar touches chest or abdominal area, not belt"
+    ],
+    "failed_criteria": [
+      "Head, shoulders, and buttocks remain on the bench.",
+      "Feet remain flat."
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [
+    "Grip type unclear due to camera angle",
+    "Motionless pause during press is visually indeterminate"
+  ],
+  "summary": "The video depicts a lifter performing a bench press exercise. The technique assessment indicates uncertainty, with strengths in maintaining back flat on the bench and pressing from chest level but issues such as lack of evidence for proper form elements like head position, feet placement, grip type, motionless pause during press, heave/sink or whole-bar downward movement."
+}

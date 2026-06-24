@@ -39,9 +39,10 @@ from the **IPF validity assessment** (`ipf_assessment`, IPF Technical Rulebook v
 Anything that cannot be reliably seen from the frames ends up under "Unverifiable"
 / "Visibility limitations".
 
-> Note: `gemma4:e2b` is smaller and faster, but in practice often misclassifies
-> the exercise (its vision is too weak). Use `gemma4:e4b` for more reliable
-> results.
+> Note on model choice: the default is `gemma4:e4b`, but a benchmark (see below)
+> found better options. For **accuracy** use `--model qwen3-vl:8b` (6/6, but slower);
+> for **speed** use `--model minicpm-v:8b` (4/6, ~2x faster). The Gemma models tend
+> to default to a single exercise rather than truly recognising the movement.
 
 ## How it works
 
@@ -88,6 +89,67 @@ python analyze_lift.py data\bench.mp4 --model gemma4:e4b --json
 > with an internal hard cap of 12 images. Keep `--fps` low (1.0): a high `--fps`
 > sends more densely sampled frames, which can **reduce recognition accuracy** on
 > small models.
+
+## Benchmark (models x fps x videos)
+
+`benchmark.py` runs a grid of models and `--fps` values over the labelled videos in
+`data/ground_truth.csv`, records predicted exercise vs. ground truth plus timing, and
+writes `benchmark_results/summary.csv` + one full JSON per run.
+
+### Results summary
+
+Run **locally on an AMD Radeon RX 7900 GRE (16 GB, Ollama on ROCm, 100% GPU)** over
+3 videos (squat / deadlift / bench press), with `num_predict=8192`.
+
+Final grid — 3 videos x 2 fps (1.0, 3.0) = 6 runs per model:
+
+| Model          | Accuracy | Avg time | Notes |
+|----------------|----------|----------|-------|
+| **qwen3-vl:8b** | **6/6** | ~186 s | Best accuracy — all three exercises correct at both fps. Slowest (a "thinking" model; needs the large `num_predict`). |
+| minicpm-v:8b   | 4/6      | ~89 s    | Fastest. Gets deadlift & bench reliably; misses squat (calls it deadlift). |
+| gemma4:e4b     | 2/6      | ~111 s   | Always predicts `squat`, so only squat is right. |
+
+An earlier wider grid (also adding `gemma4:e2b`, `gemma4:12b`, `qwen3-vl:4b` and
+fps 5.0) showed:
+- **`gemma4:12b` was the worst (0/9)** — never saw the images, and slowest (~147 s):
+  bigger ≠ better.
+- **Gemma models default to a single label** (e4b → always squat, e2b → always
+  deadlift) rather than truly recognising the movement.
+- **fps 5.0 is less reliable** — payload grows and models start returning
+  `no_analysis`/errors.
+
+**Takeaways:**
+- **Accuracy: `qwen3-vl:8b` (6/6).** Speed: `minicpm-v:8b` (~2x faster, 4/6). Pick
+  per priority — `--model qwen3-vl:8b` for accuracy, `minicpm-v:8b` for speed.
+- **qwen3-vl is a "thinking" model**: it spends `num_predict` tokens on internal
+  reasoning before the JSON. With too small a budget it returns an empty string;
+  with `num_predict=8192` (now the default in `analyze_lift.py`) it works perfectly.
+- **Architecture beats parameter count**: the video-oriented qwen3-vl / minicpm-v
+  far outperform the larger general-purpose Gemma models.
+
+### Running it
+
+Locally:
+```bash
+python benchmark.py        # pulls any missing models, then runs the grid
+```
+
+On a remote GPU server (via Docker), from your machine:
+```powershell
+# One-time: install an SSH key so you never type the password again.
+.\setup_ssh_key.ps1 user@host    # enter the server password ONCE here
+
+# Then run the benchmark (no password prompts):
+.\run_on_server.ps1 user@host
+```
+```bash
+# Linux / macOS (uses rsync):
+./run_on_server.sh user@host
+```
+Both copy the code, run it in Docker on the server, and fetch results back to
+`.\benchmark_results\`. The server needs Docker + the NVIDIA driver + the NVIDIA
+Container Toolkit. The `docker-compose.yml` starts a GPU-accelerated `ollama` service
+and the `benchmark` container.
 
 ## Notes
 

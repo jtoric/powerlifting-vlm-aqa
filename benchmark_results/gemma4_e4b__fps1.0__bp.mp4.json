@@ -1,0 +1,37 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "correct",
+    "confidence": 0.85,
+    "strengths": [
+      "The lifter maintains an upright torso throughout the descent and ascent.",
+      "The bar path appears vertical and centered over the mid-foot."
+    ],
+    "issues": [
+      "Depth is difficult to assess definitively due to frame cropping, but the hips appear below knee level at the bottom of the movement."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "uncertain",
+    "confidence": 0.75,
+    "passed_criteria": [
+      "The lifter started in a standing position with the bar across the upper back/shoulders.",
+      "There was one visible descent and ascent cycle."
+    ],
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "Whether the knees were locked at the start and finish (requires full view of ankles/knees).",
+      "If the lifter's hips reached below the top of the knees (depth assessment is limited by frame cropping).",
+      "Absence of double bounce or downward movement during ascent.",
+      "No foot steps or assistance are visible."
+    ]
+  },
+  "visibility_limitations": [
+    "The full range of motion and ankle/knee alignment cannot be fully assessed due to frame cropping."
+  ],
+  "summary": "Based on the limited frames, the general technique appears solid for a squat. However, key IPF criteria like definitive depth (hip below knee) and locked-out knees are uncertain due to visible limitations in the sampled video frames."
+}

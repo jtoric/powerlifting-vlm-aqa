@@ -1,0 +1,33 @@
+{
+  "exercise": {
+    "label": "squat",
+    "other_name": null,
+    "confidence": 0.95
+  },
+  "technique": {
+    "verdict": "needs_correction",
+    "confidence": 0.85,
+    "strengths": [
+      "The lifter maintains a generally upright torso throughout the descent and ascent."
+    ],
+    "issues": [
+      "The knees appear to track significantly inward (valgus collapse) during the bottom portion of the squat.",
+      "The depth achieved seems adequate, reaching below parallel/knee level."
+    ]
+  },
+  "ipf_assessment": {
+    "verdict": "invalid",
+    "confidence": 0.9,
+    "passed_criteria": [
+      "Upright locked-knee start and finish (visible at top of frame 3).",
+      "One descent observed.",
+      "Hip joint below the top of the knees (observed in frame 2)."
+    ],
+    "failed_criteria": [
+      "Knee tracking appears compromised, suggesting potential knee valgus or instability during the movement."
+    ],
+    "unverifiable_criteria": []
+  },
+  "visibility_limitations": [],
+  "summary": "The lift was structurally sound in terms of depth and general path but failed due to visible knee tracking issues (valgus collapse) which compromises form."
+}

@@ -288,9 +288,11 @@ def analyze(frames: list[bytes], model: str) -> dict:
         ],
         format=ANALYSIS_SCHEMA,
         # temperature 0 for deterministic, repeatable classification.
-        # num_predict: headroom so the structured JSON is not truncated; our
-        # answers are ~200-400 tokens, 1024 is plenty.
-        options={"temperature": 0.0, "num_predict": 1024},
+        # num_predict: large headroom. "Thinking" models (e.g. qwen3-vl) spend
+        # tokens on internal reasoning before emitting the JSON; with too small a
+        # budget they run out and return an empty string. 8192 covers that; models
+        # that don't think (gemma, minicpm) just stop early and are unaffected.
+        options={"temperature": 0.0, "num_predict": 8192},
     )
     result = _parse_result(response["message"]["content"])
     if not _has_analysis(result):
