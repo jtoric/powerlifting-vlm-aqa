@@ -1,80 +1,100 @@
-# Analiza powerlifting videa (Gemma 4)
+# Powerlifting video analysis (Gemma 4)
 
-Python skripta koja iz powerlifting videa prepoznaje **koja je vjezba** prikazana i
-procjenjuje **je li tehnika ispravna**, koristeci multimodalni model Gemma 4
-lokalno preko [Ollame](https://ollama.com). Rezultat se ispisuje u konzolu.
+A Python script that detects **which exercise** is shown in a powerlifting video
+and assesses **whether the form is correct**, using the multimodal Gemma 4 model
+locally via [Ollama](https://ollama.com). Results are printed to the console.
 
-## Trenutno stanje
+## Current status
 
-Skripta radi s modelom **`gemma4:e4b`** uz **default parametre** (bez dodatnih
-opcija) i ispisuje rezultate analize u konzolu. Pokreni:
+The script works with the **`gemma4:e4b`** model using **default parameters** (no
+extra options) and prints the analysis to the console. Run:
 
 ```bash
 python analyze_lift.py data\squat.mp4 --model gemma4:e4b
 ```
 
-Primjer ispisa u konzoli:
+Example console output:
 
 ```
-Izvuceno 5 frameova, saljem modelu 'gemma4:e4b'...
-Vjezba: Squat (pouzdanost 95%)
-Tehnika: ISPRAVNA
-Problemi:
-  - Nema vidljivih ozbiljnih problema; tehnika je vrlo dobra.
-Napomena: Dubina cucnja je adekvatna, koljena prate liniju stopala.
+Extracted 5 frames, sending to model 'gemma4:e4b'...
+Exercise: squat (confidence 95%)
+Technique: NEEDS CORRECTION (confidence 85%)
+  Strengths:
+  - Maintains a generally upright torso throughout the lift.
+  Issues:
+  - Visible knee valgus (knees caving inward) during the ascent.
+IPF assessment: INVALID (no lift) (confidence 90%)
+  Failed:
+  - The hips did not descend below the top of the knees.
+  Unverifiable:
+  - Whether the re-rack was controlled.
+Visibility limitations:
+  - Camera angle makes depth assessment difficult.
+Summary: The lift exhibits technical flaws that would likely lead to an
+invalid call under IPF rules.
 ```
 
-> Napomena: model `gemma4:e2b` je manji i brzi, ali u praksi cesto krivo
-> prepoznaje vjezbu (vision mu je preslab). Za pouzdanije rezultate koristi
-> `gemma4:e4b`.
+The analysis has two parts: **general technique** (`technique`) is kept separate
+from the **IPF validity assessment** (`ipf_assessment`, IPF Technical Rulebook v3).
+Anything that cannot be reliably seen from the frames ends up under "Unverifiable"
+/ "Visibility limitations".
 
-## Kako radi
+> Note: `gemma4:e2b` is smaller and faster, but in practice often misclassifies
+> the exercise (its vision is too weak). Use `gemma4:e4b` for more reliable
+> results.
 
-LLM-ovi gledaju slike, ne video. Skripta uzorkuje frameove iz videa (zadano ~1 fps,
-ravnomjerno kroz cijelo trajanje), salje ih modelu kao niz slika i trazi strukturirani
-JSON odgovor, koji potom formatira i ispisuje u konzolu.
+## How it works
 
-## Instalacija
+LLMs look at images, not video. The script samples frames from the video (~1 fps
+by default, evenly across the whole clip), sends them to the model as a sequence of
+images, and requests structured JSON output, which it then formats and prints to
+the console.
 
-1. Instaliraj Ollamu: https://ollama.com
-2. Povuci model:
+## Installation
+
+1. Install Ollama: https://ollama.com
+2. Pull the model:
    ```
    ollama pull gemma4:e4b
    ```
-3. Python ovisnosti:
+3. Python dependencies:
    ```
    pip install -r requirements.txt
    ```
 
-## Koristenje
+## Usage
 
 ```bash
-# Preporuceno: default parametri + e4b model
+# Recommended: default parameters + e4b model
 python analyze_lift.py data\squat.mp4 --model gemma4:e4b
 
-# Cisti JSON izlaz
+# JSON output saved to a file (data\bench-output.json)
 python analyze_lift.py data\bench.mp4 --model gemma4:e4b --json
 ```
 
-> Savjet: drzi se default `--fps` (1.0). Visoke vrijednosti (npr. `--fps 10`)
-> nagomilaju previse slicnih frameova i znaju pogorsati rezultat.
+> Tip: stick to the default `--fps` (1.0). High values (e.g. `--fps 10`) pile up
+> too many similar frames and can degrade the result.
 
-### Opcije
+### Options
 
-| Opcija         | Default      | Opis                                              |
-|----------------|--------------|---------------------------------------------------|
-| `video`        | (obavezno)   | Putanja do video datoteke                         |
-| `--fps`        | `1.0`        | Koliko frameova/sek uzorkovati                    |
-| `--max-frames` | `8`          | Maksimalan broj slika poslanih modelu             |
-| `--model`      | `gemma4:e2b` | Naziv Ollama modela (preporuka: `gemma4:e4b`)     |
-| `--json`       | (off)        | Ispis cistog JSON-a umjesto formatiranog teksta   |
+| Option     | Default      | Description                                       |
+|------------|--------------|---------------------------------------------------|
+| `video`    | (required)   | Path to the video file                            |
+| `--fps`    | `1.0`        | Frames/sec; drives the number of images (max 12)  |
+| `--model`  | `gemma4:e4b` | Ollama model name                                 |
+| `--json`   | (off)        | Save result to `<video>-output.json` next to video |
 
-## Napomene
+> The number of frames sent to the model is driven by `--fps` (duration x fps),
+> with an internal hard cap of 12 images. Keep `--fps` low (1.0): a high `--fps`
+> sends more densely sampled frames, which can **reduce recognition accuracy** on
+> small models.
 
-- Gemma 4 modeli su **multimodalni** (tekst + slika), dizajnirani za lokalno
-  pokretanje. (Napomena: `gemma3n:e2b` je preko Ollame text-only i NE prima slike.)
-- Ovo su relativno mali lokalni modeli: prepoznavanje vjezbe je obicno solidno,
-  dok je ocjena tehnike okvirna i ne zamjenjuje strucnu procjenu trenera.
-- Vise frameova = sporija analiza i veci kontekst; 5-8 frameova obicno je dovoljno
-  za jedno ponavljanje.
+## Notes
+
+- Gemma 4 models are **multimodal** (text + image), designed for local execution.
+  (Note: `gemma3n:e2b` is text-only via Ollama and does NOT accept images.)
+- These are relatively small local models: exercise recognition is usually solid,
+  while the form assessment is approximate and does not replace a qualified coach.
+- More frames = slower analysis and larger context; 5-8 frames is usually enough
+  for a single repetition.
 ```

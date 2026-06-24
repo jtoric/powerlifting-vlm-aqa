@@ -1,62 +1,185 @@
 #!/usr/bin/env python3
-"""Analiza powerlifting videa pomocu Gemma 4 E2B (gemma4:e2b) preko Ollame.
+"""Analyze powerlifting videos with Gemma 4 via Ollama.
 
-Skripta uzorkuje frameove iz videa, prosljedjuje ih multimodalnom modelu i
-vraca koja je vjezba prikazana te je li izvedena s ispravnom tehnikom.
+The script samples frames from a video, sends them to a multimodal model, and
+reports which exercise is shown and whether it is performed with correct form,
+plus an observable IPF competition-validity assessment.
 
-Preduvjeti:
-    1. Ollama instaliran i pokrenut, model povucen:  ollama pull gemma4:e2b
+Prerequisites:
+    1. Ollama installed and running, model pulled:  ollama pull gemma4:e4b
     2. pip install ollama opencv-python
 
-Primjer:
+Examples:
     python analyze_lift.py squat.mp4
-    python analyze_lift.py deadlift.mp4 --fps 2 --max-frames 10 --json
+    python analyze_lift.py deadlift.mp4 --fps 2 --json
 """
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 import cv2
 import ollama
 
 DEFAULT_MODEL = "gemma4:e4b"
 
+# Longest frame side (px) before sending to the model. Larger images are often
+# rejected by Ollama ("no image provided"), and Gemma vision works internally at
+# ~896px - so each frame is downscaled to this size. Drastically reduces payload
+# size so higher --fps / more frames work reliably.
+MAX_FRAME_SIZE = 896
+JPEG_QUALITY = 85
 
-def extract_frames(video_path: str, fps: float, max_frames: int) -> list[bytes]:
-    """Uzorkuje frameove iz videa i vraca ih kao listu JPEG bytes.
+# Hard upper bound on the number of frames sent to the model. The user picks the
+# frame count via --fps; this is only a safeguard so a long video at high --fps
+# does not send too many images (slow + model rejects images). Not a CLI option.
+MAX_FRAMES_CAP = 24
 
-    Frameovi se biraju ravnomjerno kroz cijelo trajanje videa (do max_frames)
-    kako bi pokrili cijeli pokret, a ne samo pocetak.
+EXERCISE_LABELS = {"squat", "bench_press", "deadlift", "other", "uncertain"}
+TECHNIQUE_VERDICTS = {"correct", "needs_correction", "uncertain"}
+IPF_VERDICTS = {"valid", "invalid", "uncertain", "not_applicable"}
+
+# JSON schema passed to Ollama (format=) to guarantee valid, structured output
+# matching exactly these fields.
+ANALYSIS_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "exercise": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "label": {"type": "string", "enum": sorted(EXERCISE_LABELS)},
+                "other_name": {"type": ["string", "null"]},
+                "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            },
+            "required": ["label", "other_name", "confidence"],
+        },
+        "technique": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "verdict": {"type": "string", "enum": sorted(TECHNIQUE_VERDICTS)},
+                "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                "strengths": {"type": "array", "items": {"type": "string"}},
+                "issues": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["verdict", "confidence", "strengths", "issues"],
+        },
+        "ipf_assessment": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "verdict": {"type": "string", "enum": sorted(IPF_VERDICTS)},
+                "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                "passed_criteria": {"type": "array", "items": {"type": "string"}},
+                "failed_criteria": {"type": "array", "items": {"type": "string"}},
+                "unverifiable_criteria": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+            },
+            "required": [
+                "verdict",
+                "confidence",
+                "passed_criteria",
+                "failed_criteria",
+                "unverifiable_criteria",
+            ],
+        },
+        "visibility_limitations": {"type": "array", "items": {"type": "string"}},
+        "summary": {"type": "string"},
+    },
+    "required": [
+        "exercise",
+        "technique",
+        "ipf_assessment",
+        "visibility_limitations",
+        "summary",
+    ],
+}
+
+SYSTEM_PROMPT = """You are a careful video analyst specializing in powerlifting.
+Return only one JSON object matching the requested schema. Do not include markdown,
+commentary, hidden reasoning, or text before or after the JSON."""
+
+ANALYSIS_PROMPT = """Analyze this entire video as one clip containing one primary exercise.
+
+Make two separate assessments:
+1. General exercise technique based only on visible movement.
+2. Observable competition validity under the IPF Technical Rulebook, version 3,
+   effective March 1, 2026.
+
+Evidence rules:
+- Use only evidence visible in the sampled video frames.
+- Do not infer referee commands, audio cues, equipment approval, measurements, or
+  body positions hidden by the camera angle.
+- Put every relevant hidden, obscured, command-dependent, audio-dependent, or
+  angle-dependent rule in unverifiable_criteria and make the IPF verdict uncertain
+  unless a separately visible failure proves the lift invalid.
+- A visible failed criterion makes the IPF verdict invalid.
+- Use valid only when all criteria relevant to the observed clip are clearly visible
+  and passed. This will be uncommon for non-competition footage.
+- Use not_applicable only when the exercise is visibly not squat, bench press, or
+  deadlift. If exercise identity is uncertain, use an uncertain IPF verdict.
+- Keep general technique separate from IPF validity. Do not provide medical advice.
+- Keep list items short and evidence-specific.
+
+Observable IPF criteria to consider:
+- Squat: upright locked-knee start and finish; one descent; hip joint below the top
+  of the knees; no double bounce or downward movement during ascent; no foot steps;
+  no assistance; no supportive elbow/arm contact with legs; controlled re-rack.
+- Bench press: head, shoulders, and buttocks remain on the bench; feet remain flat;
+  legal-looking grip only if clearly visible; locked-elbow start and finish; bar
+  touches chest or abdominal area, not belt; both elbows reach shoulder level or
+  below; motionless pause only if visually clear; no heave/sink, upper-body thrust,
+  whole-bar downward movement, assistance, or deliberate contact with uprights.
+- Deadlift: continuous ascent without downward movement; no thigh support; no foot
+  steps; erect finish with shoulders back and knees locked; bar held motionless at
+  finish; controlled return with both hands. The Down command itself is unverifiable
+  without clear audible evidence and must not be inferred.
+
+All confidence values must be numbers from 0.0 through 1.0. other_name must be a
+short exercise name only when label is other; otherwise it must be null."""
+
+
+def extract_frames(video_path: str, fps: float) -> list[bytes]:
+    """Sample frames from a video and return them as a list of JPEG bytes.
+
+    The frame count is driven by --fps (duration * fps), capped at
+    MAX_FRAMES_CAP. Frames are picked evenly across the whole video so they cover
+    the full movement. Each frame is downscaled to MAX_FRAME_SIZE before encoding
+    for reliable delivery to the model.
     """
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
-        raise RuntimeError(f"Ne mogu otvoriti video: {video_path}")
+        raise RuntimeError(f"Cannot open video: {video_path}")
 
     video_fps = cap.get(cv2.CAP_PROP_FPS) or 0
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
 
     if total_frames <= 0:
-        # Neki kontejneri ne prijave broj frameova - procitaj sve rucno.
+        # Some containers do not report the frame count - read them all manually.
         total_frames = _count_frames(cap)
         cap.release()
         cap = cv2.VideoCapture(video_path)
 
     if total_frames <= 0:
         cap.release()
-        raise RuntimeError(f"Video nema citljivih frameova: {video_path}")
+        raise RuntimeError(f"Video has no readable frames: {video_path}")
 
-    # Koliko frameova bismo uzeli na zadanoj stopi uzorkovanja...
+    # How many frames we would take at the requested sampling rate...
     if video_fps > 0:
         duration_s = total_frames / video_fps
         wanted = max(1, int(duration_s * fps))
     else:
-        wanted = max_frames
+        wanted = MAX_FRAMES_CAP
 
-    # ...ali nikad vise od max_frames.
-    wanted = min(wanted, max_frames, total_frames)
+    # ...but never more than the hard cap or the number of available frames.
+    wanted = min(wanted, MAX_FRAMES_CAP, total_frames)
 
-    # Ravnomjerno rasporedjeni indeksi frameova kroz cijeli video.
+    # Evenly spaced frame indices across the whole video.
     if wanted == 1:
         indices = [total_frames // 2]
     else:
@@ -69,20 +192,37 @@ def extract_frames(video_path: str, fps: float, max_frames: int) -> list[bytes]:
         ok, frame = cap.read()
         if not ok:
             continue
-        ok, buf = cv2.imencode(".jpg", frame)
+        frame = _resize_frame(frame)
+        ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
         if ok:
             frames.append(buf.tobytes())
 
     cap.release()
 
     if not frames:
-        raise RuntimeError(f"Nije izvucen nijedan frame iz: {video_path}")
+        raise RuntimeError(f"No frame could be extracted from: {video_path}")
 
     return frames
 
 
+def _resize_frame(frame):
+    """Downscale a frame so its longest side does not exceed MAX_FRAME_SIZE.
+
+    Returns the original if it is already small enough (small frames are not
+    upscaled).
+    """
+    h, w = frame.shape[:2]
+    longest = max(h, w)
+    if longest <= MAX_FRAME_SIZE:
+        return frame
+    scale = MAX_FRAME_SIZE / longest
+    return cv2.resize(
+        frame, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA
+    )
+
+
 def _count_frames(cap: "cv2.VideoCapture") -> int:
-    """Fallback brojanje frameova kad metapodaci nisu pouzdani."""
+    """Fallback frame count when container metadata is unreliable."""
     count = 0
     while True:
         ok = cap.grab()
@@ -92,52 +232,38 @@ def _count_frames(cap: "cv2.VideoCapture") -> int:
     return count
 
 
-def build_prompt() -> str:
-    """Prompt koji modelu zadaje ulogu suca za powerlifting i trazi JSON izlaz."""
-    return (
-        "Ti si iskusni sudac i trener za powerlifting. Prilozene slike su "
-        "sekvencijalni frameovi (kronoloskim redom) JEDNOG ponavljanja vjezbe. "
-        "Analiziraj ih kao cjelinu.\n\n"
-        "Zadatak:\n"
-        "1. Odredi koja je vjezba prikazana (squat / bench press / deadlift / "
-        "ostalo).\n"
-        "2. Procijeni je li tehnika ispravna i navedi konkretne probleme ako "
-        "postoje (npr. dubina cucnja, zaobljena ledja, gubitak ravnoteze, "
-        "lakat polozaj, nejednak hvat, butt rise itd.).\n\n"
-        "Odgovori ISKLJUCIVO validnim JSON objektom, bez teksta oko njega, "
-        "tocno s ovim poljima:\n"
-        "{\n"
-        '  "exercise": "<naziv vjezbe>",\n'
-        '  "confidence": <broj 0.0-1.0>,\n'
-        '  "form_correct": <true ili false>,\n'
-        '  "form_issues": ["<problem 1>", "<problem 2>"],\n'
-        '  "notes": "<kratak komentar>"\n'
-        "}"
-    )
+def analyze(frames: list[bytes], model: str) -> dict:
+    """Send frames to the model and return the parsed result as a dict.
 
-
-def analyze(frames: list[bytes], model: str, prompt: str) -> dict:
-    """Salje frameove modelu i vraca parsirani rezultat kao dict."""
+    Uses Ollama structured output (format=ANALYSIS_SCHEMA) which guarantees valid
+    JSON matching the schema.
+    """
     response = ollama.chat(
         model=model,
-        messages=[{"role": "user", "content": prompt, "images": frames}],
-        options={"temperature": 0.2},
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": ANALYSIS_PROMPT, "images": frames},
+        ],
+        format=ANALYSIS_SCHEMA,
+        # num_predict: enough tokens so the structured JSON is not truncated on
+        # longer answers (more criteria / summary).
+        options={"temperature": 0.2, "num_predict": 2048},
     )
     content = response["message"]["content"]
     return _parse_result(content)
 
 
 def _parse_result(content: str) -> dict:
-    """Robusno izvlaci JSON iz odgovora modela; fallback na sirovi tekst."""
+    """Robustly extract JSON from the model output; fall back to raw text."""
     text = content.strip()
 
-    # Skini eventualne markdown ograde (```json ... ```).
+    # Strip any markdown fences (```json ... ```).
     if text.startswith("```"):
         text = text.split("```", 2)[1]
         if text.lstrip().lower().startswith("json"):
             text = text.lstrip()[4:]
 
-    # Pokusaj direktno, pa izolacijom prvog { ... } bloka.
+    # Try directly, then by isolating the first { ... } block.
     for candidate in (text, _extract_json_block(text)):
         if candidate is None:
             continue
@@ -157,98 +283,127 @@ def _extract_json_block(text: str) -> str | None:
     return None
 
 
+_TECHNIQUE_LABELS = {
+    "correct": "CORRECT",
+    "needs_correction": "NEEDS CORRECTION",
+    "uncertain": "uncertain",
+}
+_IPF_LABELS = {
+    "valid": "VALID (good lift)",
+    "invalid": "INVALID (no lift)",
+    "uncertain": "uncertain",
+    "not_applicable": "not applicable",
+}
+
+
+def _format_conf(conf) -> str:
+    return f" (confidence {conf:.0%})" if isinstance(conf, (int, float)) else ""
+
+
+def _format_list(lines: list[str], title: str, items) -> None:
+    """Append a titled list to the output only if it has items."""
+    if items:
+        lines.append(f"{title}:")
+        for item in items:
+            lines.append(f"  - {item}")
+
+
 def format_result(result: dict) -> str:
-    """Ljudski citljiv ispis rezultata."""
+    """Human-readable rendering of the result (nested schema)."""
     if "raw_response" in result:
         return (
-            "Model nije vratio strukturirani JSON. Sirovi odgovor:\n\n"
+            "Model did not return structured JSON. Raw response:\n\n"
             + result["raw_response"]
         )
 
-    lines = []
-    exercise = result.get("exercise", "nepoznato")
-    conf = result.get("confidence")
-    conf_str = f" (pouzdanost {conf:.0%})" if isinstance(conf, (int, float)) else ""
-    lines.append(f"Vjezba: {exercise}{conf_str}")
+    lines: list[str] = []
 
-    form_ok = result.get("form_correct")
-    if form_ok is True:
-        lines.append("Tehnika: ISPRAVNA")
-    elif form_ok is False:
-        lines.append("Tehnika: PROBLEMATICNA")
-    else:
-        lines.append("Tehnika: nije procijenjeno")
+    exercise = result.get("exercise") or {}
+    label = exercise.get("label", "uncertain")
+    if label == "other" and exercise.get("other_name"):
+        label = f"other ({exercise['other_name']})"
+    lines.append(f"Exercise: {label}{_format_conf(exercise.get('confidence'))}")
 
-    issues = result.get("form_issues") or []
-    if issues:
-        lines.append("Problemi:")
-        for issue in issues:
-            lines.append(f"  - {issue}")
+    technique = result.get("technique") or {}
+    verdict = _TECHNIQUE_LABELS.get(technique.get("verdict"), "not assessed")
+    lines.append(f"Technique: {verdict}{_format_conf(technique.get('confidence'))}")
+    _format_list(lines, "  Strengths", technique.get("strengths"))
+    _format_list(lines, "  Issues", technique.get("issues"))
 
-    notes = result.get("notes")
-    if notes:
-        lines.append(f"Napomena: {notes}")
+    ipf = result.get("ipf_assessment") or {}
+    ipf_verdict = _IPF_LABELS.get(ipf.get("verdict"), "unknown")
+    lines.append(f"IPF assessment: {ipf_verdict}{_format_conf(ipf.get('confidence'))}")
+    _format_list(lines, "  Passed", ipf.get("passed_criteria"))
+    _format_list(lines, "  Failed", ipf.get("failed_criteria"))
+    _format_list(lines, "  Unverifiable", ipf.get("unverifiable_criteria"))
+
+    _format_list(lines, "Visibility limitations",
+                 result.get("visibility_limitations"))
+
+    summary = result.get("summary")
+    if summary:
+        lines.append(f"Summary: {summary}")
 
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Analiza powerlifting videa pomocu Gemma 4 E2B (Ollama)."
+        description="Analyze powerlifting videos with Gemma 4 (Ollama)."
     )
-    parser.add_argument("video", help="Putanja do video datoteke")
+    parser.add_argument("video", help="Path to the video file")
     parser.add_argument(
         "--fps",
         type=float,
         default=1.0,
-        help="Koliko frameova/sek uzorkovati (default: 1.0)",
-    )
-    parser.add_argument(
-        "--max-frames",
-        type=int,
-        default=8,
-        help="Maksimalan broj slika poslanih modelu (default: 8)",
+        help="Frames per second to sample; drives the number of images sent to "
+        f"the model (default: 1.0, max {MAX_FRAMES_CAP})",
     )
     parser.add_argument(
         "--model",
         default=DEFAULT_MODEL,
-        help=f"Naziv Ollama modela (default: {DEFAULT_MODEL})",
+        help=f"Ollama model name (default: {DEFAULT_MODEL})",
     )
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Ispisi cisti JSON umjesto formatiranog teksta",
+        help="Save the result as JSON to <video>-output.json instead of printing",
     )
     args = parser.parse_args(argv)
 
     try:
-        frames = extract_frames(args.video, args.fps, args.max_frames)
+        frames = extract_frames(args.video, args.fps)
     except (RuntimeError, FileNotFoundError) as e:
-        print(f"Greska pri citanju videa: {e}", file=sys.stderr)
+        print(f"Error reading video: {e}", file=sys.stderr)
         return 1
 
     if not args.json:
-        print(f"Izvuceno {len(frames)} frameova, saljem modelu '{args.model}'...",
+        print(f"Extracted {len(frames)} frames, sending to model '{args.model}'...",
               file=sys.stderr)
 
     try:
-        result = analyze(frames, args.model, build_prompt())
+        result = analyze(frames, args.model)
     except ollama.ResponseError as e:
         print(
-            f"Ollama greska: {e}\n"
-            f"Provjeri da je model povucen: ollama pull {args.model}",
+            f"Ollama error: {e}\n"
+            f"Make sure the model is pulled: ollama pull {args.model}",
             file=sys.stderr,
         )
         return 2
     except ConnectionError:
         print(
-            "Ne mogu se spojiti na Ollamu. Je li servis pokrenut? (ollama serve)",
+            "Cannot connect to Ollama. Is the service running? (ollama serve)",
             file=sys.stderr,
         )
         return 2
 
     if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        video_path = Path(args.video)
+        out_path = video_path.with_name(f"{video_path.stem}-output.json")
+        out_path.write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"Result saved to: {out_path}", file=sys.stderr)
     else:
         print(format_result(result))
 
