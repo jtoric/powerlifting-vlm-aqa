@@ -1,0 +1,18 @@
+# Analysis results
+*-output.json
+
+# Claude Code local settings
+.claude
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

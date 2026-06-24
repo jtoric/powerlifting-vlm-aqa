@@ -5,6 +5,11 @@ The script samples frames from a video, sends them to a multimodal model, and
 reports which exercise is shown and whether it is performed with correct form,
 plus an observable IPF competition-validity assessment.
 
+Pipeline (one model call):
+    extract_frames()  -> sample + downscale frames to JPEG bytes
+    analyze()         -> send frames to the model, get structured JSON back
+    format_result()   -> render that JSON as human-readable text
+
 Prerequisites:
     1. Ollama installed and running, model pulled:  ollama pull gemma4:e4b
     2. pip install ollama opencv-python
@@ -34,8 +39,14 @@ JPEG_QUALITY = 85
 # Hard upper bound on the number of frames sent to the model. The user picks the
 # frame count via --fps; this is only a safeguard so a long video at high --fps
 # does not send too many images (slow + model rejects images). Not a CLI option.
-MAX_FRAMES_CAP = 24
+MAX_FRAMES_CAP = 20
 
+# ---------------------------------------------------------------------------
+# Output schema and prompts
+# ---------------------------------------------------------------------------
+
+# Allowed enum values for each field. Used both in the schema (to constrain the
+# model) and when rendering output (see _TECHNIQUE_LABELS / _IPF_LABELS below).
 EXERCISE_LABELS = {"squat", "bench_press", "deadlift", "other", "uncertain"}
 TECHNIQUE_VERDICTS = {"correct", "needs_correction", "uncertain"}
 IPF_VERDICTS = {"valid", "invalid", "uncertain", "not_applicable"}
@@ -104,7 +115,18 @@ SYSTEM_PROMPT = """You are a careful video analyst specializing in powerlifting.
 Return only one JSON object matching the requested schema. Do not include markdown,
 commentary, hidden reasoning, or text before or after the JSON."""
 
-ANALYSIS_PROMPT = """Analyze this entire video as one clip containing one primary exercise.
+ANALYSIS_PROMPT = """You are given {n} SEPARATE video frames from one clip of a single \
+repetition, in chronological order (frame 1 = earliest, frame {n} = latest). These are \
+NOT one photograph; they are distinct moments in time. Compare them against each other \
+to read the movement over time (descent vs. ascent, depth, lockout). Do not treat this \
+as a single static image.
+
+Identify the exercise from the lifter's body position and how the bar is held:
+- squat: standing, bar across the upper back/shoulders, lifter bends and stands.
+- bench press: lifter lying on a bench, pressing the bar up from the chest.
+- deadlift: standing, bar held in hands with arms hanging, lifted from the floor.
+
+Then analyze the clip as one primary exercise.
 
 Make two separate assessments:
 1. General exercise technique based only on visible movement.
@@ -142,6 +164,11 @@ Observable IPF criteria to consider:
 
 All confidence values must be numbers from 0.0 through 1.0. other_name must be a
 short exercise name only when label is other; otherwise it must be null."""
+
+
+# ---------------------------------------------------------------------------
+# Frame extraction
+# ---------------------------------------------------------------------------
 
 
 def extract_frames(video_path: str, fps: float) -> list[bytes]:
@@ -205,7 +232,7 @@ def extract_frames(video_path: str, fps: float) -> list[bytes]:
     return frames
 
 
-def _resize_frame(frame):
+def _resize_frame(frame: "cv2.typing.MatLike") -> "cv2.typing.MatLike":
     """Downscale a frame so its longest side does not exceed MAX_FRAME_SIZE.
 
     Returns the original if it is already small enough (small frames are not
@@ -232,57 +259,75 @@ def _count_frames(cap: "cv2.VideoCapture") -> int:
     return count
 
 
+# ---------------------------------------------------------------------------
+# Model interaction
+# ---------------------------------------------------------------------------
+
+
+class AnalysisError(RuntimeError):
+    """Raised when the model did not actually analyze the frames."""
+
+
 def analyze(frames: list[bytes], model: str) -> dict:
     """Send frames to the model and return the parsed result as a dict.
 
     Uses Ollama structured output (format=ANALYSIS_SCHEMA) which guarantees valid
-    JSON matching the schema.
+    JSON matching the schema. Raises AnalysisError if the model's reply shows it
+    did not receive/analyze the images (it sometimes returns an empty label or a
+    "no image provided" message when the payload is too large).
     """
     response = ollama.chat(
         model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": ANALYSIS_PROMPT, "images": frames},
+            {
+                "role": "user",
+                "content": ANALYSIS_PROMPT.format(n=len(frames)),
+                "images": frames,
+            },
         ],
         format=ANALYSIS_SCHEMA,
-        # num_predict: enough tokens so the structured JSON is not truncated on
-        # longer answers (more criteria / summary).
-        options={"temperature": 0.2, "num_predict": 2048},
+        # temperature 0 for deterministic, repeatable classification.
+        # num_predict: headroom so the structured JSON is not truncated; our
+        # answers are ~200-400 tokens, 1024 is plenty.
+        options={"temperature": 0.0, "num_predict": 1024},
     )
-    content = response["message"]["content"]
-    return _parse_result(content)
+    result = _parse_result(response["message"]["content"])
+    if not _has_analysis(result):
+        raise AnalysisError(
+            "The model did not return a usable analysis (it likely did not "
+            "receive the images). Try a lower --fps so fewer frames are sent."
+        )
+    return result
+
+
+def _has_analysis(result: dict) -> bool:
+    """True if the result actually contains an exercise classification.
+
+    Guards against the model returning structurally-valid-but-empty JSON (null
+    or blank label) when it failed to see the frames.
+    """
+    label = (result.get("exercise") or {}).get("label")
+    return bool(label)
 
 
 def _parse_result(content: str) -> dict:
-    """Robustly extract JSON from the model output; fall back to raw text."""
-    text = content.strip()
+    """Parse the model's JSON output; fall back to raw text on failure.
 
-    # Strip any markdown fences (```json ... ```).
-    if text.startswith("```"):
-        text = text.split("```", 2)[1]
-        if text.lstrip().lower().startswith("json"):
-            text = text.lstrip()[4:]
-
-    # Try directly, then by isolating the first { ... } block.
-    for candidate in (text, _extract_json_block(text)):
-        if candidate is None:
-            continue
-        try:
-            return json.loads(candidate)
-        except json.JSONDecodeError:
-            continue
-
-    return {"raw_response": content.strip()}
+    Ollama's format=ANALYSIS_SCHEMA guarantees a clean JSON object, so a plain
+    json.loads is enough; the fallback only guards against truncation/errors.
+    """
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        return {"raw_response": content.strip()}
 
 
-def _extract_json_block(text: str) -> str | None:
-    start = text.find("{")
-    end = text.rfind("}")
-    if start != -1 and end != -1 and end > start:
-        return text[start : end + 1]
-    return None
+# ---------------------------------------------------------------------------
+# Output formatting
+# ---------------------------------------------------------------------------
 
-
+# Map the schema's enum values to the labels shown in the console output.
 _TECHNIQUE_LABELS = {
     "correct": "CORRECT",
     "needs_correction": "NEEDS CORRECTION",
@@ -296,12 +341,13 @@ _IPF_LABELS = {
 }
 
 
-def _format_conf(conf) -> str:
+def _format_conf(conf: object) -> str:
+    """Render a confidence value as ' (confidence 95%)', or '' if not a number."""
     return f" (confidence {conf:.0%})" if isinstance(conf, (int, float)) else ""
 
 
-def _format_list(lines: list[str], title: str, items) -> None:
-    """Append a titled list to the output only if it has items."""
+def _format_list(lines: list[str], title: str, items: list | None) -> None:
+    """Append a titled, bulleted list to `lines`, but only if `items` is non-empty."""
     if items:
         lines.append(f"{title}:")
         for item in items:
@@ -347,7 +393,18 @@ def format_result(result: dict) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------------------
+# CLI entry point
+# ---------------------------------------------------------------------------
+
+
 def main(argv: list[str] | None = None) -> int:
+    """Parse arguments, run the pipeline, and print or save the result.
+
+    Returns a process exit code: 0 on success, 1 for video read errors, 2 for
+    Ollama connection/response errors, 3 when the model returned no usable
+    analysis.
+    """
     parser = argparse.ArgumentParser(
         description="Analyze powerlifting videos with Gemma 4 (Ollama)."
     )
@@ -383,6 +440,9 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         result = analyze(frames, args.model)
+    except AnalysisError as e:
+        print(f"Analysis failed: {e}", file=sys.stderr)
+        return 3
     except ollama.ResponseError as e:
         print(
             f"Ollama error: {e}\n"
