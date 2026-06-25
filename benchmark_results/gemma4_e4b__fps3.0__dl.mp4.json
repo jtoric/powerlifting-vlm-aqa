@@ -5,14 +5,15 @@
     "confidence": 0.95
   },
   "technique": {
-    "verdict": "correct",
+    "verdict": "needs_correction",
     "confidence": 0.85,
     "strengths": [
-      "The lifter maintains an upright torso throughout the descent and ascent.",
-      "Knees track in line with the feet during movement."
+      "The lifter maintains a relatively upright torso throughout the descent and ascent.",
+      "The bar path appears vertical."
     ],
     "issues": [
-      "Depth appears slightly insufficient; the hip joint may not descend below the top of the knees (visible only at peak depth)."
+      "The depth achieved is questionable; the hip joint does not appear to descend below the top of the knees (visible in frames 3-6).",
+      "Knee tracking seems slightly inward at times, suggesting potential valgus collapse."
     ]
   },
   "ipf_assessment": {
@@ -20,13 +21,12 @@
     "confidence": 0.9,
     "passed_criteria": [],
     "failed_criteria": [
-      "The lifter's ascent appears to involve a slight upward shift of the torso (hip rise) rather than a continuous vertical drive from the hips and knees."
+      "The hip joint did not visibly descend below the top of the knees (visible in frames 3-6)."
     ],
-    "unverifiable_criteria": [
-      "Whether the start position was fully locked out at the knees.",
-      "If the descent was controlled throughout the entire range of motion."
-    ]
+    "unverifiable_criteria": []
   },
-  "visibility_limitations": [],
-  "summary": "The lift is technically sound but fails IPF standards due to an observable upward shift in the torso during the ascent phase."
+  "visibility_limitations": [
+    "Video quality and angle limit full assessment of knee tracking and ankle mobility."
+  ],
+  "summary": "The lifter performed a squat. The technique shows good torso positioning but fails to achieve adequate depth according to IPF standards (hip below knees)."
 }

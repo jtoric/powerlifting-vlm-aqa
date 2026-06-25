@@ -12,28 +12,22 @@
       "Bar is pressed from chest level to shoulder height."
     ],
     "issues": [
-      "No evidence of head, shoulders, and buttocks remaining on the bench.",
-      "Feet not visible; hence no confirmation if they remain flat.",
-      "Grip type unclear due to camera angle.",
-      "Motionless pause during press is visually indeterminate.",
-      "Possible heave/sink or whole-bar downward movement."
+      "No clear evidence of controlled re-rack or lockout at end of lift."
     ]
   },
   "ipf_assessment": {
     "verdict": "uncertain",
     "confidence": 0.5,
     "passed_criteria": [
-      "Bar touches chest or abdominal area, not belt"
+      "Head, shoulders, and buttocks remain on the bench.",
+      "Feet remain flat.",
+      "Legal-looking grip if clearly visible."
     ],
     "failed_criteria": [
-      "Head, shoulders, and buttocks remain on the bench.",
-      "Feet remain flat."
+      "Motionless pause only if visually clear; no heave/sink, upper-body thrust, whole-bar downward movement, assistance, or deliberate contact with uprights."
     ],
     "unverifiable_criteria": []
   },
-  "visibility_limitations": [
-    "Grip type unclear due to camera angle",
-    "Motionless pause during press is visually indeterminate"
-  ],
-  "summary": "The video depicts a lifter performing a bench press exercise. The technique assessment indicates uncertainty, with strengths in maintaining back flat on the bench and pressing from chest level but issues such as lack of evidence for proper form elements like head position, feet placement, grip type, motionless pause during press, heave/sink or whole-bar downward movement."
+  "visibility_limitations": [],
+  "summary": "The video depicts a bench press exercise where the lifter is lying on a bench and pressing a barbell from chest level to shoulder height. The technique assessment indicates uncertainty due to lack of clear evidence for controlled re-rack or lockout at the end, while IPF competition validity appears uncertain as well with multiple criteria not clearly passed."
 }

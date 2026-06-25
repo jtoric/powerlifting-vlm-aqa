@@ -2,39 +2,40 @@
   "exercise": {
     "label": "squat",
     "other_name": null,
-    "confidence": 0.95
+    "confidence": 1.0
   },
   "technique": {
     "verdict": "correct",
-    "confidence": 0.95,
+    "confidence": 1.0,
     "strengths": [
-      "Upright locked-knee start and finish visible in frames 1-3",
-      "One descent observed from frame 1 to frame 2",
-      "Hip joint below top of knees visible in frame 1",
-      "No double bounce or downward movement during ascent (frames 2-3)",
-      "No foot steps observed"
+      "Upright locked-knee start and finish visible in frame 3 (ascent phase).",
+      "One descent observed between frames.",
+      "No foot steps visible throughout frames.",
+      "No assistance or supportive elbow/arm contact with legs visible."
     ],
-    "issues": []
+    "issues": [
+      "Hip joint below top of knees unverifiable (not clearly visible in frames).",
+      "Controlled re-rack not shown in clip."
+    ]
   },
   "ipf_assessment": {
-    "verdict": "valid",
-    "confidence": 0.95,
+    "verdict": "uncertain",
+    "confidence": 0.5,
     "passed_criteria": [
-      "Upright locked-knee start and finish visible in frames 1-3",
-      "One descent observed from frame 1 to frame 2",
-      "Hip joint below top of knees visible in frame 1",
-      "No double bounce or downward movement during ascent (frames 2-3)",
-      "No foot steps observed"
+      "Upright locked-knee start and finish visible.",
+      "One descent observed.",
+      "No foot steps visible.",
+      "No assistance or supportive elbow/arm contact with legs visible."
     ],
     "failed_criteria": [],
     "unverifiable_criteria": [
-      "Down command audible evidence: Not visible in frames",
-      "Bar path precision (e.g., no bar drift): Camera angle does not show full bar path"
+      "Hip joint depth relative to knee height",
+      "Re-rack control"
     ]
   },
   "visibility_limitations": [
-    "Down command audible evidence",
-    "Bar path precision (e.g., no bar drift)"
+    "Camera angle obscures hip joint position relative to knees.",
+    "Clip does not show re-rack phase."
   ],
-  "summary": "Squat with visible correct technique and IPF validity based on observable criteria."
+  "summary": "General technique is correct with visible evidence. IPF validity uncertain due to unverifiable criteria."
 }

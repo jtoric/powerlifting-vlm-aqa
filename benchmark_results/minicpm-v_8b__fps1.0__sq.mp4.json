@@ -8,30 +8,31 @@
     "verdict": "uncertain",
     "confidence": 0.5,
     "strengths": [
-      "Upright start and finish with knees locked.",
-      "Continuous ascent without downward movement."
+      "Controlled ascent without downward movement.",
+      "No thigh support observed."
     ],
     "issues": [
-      "No thigh support observed during the lift."
+      "Possible foot steps or assistance not clearly visible.",
+      "Bar held motionless at finish, but controlled return with both hands is unverifiable due to camera angle and lack of audible evidence for the Down command."
     ]
   },
   "ipf_assessment": {
     "verdict": "uncertain",
     "confidence": 0.5,
     "passed_criteria": [
-      "Upright start and finish with knees locked.",
-      "Continuous ascent without downward movement"
+      "Continuous ascent without downward movement.",
+      "No thigh support observed."
     ],
     "failed_criteria": [
-      "No thigh support observed during the lift."
+      "Controlled return with both hands is unverifiable due to camera angle and lack of audible evidence for the Down command."
     ],
-    "unverifiable_criteria": []
+    "unverifiable_criteria": [
+      "Bar held motionless at finish, but controlled return with both hands is unverifiable without clear audible evidence or inference"
+    ]
   },
   "visibility_limitations": [
-    "Foot steps",
-    "Assistance",
-    "Whole-bar downward movement",
-    "Deliberate contact with uprights"
+    "Camera angle may obscure some details of technique and equipment approval.",
+    "No referee commands, audio cues, measurements, body positions hidden by the camera angle."
   ],
-  "summary": "The video shows a lifter performing a deadlift. The exercise technique appears to be generally correct, but the thigh support during the lift is not observed."
+  "summary": "The video shows a lifter performing a deadlift. The exercise is identified based on visible movement such as standing with bar across upper back/shoulders, lifting from floor to erect finish with shoulders back and knees locked. However, due to visibility limitations and unverifiable evidence for the controlled return of both hands at the end, general technique assessment has an uncertain validity under IPF rules."
 }

@@ -8,11 +8,11 @@
     "verdict": "needs_correction",
     "confidence": 0.85,
     "strengths": [
-      "The lifter maintains a generally upright torso throughout the descent and ascent."
+      "The lifter maintains a relatively upright torso throughout the descent and ascent."
     ],
     "issues": [
-      "The depth achieved appears insufficient; the hip joint does not visibly descend below the top of the knees.",
-      "There is visible knee valgus (knees caving inward) during the bottom portion of the squat."
+      "The depth achieved appears to be slightly insufficient (hip joint not visibly below knee level).",
+      "There is visible forward lean in the upper back at various points during the lift."
     ]
   },
   "ipf_assessment": {
@@ -20,12 +20,15 @@
     "confidence": 0.9,
     "passed_criteria": [],
     "failed_criteria": [
-      "The hip joint did not visibly descend below the top of the knees (depth failure)."
+      "The depth criterion (hip joint below top of knees) is not definitively met based on visible evidence."
     ],
     "unverifiable_criteria": [
-      "No visible evidence regarding knee tracking or foot placement relative to IPF rules."
+      "Start position and lockout stability are difficult to assess due to the nature of video frames."
     ]
   },
-  "visibility_limitations": [],
-  "summary": "The squat depth was insufficient according to IPF standards. The lifter also exhibited noticeable knee valgus during the movement."
+  "visibility_limitations": [
+    "Only a limited range of motion (descent/ascent) is captured across multiple frames.",
+    "The exact starting depth and final lockout position cannot be fully confirmed."
+  ],
+  "summary": "The lifter performed a squat movement. While the overall form appears controlled, achieving full depth below knee level was questionable in this sample. The IPF assessment remains uncertain due to visible limitations in confirming all required criteria (especially depth) across the sampled frames."
 }

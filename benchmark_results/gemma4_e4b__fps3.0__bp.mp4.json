@@ -1,6 +1,6 @@
 {
   "exercise": {
-    "label": "squat",
+    "label": "bench_press",
     "other_name": null,
     "confidence": 0.95
   },
@@ -8,26 +8,26 @@
     "verdict": "needs_correction",
     "confidence": 0.85,
     "strengths": [
-      "The lifter maintains a generally upright torso throughout the descent and ascent."
+      "The lifter maintains a stable setup on the bench.",
+      "The bar path appears generally controlled."
     ],
     "issues": [
-      "The depth achieved appears insufficient; the hip joint does not visibly descend below the top of the knees.",
-      "There is visible knee valgus (knees caving inward) during the bottom portion of the squat."
+      "The elbows do not appear to reach shoulder level or below at the top of the press (visible in frames 1-14).",
+      "There is visible upward movement/thrusting with the upper body during the ascent, suggesting potential use of leg drive or back arching for assistance."
     ]
   },
   "ipf_assessment": {
-    "verdict": "not_applicable",
+    "verdict": "invalid",
     "confidence": 0.9,
     "passed_criteria": [],
     "failed_criteria": [
-      "The hip joint did not visibly descend below the top of the knees (depth failure).",
-      "Visible knee valgus was observed during the descent/bottom portion."
+      "The elbows do not reach shoulder level or below at lockout (visible in frames 1-14).",
+      "There is visible upper-body thrusting/heaving during the ascent, which constitutes assistance."
     ],
-    "unverifiable_criteria": [
-      "Whether the start position met the 'upright locked-knee' requirement.",
-      "If there were any downward movements or bounces not visible in the sampled frames."
-    ]
+    "unverifiable_criteria": []
   },
-  "visibility_limitations": [],
-  "summary": "The lift was incomplete due to insufficient depth and poor knee tracking (valgus). The IPF verdict is uncertain because of potential issues with start position and movement control that are difficult to confirm from static frames."
+  "visibility_limitations": [
+    "The angle does not provide a clear view of the lifter's feet remaining flat throughout the entire lift."
+  ],
+  "summary": "Overall technique shows good setup but fails IPF criteria due to insufficient elbow depth and visible assistance during lockout."
 }

@@ -8,27 +8,25 @@
     "verdict": "uncertain",
     "confidence": 0.5,
     "strengths": [
-      "Lifter maintains a flat back on the bench.",
-      "Bar is pressed from chest level to shoulder height."
+      "head, shoulders, and buttocks remain on the bench; feet remain flat"
     ],
     "issues": [
-      "No clear evidence of locked elbow start or finish.",
-      "Possible heave/sink motion during press"
+      "motionless pause only if visually clear; no heave/sink, upper-body thrust, whole-bar downward movement, assistance, or deliberate contact with uprights."
     ]
   },
   "ipf_assessment": {
     "verdict": "uncertain",
     "confidence": 0.5,
-    "passed_criteria": [],
-    "failed_criteria": [
-      "Head, shoulders, and buttocks remain on the bench.",
-      "Bar touches chest or abdominal area."
+    "passed_criteria": [
+      "head, shoulders, and buttocks remain on the bench; feet remain flat"
     ],
-    "unverifiable_criteria": []
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "motionless pause only if visually clear; no heave/sink, upper-body thrust, whole-bar downward movement, assistance, or deliberate contact with uprights."
+    ]
   },
   "visibility_limitations": [
-    "No referee commands visible",
-    "No audio cues provided"
+    "head, shoulders, and buttocks remain on the bench; feet remain flat"
   ],
-  "summary": "The video depicts a lifter performing a bench press exercise. The technique assessment indicates uncertainty due to lack of clear evidence for locked elbow start or finish, and possible heave/sink motion during the press."
+  "summary": "The video depicts a lifter performing a bench press exercise. The barbell is loaded with red 'Eleiko' plates at each end (25 kg) and green 'ELEIKO' plates in the middle (10 kg), totaling 60 kg of weight. The spotter, wearing black shorts and a dark t-shirt, assists by holding the bar steady during the lift. Throughout the sequence, both individuals maintain their positions with minimal movement except for slight adjustments to ensure proper form and stability."
 }

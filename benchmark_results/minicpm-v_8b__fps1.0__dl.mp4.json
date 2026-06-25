@@ -8,28 +8,26 @@
     "verdict": "uncertain",
     "confidence": 0.5,
     "strengths": [
-      "Controlled re-rack"
+      "Controlled ascent without downward movement"
     ],
     "issues": [
-      "No visible evidence of thigh support or foot steps.",
-      "Hip joint below the top of the knees during descent."
+      "No thigh support observed"
     ]
   },
   "ipf_assessment": {
     "verdict": "invalid",
     "confidence": 1.0,
     "passed_criteria": [
+      "Continuous ascent without downward movement",
       "Controlled return with both hands"
     ],
     "failed_criteria": [
-      "No visible evidence of thigh support or foot steps.",
-      "Hip joint below the top of the knees during descent."
+      "No thigh support observed"
     ],
     "unverifiable_criteria": []
   },
   "visibility_limitations": [
-    "Hidden reasoning",
-    "Command-dependent rules"
+    "Hidden, obscured or angle-dependent evidence not considered."
   ],
-  "summary": "The video shows a lifter performing a deadlift. The technique assessment indicates that while some aspects of the lift are executed correctly (controlled re-rack), there is uncertainty regarding other criteria such as thigh support and foot steps, which could affect competition validity under IPF Technical Rulebook."
+  "summary": "The video depicts a lifter performing a deadlift. The technique assessment indicates that while the ascent and controlled return are observed as valid according to IPF criteria, thigh support is missing which makes it uncertain if this lift complies with competition validity under the IPF Technical Rulebook effective March 1, 2026."
 }

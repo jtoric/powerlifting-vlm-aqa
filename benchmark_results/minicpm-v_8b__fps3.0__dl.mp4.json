@@ -8,30 +8,28 @@
     "verdict": "uncertain",
     "confidence": 0.5,
     "strengths": [
-      "Controlled re-rack"
+      "controlled re-rack"
     ],
     "issues": [
-      "No thigh support",
-      "Foot steps visible during descent or ascent",
-      "Bar not held motionless at finish"
+      "no thigh support",
+      "foot steps visible during descent or ascent"
     ]
   },
   "ipf_assessment": {
-    "verdict": "uncertain",
-    "confidence": 0.5,
+    "verdict": "invalid",
+    "confidence": 1.0,
     "passed_criteria": [
-      "Controlled return with both hands"
+      "continuous ascent without downward movement",
+      "bar held motionless at finish"
     ],
     "failed_criteria": [
-      "No thigh support",
-      "Foot steps visible during descent or ascent",
-      "Bar not held motionless at finish"
+      "thigh support visible during descent or ascent",
+      "foot steps visible during descent or ascent"
     ],
     "unverifiable_criteria": []
   },
   "visibility_limitations": [
-    "Hidden referee commands and measurements are unverifiable.",
-    "Audio-dependent cues such as the Down command cannot be confirmed without clear evidence."
+    "Foot steps are not clearly visible, but their presence is suggested by the lifter's movement."
   ],
-  "summary": "The video depicts a lifter performing a deadlift. The technique assessment indicates uncertainty due to visible issues like lack of thigh support, foot steps during descent or ascent, and not holding the bar motionless at finish. Under IPF competition validity rules for March 1, 2026, it is uncertain whether this lift meets all criteria."
+  "summary": "The video depicts a deadlift exercise performed in an indoor gym setting. The individual starts with the barbell on the floor and proceeds to lift it while maintaining proper form throughout the ascent phase of the lift. However, there are visible issues such as thigh support during descent or ascent, which could potentially affect competition validity under IPF rules."
 }

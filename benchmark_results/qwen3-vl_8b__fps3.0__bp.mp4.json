@@ -8,34 +8,26 @@
     "verdict": "correct",
     "confidence": 1.0,
     "strengths": [
-      "head, shoulders, and buttocks remain on bench (visible in all frames)",
-      "feet remain flat (visible in all frames)",
-      "bar starts at chest level (visible in frame 1)",
-      "locked-elbow finish (frame 7 shows arms extended)",
-      "no heave/sink observed (continuous controlled ascent)"
+      "Head/shoulders/buttocks on bench visible throughout",
+      "Feet flat on floor visible",
+      "Bar touches chest during descent visible"
     ],
-    "issues": [
-      "spotter assistance visible during ascent (frames 4-6 show hands on bar)"
-    ]
+    "issues": []
   },
   "ipf_assessment": {
     "verdict": "invalid",
     "confidence": 1.0,
     "passed_criteria": [
-      "head, shoulders, and buttocks remain on bench",
-      "feet remain flat",
-      "legal-looking grip (hands gripping bar visible)",
-      "bar touches chest or abdominal area (initial position visible)",
-      "both elbows reach shoulder level or below (elbows extended at lockout)"
+      "Head/shoulders/buttocks on bench",
+      "Feet flat",
+      "Legal grip visible",
+      "Bar touches chest or abdominal area"
     ],
     "failed_criteria": [
-      "no assistance (spotter touching bar during ascent is visible assistance)"
+      "Assistance (spotter touches bar during lift)"
     ],
     "unverifiable_criteria": []
   },
-  "visibility_limitations": [
-    "no audio cues to verify commands",
-    "no referee presence visible"
-  ],
-  "summary": "Bench press with correct technique but invalid under IPF due to spotter assistance."
+  "visibility_limitations": [],
+  "summary": "Bench press with proper technique but invalid under IPF due to assistance."
 }

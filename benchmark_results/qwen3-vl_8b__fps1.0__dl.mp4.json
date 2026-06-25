@@ -2,30 +2,41 @@
   "exercise": {
     "label": "deadlift",
     "other_name": null,
-    "confidence": 1.0
+    "confidence": 0.95
   },
   "technique": {
-    "verdict": "correct",
-    "confidence": 0.95,
+    "verdict": "uncertain",
+    "confidence": 0.3,
     "strengths": [
-      "continuous ascent from bent-over position without downward movement during ascent"
+      "Continuous ascent without downward movement visible in frames",
+      "No foot steps observed"
     ],
-    "issues": []
+    "issues": [
+      "Thigh support unverifiable (not visible)",
+      "Erect finish with shoulders back and knees locked unverifiable (not visible)",
+      "Bar held motionless at finish unverifiable (not visible)",
+      "Controlled return with both hands unverifiable (not visible)"
+    ]
   },
   "ipf_assessment": {
     "verdict": "uncertain",
     "confidence": 0.3,
     "passed_criteria": [
-      "continuous ascent without downward movement during ascent",
-      "no foot steps"
+      "Continuous ascent without downward movement",
+      "No foot steps"
     ],
     "failed_criteria": [],
     "unverifiable_criteria": [
-      "erect finish",
-      "bar motionless at finish",
-      "no thigh support"
+      "no thigh support",
+      "erect finish with shoulders back and knees locked",
+      "bar held motionless at finish",
+      "controlled return with both hands"
     ]
   },
-  "visibility_limitations": [],
-  "summary": "deadlift with continuous ascent from bent-over position; IPF verdict uncertain due to unverifiable criteria"
+  "visibility_limitations": [
+    "Angle-dependent: Finish position not visible in frames",
+    "Hidden: Thigh contact with bar unverifiable",
+    "Audio-dependent: Down command unverifiable (not audible)"
+  ],
+  "summary": "General technique matches deadlift; IPF validity uncertain due to unverifiable criteria."
 }

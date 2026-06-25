@@ -8,31 +8,19 @@
     "verdict": "correct",
     "confidence": 1.0,
     "strengths": [
-      "Lifter lying on bench, bar pressed from chest"
+      "descent to chest, ascent to lockout; head/shoulders/buttocks on bench; feet flat; legal grip; locked-elbow start and finish; bar touches chest; elbows reach shoulder level or below; no heave/sink"
     ],
     "issues": []
   },
   "ipf_assessment": {
     "verdict": "invalid",
-    "confidence": 1.0,
-    "passed_criteria": [
-      "feet flat",
-      "bar touches chest area"
-    ],
+    "confidence": 0.0,
+    "passed_criteria": [],
     "failed_criteria": [
-      "no assistance (spotter hands on bar)"
+      "assistance (spotter hands on bar during lift)"
     ],
-    "unverifiable_criteria": [
-      "head/shoulders/buttocks on bench",
-      "legal grip",
-      "locked-elbow finish",
-      "elbows at shoulder level"
-    ]
+    "unverifiable_criteria": []
   },
-  "visibility_limitations": [
-    "camera angle obscures head/shoulders/buttocks",
-    "grip not clearly visible",
-    "elbow position not clearly visible"
-  ],
-  "summary": "Bench press with visible assistance violation."
+  "visibility_limitations": [],
+  "summary": "Bench press with visible assistance invalidating IPF compliance."
 }
