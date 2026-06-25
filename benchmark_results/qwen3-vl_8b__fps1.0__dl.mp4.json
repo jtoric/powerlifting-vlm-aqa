@@ -2,41 +2,33 @@
   "exercise": {
     "label": "deadlift",
     "other_name": null,
-    "confidence": 0.95
+    "confidence": 0.9
   },
   "technique": {
-    "verdict": "uncertain",
-    "confidence": 0.3,
+    "verdict": "correct",
+    "confidence": 0.9,
     "strengths": [
-      "Continuous ascent without downward movement visible in frames",
+      "Descent to ascent movement visible between frames (frame 1: bent over position, frame 2: upright position)",
+      "Continuous ascent without downward movement during ascent",
       "No foot steps observed"
     ],
-    "issues": [
-      "Thigh support unverifiable (not visible)",
-      "Erect finish with shoulders back and knees locked unverifiable (not visible)",
-      "Bar held motionless at finish unverifiable (not visible)",
-      "Controlled return with both hands unverifiable (not visible)"
-    ]
+    "issues": []
   },
   "ipf_assessment": {
     "verdict": "uncertain",
-    "confidence": 0.3,
+    "confidence": 0.7,
     "passed_criteria": [
-      "Continuous ascent without downward movement",
-      "No foot steps"
+      "continuous ascent without downward movement during ascent",
+      "no foot steps"
     ],
     "failed_criteria": [],
     "unverifiable_criteria": [
-      "no thigh support",
       "erect finish with shoulders back and knees locked",
       "bar held motionless at finish",
-      "controlled return with both hands"
+      "controlled return with both hands",
+      "down command (audio-dependent)"
     ]
   },
-  "visibility_limitations": [
-    "Angle-dependent: Finish position not visible in frames",
-    "Hidden: Thigh contact with bar unverifiable",
-    "Audio-dependent: Down command unverifiable (not audible)"
-  ],
-  "summary": "General technique matches deadlift; IPF validity uncertain due to unverifiable criteria."
+  "visibility_limitations": [],
+  "summary": "Deadlift performed with descent to ascent movement, continuous ascent without downward movement during ascent, no foot steps. IPF validity uncertain due to unverifiable criteria."
 }

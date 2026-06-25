@@ -3,49 +3,85 @@
 # Called by run_on_server.ps1 over SSH.
 set -e
 
+log() { echo -e "\033[36m[$(date '+%H:%M:%S')]\033[0m $*"; }
+ok()  { echo -e "\033[32m[$(date '+%H:%M:%S')] ✓ $*\033[0m"; }
+err() { echo -e "\033[31m[$(date '+%H:%M:%S')] ✗ $*\033[0m" >&2; }
+
 REMOTE_DIR="${1:-$HOME/mipropaper}"
 OLLAMA_SIF="$HOME/ollama.sif"
-PYTHON_SIF="$HOME/python.sif"
-PACKAGES_DIR="$HOME/packages"
+BENCHMARK_SIF="$HOME/benchmark.sif"
 
 cd "$REMOTE_DIR"
 
-# Pull Apptainer images once; skip if already present.
+# ---------------------------------------------------------------------------
+# Cleanup od prethodnog runa
+# ---------------------------------------------------------------------------
+
+log "Čišćenje starih Ollama procesa (portovi 11434, 11435)..."
+pkill -u "$(whoami)" -f "ollama serve" 2>/dev/null || true
+sleep 3
+
+log "Brisanje starih benchmark_results..."
+rm -rf "$REMOTE_DIR/benchmark_results"
+
+# ---------------------------------------------------------------------------
+# Images
+# ---------------------------------------------------------------------------
+
 if [ ! -f "$OLLAMA_SIF" ]; then
-    echo ">> Pulling ollama image (one-time, may take a while)..."
+    log "Pulling ollama image (jednom, može potrajati)..."
     apptainer pull "$OLLAMA_SIF" docker://ollama/ollama:latest
-fi
-if [ ! -f "$PYTHON_SIF" ]; then
-    echo ">> Pulling python image (one-time)..."
-    apptainer pull "$PYTHON_SIF" docker://python:3.11-slim
-fi
-
-# Install Python packages into a local dir (no root needed).
-if [ ! -d "$PACKAGES_DIR/ollama" ]; then
-    echo ">> Installing Python packages..."
-    apptainer exec "$PYTHON_SIF" pip install \
-        --target="$PACKAGES_DIR" \
-        ollama opencv-python-headless
+    ok "Ollama image spreman."
+else
+    ok "Ollama image već postoji, preskačem pull."
 fi
 
-# Start Ollama server in the background.
-echo ">> Starting Ollama server..."
+if [ ! -f "$BENCHMARK_SIF" ]; then
+    log "Building benchmark.sif (jednom, ~2 min)..."
+    apptainer build --fakeroot "$BENCHMARK_SIF" "$REMOTE_DIR/benchmark.def"
+    ok "benchmark.sif spreman."
+else
+    ok "benchmark.sif već postoji, preskačem build."
+fi
+
+# ---------------------------------------------------------------------------
+# Ollama serveri — po jedan GPU
+# ---------------------------------------------------------------------------
+
 mkdir -p "$HOME/.ollama"
-apptainer exec --nv \
-    --bind "$HOME/.ollama:/root/.ollama" \
-    "$OLLAMA_SIF" ollama serve &
-OLLAMA_PID=$!
-trap "kill $OLLAMA_PID 2>/dev/null" EXIT
 
-# Wait until server is ready.
+log "Pokretanje Ollama na GPU 0 (port 11434)..."
+NVIDIA_VISIBLE_DEVICES=0 apptainer exec -c --nv --nvccli \
+    --env OLLAMA_HOST=0.0.0.0:11434 \
+    --env OLLAMA_MODELS=/ollama_models \
+    --bind "$HOME/.ollama/models:/ollama_models" \
+    "$OLLAMA_SIF" ollama serve > /dev/null 2>&1 &
+PID0=$!
+
+log "Pokretanje Ollama na GPU 1 (port 11435)..."
+NVIDIA_VISIBLE_DEVICES=1 apptainer exec -c --nv --nvccli \
+    --env OLLAMA_HOST=0.0.0.0:11435 \
+    --env OLLAMA_MODELS=/ollama_models \
+    --bind "$HOME/.ollama/models:/ollama_models" \
+    "$OLLAMA_SIF" ollama serve > /dev/null 2>&1 &
+PID1=$!
+
+trap "kill $PID0 $PID1 2>/dev/null; wait $PID0 $PID1 2>/dev/null" EXIT
+
+log "Čekam oba Ollama servera..."
 until curl -s http://localhost:11434 > /dev/null 2>&1; do sleep 2; done
-echo ">> Ollama ready."
+until curl -s http://localhost:11435 > /dev/null 2>&1; do sleep 2; done
+ok "Oba Ollama servera su spremna."
 
-# Run benchmark.
-echo ">> Running benchmark..."
-apptainer exec --nv \
-    --env PYTHONPATH="$PACKAGES_DIR" \
+# ---------------------------------------------------------------------------
+# Benchmark
+# ---------------------------------------------------------------------------
+
+log "Pokretanje benchmarka (2 GPU-a paralelno)..."
+apptainer exec -c --nv --nvccli \
+    --env OLLAMA_HOSTS="http://localhost:11434,http://localhost:11435" \
     --bind "$REMOTE_DIR:/work" \
-    "$PYTHON_SIF" python /work/benchmark.py
+    --pwd /work \
+    "$BENCHMARK_SIF" python benchmark.py
 
-echo ">> Benchmark done."
+ok "Benchmark završen."

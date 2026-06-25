@@ -2,33 +2,31 @@
   "exercise": {
     "label": "deadlift",
     "other_name": null,
-    "confidence": 1.0
+    "confidence": 0.95
   },
   "technique": {
     "verdict": "correct",
-    "confidence": 1.0,
+    "confidence": 0.95,
     "strengths": [
-      "continuous ascent without downward movement during ascent visible in frames 1-3",
-      "erect finish with shoulders back and knees locked visible in frame 3",
-      "bar held motionless at finish visible in frame 3"
+      "Bent-over start with bar on floor; continuous ascent to standing position (lockout); controlled descent back to bent-over"
     ],
     "issues": []
   },
   "ipf_assessment": {
     "verdict": "valid",
-    "confidence": 1.0,
+    "confidence": 0.95,
     "passed_criteria": [
       "continuous ascent without downward movement during ascent",
+      "no thigh support",
       "erect finish with shoulders back and knees locked",
       "bar held motionless at finish",
-      "no thigh support (not visible but bar held in hands)",
-      "no foot steps"
+      "controlled return"
     ],
     "failed_criteria": [],
     "unverifiable_criteria": [
-      "Down command (audible evidence not visible)"
+      "Down command"
     ]
   },
   "visibility_limitations": [],
-  "summary": "Deadlift repetition with valid technique and IPF compliance based on visible movement."
+  "summary": "Deadlift performed correctly with visible adherence to IPF criteria; unverifiable criteria include down command."
 }

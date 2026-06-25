@@ -268,7 +268,11 @@ class AnalysisError(RuntimeError):
     """Raised when the model did not actually analyze the frames."""
 
 
-def analyze(frames: list[bytes], model: str) -> dict:
+def analyze(
+    frames: list[bytes],
+    model: str,
+    host: str = "http://localhost:11434",
+) -> dict:
     """Send frames to the model and return the parsed result as a dict.
 
     Uses Ollama structured output (format=ANALYSIS_SCHEMA) which guarantees valid
@@ -276,7 +280,8 @@ def analyze(frames: list[bytes], model: str) -> dict:
     did not receive/analyze the images (it sometimes returns an empty label or a
     "no image provided" message when the payload is too large).
     """
-    response = ollama.chat(
+    client = ollama.Client(host=host)
+    response = client.chat(
         model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},

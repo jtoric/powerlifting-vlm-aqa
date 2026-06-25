@@ -8,28 +8,30 @@
     "verdict": "correct",
     "confidence": 0.95,
     "strengths": [
-      "one descent to deep position (frames 2-4)",
-      "smooth upward movement without downward motion during ascent (frame 5)",
-      "no foot steps visible"
+      "Controlled descent and ascent visible in frames 2-4 (deep squat position with hips below knees)",
+      "No foot steps or assistance observed"
     ],
     "issues": []
   },
   "ipf_assessment": {
     "verdict": "valid",
-    "confidence": 1.0,
+    "confidence": 0.95,
     "passed_criteria": [
-      "upright locked-knee start and finish",
-      "one descent",
-      "hip joint below top of knees",
-      "no double bounce or downward movement during ascent",
-      "no foot steps",
-      "no assistance",
-      "no supportive elbow/arm contact with legs",
-      "controlled re-rack"
+      "Upright locked-knee start and finish (frames 1, 5-6)",
+      "One descent (frame 2-3)",
+      "Hip joint below top of knees (frames 2-3)",
+      "No double bounce or downward movement during ascent (frames 4-5)",
+      "No foot steps",
+      "No assistance",
+      "No supportive elbow/arm contact with legs"
     ],
     "failed_criteria": [],
-    "unverifiable_criteria": []
+    "unverifiable_criteria": [
+      "Down command (audible evidence required but not visible)"
+    ]
   },
-  "visibility_limitations": [],
-  "summary": "Squat performed with correct technique and IPF validity confirmed by visible criteria."
+  "visibility_limitations": [
+    "Camera angle does not show full body position for all criteria, but relevant parts are visible"
+  ],
+  "summary": "Squat performed with correct technique and IPF validity based on visible evidence."
 }

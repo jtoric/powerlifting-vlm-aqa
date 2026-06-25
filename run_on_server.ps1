@@ -6,12 +6,13 @@
     Windows/PowerShell version using Apptainer instead of Docker (no root required
     on the server). Uses scp (ships with Windows OpenSSH; no rsync needed).
 
-    1. Copies the project files (code + data) to the server.
-    2. Runs server_run.sh on the server (pulls Apptainer images on first run,
-       starts Ollama, runs benchmark.py).
-    3. Copies benchmark_results/ back to this machine.
+    1. Copies code files to the server (always — they are small).
+    2. Copies data/ only if the file count differs from the server.
+    3. Runs server_run.sh on the server (builds images on first run,
+       starts two Ollama instances (one per GPU), runs benchmark.py).
+    4. Copies benchmark_results/ back to this machine.
 
-    Server prereqs: Apptainer installed, NVIDIA driver (for GPU).
+    Server prereqs: Apptainer with fakeroot configured, NVIDIA driver.
 
 .PARAMETER Remote
     SSH target, e.g. user@host.
@@ -32,27 +33,72 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$StartTime = Get-Date
 
-# Files/dirs to send — explicitly listed to skip .venv, benchmark_results, .git, etc.
-$items = @(
+# Helper functions — opcije su inlinane da rade u svim verzijama PowerShella.
+#   StrictHostKeyChecking=accept-new  — auto-prihvaća novi host key, bez interaktivnog prompta
+#   BatchMode=yes                     — gasi sve interaktivne upite (zahtijeva key auth)
+function Invoke-SSH { param([string]$Cmd)
+    ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes $Remote $Cmd }
+function Invoke-SCP { param([string[]]$Src, [string]$Dest, [switch]$Recurse)
+    if ($Recurse) { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q -r $Src $Dest }
+    else          { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q    $Src $Dest } }
+
+function Write-Step { param([int]$n, [int]$total, [string]$msg)
+    Write-Host "[$n/$total] $msg" -ForegroundColor Cyan }
+function Write-Ok   { param([string]$msg)
+    Write-Host "    v $msg" -ForegroundColor Green }
+function Write-Skip { param([string]$msg)
+    Write-Host "    ~ $msg" -ForegroundColor Yellow }
+
+# Code files — always copy (tiny, <100 KB total)
+$codeFiles = @(
     "analyze_lift.py",
     "benchmark.py",
+    "benchmark.def",
     "requirements.txt",
-    "server_run.sh",
-    "data"
+    "server_run.sh"
 )
 
-Write-Host ">> Creating remote dir $RemoteDir ..."
-ssh $Remote "mkdir -p $RemoteDir"
+# ---------------------------------------------------------------------------
+Write-Step 1 4 "Priprema remote direktorija"
+Invoke-SSH "mkdir -p $RemoteDir"
+Write-Ok "Direktorij spreman: $RemoteDir"
 
-Write-Host ">> Copying project to ${Remote}:$RemoteDir ..."
-scp -r $items "${Remote}:$RemoteDir/"
+# ---------------------------------------------------------------------------
+Write-Step 2 4 "Kopiranje koda ($($codeFiles.Count) fajlova)"
+Invoke-SCP $codeFiles "${Remote}:${RemoteDir}/"
+Write-Ok "Kod kopiran."
 
-Write-Host ">> Running benchmark on server via Apptainer (first run pulls images + models)..."
-ssh $Remote "bash $RemoteDir/server_run.sh $RemoteDir"
+# ---------------------------------------------------------------------------
+Write-Step 3 4 "Provjera data/"
+$localCount = (Get-ChildItem "data" -File -Recurse -ErrorAction SilentlyContinue).Count
+$remoteCount = [int](Invoke-SSH "find $RemoteDir/data -type f 2>/dev/null | wc -l")
 
-Write-Host ">> Fetching results back to .\benchmark_results ..."
+if ($localCount -ne $remoteCount) {
+    Write-Host "    Kopiranje data/ (lokalno: $localCount, server: $remoteCount)..." -ForegroundColor Cyan
+    Invoke-SCP @("data") "${Remote}:${RemoteDir}/" -Recurse
+    Write-Ok "data/ sinkroniziran ($localCount fajlova)."
+} else {
+    Write-Skip "data/ preskočen — $localCount fajlova nepromijenjeno."
+}
+
+# ---------------------------------------------------------------------------
+Write-Step 4 4 "Pokretanje benchmarka na serveru"
+Write-Host "    (prvi put: build benchmark.sif + pull modeli — može trajati dulje)" -ForegroundColor Yellow
+Invoke-SSH "bash $RemoteDir/server_run.sh $RemoteDir"
+
+# ---------------------------------------------------------------------------
+Write-Host ""
+Write-Host "Preuzimanje rezultata..." -ForegroundColor Cyan
+$remoteResultsExist = (Invoke-SSH "test -d $RemoteDir/benchmark_results && echo yes || echo no").Trim()
+if ($remoteResultsExist -ne "yes") {
+    Write-Host "    GREŠKA: benchmark_results ne postoji na serveru — benchmark nije uspio." -ForegroundColor Red
+    exit 1
+}
 New-Item -ItemType Directory -Force -Path "benchmark_results" | Out-Null
-scp -r "${Remote}:$RemoteDir/benchmark_results/*" "benchmark_results/"
+Invoke-SCP @("${Remote}:${RemoteDir}/benchmark_results") "." -Recurse
 
-Write-Host ">> Done. Results in .\benchmark_results\ (see summary.csv)."
+$elapsed = [int]((Get-Date) - $StartTime).TotalSeconds
+Write-Host ""
+Write-Host "Gotovo za ${elapsed}s. Rezultati u .\benchmark_results\ (summary.csv)." -ForegroundColor Green

@@ -2,25 +2,37 @@
   "exercise": {
     "label": "bench_press",
     "other_name": null,
-    "confidence": 1.0
+    "confidence": 0.95
   },
   "technique": {
     "verdict": "correct",
-    "confidence": 1.0,
+    "confidence": 0.95,
     "strengths": [
-      "descent to chest, ascent to lockout; head/shoulders/buttocks on bench; feet flat; legal grip; locked-elbow start and finish; bar touches chest; elbows reach shoulder level or below; no heave/sink"
+      "descent to chest (bar touches chest)",
+      "ascent to lockout",
+      "feet flat on floor",
+      "head/shoulders/buttocks on bench"
     ],
     "issues": []
   },
   "ipf_assessment": {
-    "verdict": "invalid",
-    "confidence": 0.0,
-    "passed_criteria": [],
-    "failed_criteria": [
-      "assistance (spotter hands on bar during lift)"
+    "verdict": "uncertain",
+    "confidence": 0.7,
+    "passed_criteria": [
+      "bar touches chest or abdominal area (not belt)",
+      "feet flat",
+      "head/shoulders/buttocks on bench",
+      "legal grip"
     ],
-    "unverifiable_criteria": []
+    "failed_criteria": [],
+    "unverifiable_criteria": [
+      "motionless pause only if visually clear",
+      "no heave/sink"
+    ]
   },
-  "visibility_limitations": [],
-  "summary": "Bench press with visible assistance invalidating IPF compliance."
+  "visibility_limitations": [
+    "no visible motionless pause",
+    "no visible heave/sink"
+  ],
+  "summary": "Bench press performed with correct movement. IPF validity uncertain due to unverifiable criteria."
 }

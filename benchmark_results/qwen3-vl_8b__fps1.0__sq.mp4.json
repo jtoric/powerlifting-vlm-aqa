@@ -2,40 +2,39 @@
   "exercise": {
     "label": "squat",
     "other_name": null,
-    "confidence": 1.0
+    "confidence": 0.95
   },
   "technique": {
     "verdict": "correct",
-    "confidence": 1.0,
+    "confidence": 0.95,
     "strengths": [
-      "Upright locked-knee start and finish visible in frame 3 (ascent phase).",
-      "One descent observed between frames.",
-      "No foot steps visible throughout frames.",
-      "No assistance or supportive elbow/arm contact with legs visible."
+      "Descent from upright start to deep squat (frame 1), ascent to upright finish with locked knees (frame 3)",
+      "Hip joint below top of knees visible in descent frame (frame 1)",
+      "No foot steps observed",
+      "No assistance or supportive elbow/arm contact with legs"
     ],
-    "issues": [
-      "Hip joint below top of knees unverifiable (not clearly visible in frames).",
-      "Controlled re-rack not shown in clip."
-    ]
+    "issues": []
   },
   "ipf_assessment": {
     "verdict": "uncertain",
-    "confidence": 0.5,
+    "confidence": 0.85,
     "passed_criteria": [
-      "Upright locked-knee start and finish visible.",
-      "One descent observed.",
-      "No foot steps visible.",
-      "No assistance or supportive elbow/arm contact with legs visible."
+      "upright locked-knee start and finish",
+      "one descent",
+      "hip joint below top of knees",
+      "no double bounce or downward movement during ascent",
+      "no foot steps",
+      "no assistance",
+      "no supportive elbow/arm contact with legs"
     ],
     "failed_criteria": [],
     "unverifiable_criteria": [
-      "Hip joint depth relative to knee height",
-      "Re-rack control"
+      "controlled re-rack (not visible in frames)"
     ]
   },
   "visibility_limitations": [
-    "Camera angle obscures hip joint position relative to knees.",
-    "Clip does not show re-rack phase."
+    "down command unverifiable without audible evidence",
+    "controlled re-rack not visible"
   ],
-  "summary": "General technique is correct with visible evidence. IPF validity uncertain due to unverifiable criteria."
+  "summary": "Squat performed with proper form; IPF validity uncertain due to unverifiable criteria."
 }

@@ -2,32 +2,40 @@
   "exercise": {
     "label": "bench_press",
     "other_name": null,
-    "confidence": 1.0
+    "confidence": 0.9
   },
   "technique": {
-    "verdict": "correct",
-    "confidence": 1.0,
+    "verdict": "uncertain",
+    "confidence": 0.8,
     "strengths": [
-      "Head/shoulders/buttocks on bench visible throughout",
-      "Feet flat on floor visible",
-      "Bar touches chest during descent visible"
+      "Lifter lying on bench, bar pressed from chest level"
     ],
-    "issues": []
+    "issues": [
+      "Spotter assistance during ascent (visible in frames 5-7)"
+    ]
   },
   "ipf_assessment": {
     "verdict": "invalid",
-    "confidence": 1.0,
+    "confidence": 0.9,
     "passed_criteria": [
-      "Head/shoulders/buttocks on bench",
-      "Feet flat",
-      "Legal grip visible",
-      "Bar touches chest or abdominal area"
+      "Head, shoulders, and buttocks remain on bench",
+      "Feet remain flat",
+      "Grip visible (hands gripping bar)",
+      "Bar touches chest or abdominal area (not belt)"
     ],
     "failed_criteria": [
-      "Assistance (spotter touches bar during lift)"
+      "No assistance (spotter hands on bar during ascent)"
     ],
-    "unverifiable_criteria": []
+    "unverifiable_criteria": [
+      "Referee commands (audible)",
+      "Equipment approval (not visible)",
+      "Measurements (not visible)",
+      "Body positions hidden by camera angle"
+    ]
   },
-  "visibility_limitations": [],
-  "summary": "Bench press with proper technique but invalid under IPF due to assistance."
+  "visibility_limitations": [
+    "No clear view of bar path beyond chest level",
+    "Spotter's hands partially obscured in frames 5-7"
+  ],
+  "summary": "Bench press with visible spotter assistance during ascent violates IPF rule prohibiting assistance."
 }
