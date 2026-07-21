@@ -1,0 +1,13 @@
+model,fps,true,predicted,count
+gemma4:e4b,3.0,bench_press,bench_press,1
+gemma4:e4b,3.0,deadlift,squat,1
+gemma4:e4b,3.0,squat,squat,1
+minicpm-v:8b,3.0,bench_press,bench_press,1
+minicpm-v:8b,3.0,deadlift,squat,1
+minicpm-v:8b,3.0,squat,deadlift,1
+qwen3-vl:4b,3.0,bench_press,bench_press,1
+qwen3-vl:4b,3.0,deadlift,deadlift,1
+qwen3-vl:4b,3.0,squat,squat,1
+qwen3-vl:8b,3.0,bench_press,bench_press,1
+qwen3-vl:8b,3.0,deadlift,deadlift,1
+qwen3-vl:8b,3.0,squat,squat,1

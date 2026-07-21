@@ -1,34 +1,49 @@
 {
-  "exercise": {
-    "label": "squat",
-    "other_name": null,
-    "confidence": 0.95
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "sq.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 15.9
   },
-  "technique": {
-    "verdict": "needs_correction",
-    "confidence": 0.85,
-    "strengths": [
-      "The lifter maintains a relatively upright torso throughout the descent and ascent."
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 0.9
+    },
+    "visibility_limitations": [
+      "The camera angle makes judging the full depth of the squat difficult, especially at the bottom."
     ],
-    "issues": [
-      "The depth achieved appears to be slightly insufficient (hip joint not visibly below knee level).",
-      "There is visible forward lean in the upper back at various points during the lift."
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "not_applicable",
-    "confidence": 0.9,
-    "passed_criteria": [],
-    "failed_criteria": [
-      "The depth criterion (hip joint below top of knees) is not definitively met based on visible evidence."
-    ],
-    "unverifiable_criteria": [
-      "Start position and lockout stability are difficult to assess due to the nature of video frames."
-    ]
-  },
-  "visibility_limitations": [
-    "Only a limited range of motion (descent/ascent) is captured across multiple frames.",
-    "The exact starting depth and final lockout position cannot be fully confirmed."
-  ],
-  "summary": "The lifter performed a squat movement. While the overall form appears controlled, achieving full depth below knee level was questionable in this sample. The IPF assessment remains uncertain due to visible limitations in confirming all required criteria (especially depth) across the sampled frames."
+    "summary": "The lifter performs a squat with good bar path and overall control. However, based on the visible frames, the hip crease does not descend below the top of the knee at the lowest point, resulting in an insufficient depth violation.",
+    "feedback": "Focus on achieving greater depth by actively driving the hips down past your knees to ensure full range of motion."
+  }
 }

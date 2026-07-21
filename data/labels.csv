@@ -1,0 +1,4 @@
+video,label,angle,notes,sq_ipf_depth,sq_ipf_downward_movement,sq_ipf_no_lockout,sq_tech_knee_valgus,sq_tech_hip_shoot,sq_tech_uneven_bar,bp_ipf_no_pause,bp_ipf_butt_lift,bp_ipf_downward_movement,bp_ipf_no_lockout,bp_tech_bar_instability,bp_tech_uneven_bar,bp_tech_bounce,dl_ipf_hitching,dl_ipf_downward_movement,dl_ipf_soft_lockout,dl_tech_rounded_back,dl_tech_bar_drift,dl_tech_hip_shoot
+bp.mp4,bench_press,,,,,,,,,,,,,,,,,,,,,
+dl.mp4,deadlift,,,,,,,,,,,,,,,,,,,,,
+sq.mp4,squat,,,,,,,,,,,,,,,,,,,,,

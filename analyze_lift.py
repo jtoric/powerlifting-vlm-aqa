@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Analyze powerlifting videos with Gemma 4 via Ollama.
+"""Analyze powerlifting videos with a multimodal model via Ollama.
 
 The script samples frames from a video, sends them to a multimodal model, and
-reports which exercise is shown and whether it is performed with correct form,
-plus an observable IPF competition-validity assessment.
+reports which exercise is shown plus a closed-set error assessment: every error
+in the taxonomy (taxonomy.py) is judged present / absent / not_visible /
+not_applicable, and an observable IPF competition-validity verdict is derived.
 
 Pipeline (one model call):
     extract_frames()  -> sample + downscale frames to JPEG bytes
@@ -27,6 +28,15 @@ from pathlib import Path
 import cv2
 import ollama
 
+from taxonomy import (
+    ERROR_IDS,
+    LIFT_OF,
+    LIFTS,
+    PREDICTION_VALUES,
+    TAXONOMY,
+    derive_ipf_verdict,
+)
+
 DEFAULT_MODEL = "gemma4:e4b"
 
 # Longest frame side (px) before sending to the model. Larger images are often
@@ -46,13 +56,12 @@ MAX_FRAMES_CAP = 20
 # ---------------------------------------------------------------------------
 
 # Allowed enum values for each field. Used both in the schema (to constrain the
-# model) and when rendering output (see _TECHNIQUE_LABELS / _IPF_LABELS below).
+# model) and when rendering output (see _IPF_LABELS below).
 EXERCISE_LABELS = {"squat", "bench_press", "deadlift", "other", "uncertain"}
-TECHNIQUE_VERDICTS = {"correct", "needs_correction", "uncertain"}
-IPF_VERDICTS = {"valid", "invalid", "uncertain", "not_applicable"}
 
 # JSON schema passed to Ollama (format=) to guarantee valid, structured output
-# matching exactly these fields.
+# matching exactly these fields. Every taxonomy error ID is a REQUIRED key so a
+# model cannot silently omit items (which would break recall computation).
 ANALYSIS_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
@@ -67,53 +76,44 @@ ANALYSIS_SCHEMA = {
             },
             "required": ["label", "other_name", "confidence"],
         },
-        "technique": {
+        "errors": {
             "type": "object",
             "additionalProperties": False,
             "properties": {
-                "verdict": {"type": "string", "enum": sorted(TECHNIQUE_VERDICTS)},
-                "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-                "strengths": {"type": "array", "items": {"type": "string"}},
-                "issues": {"type": "array", "items": {"type": "string"}},
+                eid: {"type": "string", "enum": sorted(PREDICTION_VALUES)}
+                for eid in ERROR_IDS
             },
-            "required": ["verdict", "confidence", "strengths", "issues"],
-        },
-        "ipf_assessment": {
-            "type": "object",
-            "additionalProperties": False,
-            "properties": {
-                "verdict": {"type": "string", "enum": sorted(IPF_VERDICTS)},
-                "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-                "passed_criteria": {"type": "array", "items": {"type": "string"}},
-                "failed_criteria": {"type": "array", "items": {"type": "string"}},
-                "unverifiable_criteria": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                },
-            },
-            "required": [
-                "verdict",
-                "confidence",
-                "passed_criteria",
-                "failed_criteria",
-                "unverifiable_criteria",
-            ],
+            "required": ERROR_IDS,
         },
         "visibility_limitations": {"type": "array", "items": {"type": "string"}},
         "summary": {"type": "string"},
+        "feedback": {"type": "string"},
     },
     "required": [
         "exercise",
-        "technique",
-        "ipf_assessment",
+        "errors",
         "visibility_limitations",
         "summary",
+        "feedback",
     ],
 }
 
 SYSTEM_PROMPT = """You are a careful video analyst specializing in powerlifting.
 Return only one JSON object matching the requested schema. Do not include markdown,
 commentary, hidden reasoning, or text before or after the JSON."""
+
+def _checklist_text() -> str:
+    """Render the error taxonomy as a per-lift checklist for the prompt."""
+    display = {"squat": "SQUAT", "bench_press": "BENCH PRESS", "deadlift": "DEADLIFT"}
+    blocks = []
+    for lift in LIFTS:
+        lines = [f"{display[lift]} errors:"]
+        for eid, track, desc in TAXONOMY[lift]:
+            tag = "IPF rule violation" if track == "ipf" else "technique fault"
+            lines.append(f"- {eid} ({tag}): {desc}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
 
 ANALYSIS_PROMPT = """You are given {n} SEPARATE video frames from one clip of a single \
 repetition, in chronological order (frame 1 = earliest, frame {n} = latest). These are \
@@ -126,44 +126,40 @@ Identify the exercise from the lifter's body position and how the bar is held:
 - bench press: lifter lying on a bench, pressing the bar up from the chest.
 - deadlift: standing, bar held in hands with arms hanging, lifted from the floor.
 
-Then analyze the clip as one primary exercise.
+Then judge the repetition against the error checklist below. For EVERY error ID
+output exactly one value:
+- present: the error clearly occurs in the frames.
+- absent: the relevant body/bar region is visible across the movement and the
+  error does not occur.
+- not_visible: the camera angle, framing, or frame timing prevents a judgement.
+- not_applicable: the error belongs to a lift other than the one in the clip.
+  Every error of the two lifts NOT shown must be not_applicable.
 
-Make two separate assessments:
-1. General exercise technique based only on visible movement.
-2. Observable competition validity under the IPF Technical Rulebook, version 3,
-   effective March 1, 2026.
+Error checklist ("IPF rule violation" items would make the attempt invalid under
+the IPF Technical Rulebook; "technique fault" items are coaching-level faults):
+
+{checklist}
 
 Evidence rules:
-- Use only evidence visible in the sampled video frames.
-- Do not infer referee commands, audio cues, equipment approval, measurements, or
-  body positions hidden by the camera angle.
-- Put every relevant hidden, obscured, command-dependent, audio-dependent, or
-  angle-dependent rule in unverifiable_criteria and make the IPF verdict uncertain
-  unless a separately visible failure proves the lift invalid.
-- A visible failed criterion makes the IPF verdict invalid.
-- Use valid only when all criteria relevant to the observed clip are clearly visible
-  and passed. This will be uncommon for non-competition footage.
-- Use not_applicable only when the exercise is visibly not squat, bench press, or
-  deadlift. If exercise identity is uncertain, use an uncertain IPF verdict.
-- Keep general technique separate from IPF validity. Do not provide medical advice.
-- Keep list items short and evidence-specific.
+- Use only evidence visible in the sampled video frames. Do not infer referee
+  commands, audio cues, or body positions hidden by the camera angle.
+- The frames are sparse samples: a brief event (a chest pause, a bounce, a
+  momentary downward movement) can fall between frames. Judge such items from
+  bar position changes across consecutive frames, and use not_visible when the
+  timing genuinely cannot be established.
+- Prefer not_visible over guessing, but do not use it as a default: commit to
+  present or absent whenever the frames give clear evidence.
+- List camera/framing constraints that affected your judgement in
+  visibility_limitations, as short items.
 
-Observable IPF criteria to consider:
-- Squat: upright locked-knee start and finish; one descent; hip joint below the top
-  of the knees; no double bounce or downward movement during ascent; no foot steps;
-  no assistance; no supportive elbow/arm contact with legs; controlled re-rack.
-- Bench press: head, shoulders, and buttocks remain on the bench; feet remain flat;
-  legal-looking grip only if clearly visible; locked-elbow start and finish; bar
-  touches chest or abdominal area, not belt; both elbows reach shoulder level or
-  below; motionless pause only if visually clear; no heave/sink, upper-body thrust,
-  whole-bar downward movement, assistance, or deliberate contact with uprights.
-- Deadlift: continuous ascent without downward movement; no thigh support; no foot
-  steps; erect finish with shoulders back and knees locked; bar held motionless at
-  finish; controlled return with both hands. The Down command itself is unverifiable
-  without clear audible evidence and must not be inferred.
+summary: 2-3 sentences describing what happens in the clip and your overall
+assessment. feedback: one or two sentences of concrete coaching advice the
+lifter could act on next session; empty string if nothing to improve is visible.
 
 All confidence values must be numbers from 0.0 through 1.0. other_name must be a
-short exercise name only when label is other; otherwise it must be null."""
+short exercise name only when label is other; otherwise it must be null.""".replace(
+    "{checklist}", _checklist_text()
+)
 
 
 # ---------------------------------------------------------------------------
@@ -335,11 +331,6 @@ def _parse_result(content: str) -> dict:
 # ---------------------------------------------------------------------------
 
 # Map the schema's enum values to the labels shown in the console output.
-_TECHNIQUE_LABELS = {
-    "correct": "CORRECT",
-    "needs_correction": "NEEDS CORRECTION",
-    "uncertain": "uncertain",
-}
 _IPF_LABELS = {
     "valid": "VALID (good lift)",
     "invalid": "INVALID (no lift)",
@@ -377,18 +368,29 @@ def format_result(result: dict) -> str:
         label = f"other ({exercise['other_name']})"
     lines.append(f"Exercise: {label}{_format_conf(exercise.get('confidence'))}")
 
-    technique = result.get("technique") or {}
-    verdict = _TECHNIQUE_LABELS.get(technique.get("verdict"), "not assessed")
-    lines.append(f"Technique: {verdict}{_format_conf(technique.get('confidence'))}")
-    _format_list(lines, "  Strengths", technique.get("strengths"))
-    _format_list(lines, "  Issues", technique.get("issues"))
+    errors = result.get("errors") or {}
+    # Group by the model's verdict; errors of non-identified lifts (whether
+    # marked not_applicable or not) are only shown when marked present.
+    by_value: dict[str, list[str]] = {}
+    for eid in ERROR_IDS:
+        by_value.setdefault(errors.get(eid, ""), []).append(eid)
+    _format_list(lines, "Errors present", by_value.get("present"))
+    _format_list(lines, "Not visible", [
+        eid for eid in by_value.get("not_visible", [])
+        if exercise.get("label") == LIFT_OF[eid]
+    ])
+    absent = [
+        eid for eid in by_value.get("absent", [])
+        if exercise.get("label") == LIFT_OF[eid]
+    ]
+    if absent:
+        lines.append(f"Checked and absent: {len(absent)} errors")
 
-    ipf = result.get("ipf_assessment") or {}
-    ipf_verdict = _IPF_LABELS.get(ipf.get("verdict"), "unknown")
-    lines.append(f"IPF assessment: {ipf_verdict}{_format_conf(ipf.get('confidence'))}")
-    _format_list(lines, "  Passed", ipf.get("passed_criteria"))
-    _format_list(lines, "  Failed", ipf.get("failed_criteria"))
-    _format_list(lines, "  Unverifiable", ipf.get("unverifiable_criteria"))
+    # The IPF verdict is not a model output - it is derived from the model's
+    # own error marks so it can never contradict them.
+    if exercise.get("label") in LIFTS:
+        verdict = derive_ipf_verdict(errors, exercise["label"])
+        lines.append(f"IPF assessment (derived): {_IPF_LABELS[verdict]}")
 
     _format_list(lines, "Visibility limitations",
                  result.get("visibility_limitations"))
@@ -396,6 +398,9 @@ def format_result(result: dict) -> str:
     summary = result.get("summary")
     if summary:
         lines.append(f"Summary: {summary}")
+    feedback = result.get("feedback")
+    if feedback:
+        lines.append(f"Feedback: {feedback}")
 
     return "\n".join(lines)
 

@@ -1,32 +1,49 @@
 {
-  "exercise": {
-    "label": "squat",
-    "other_name": null,
-    "confidence": 0.95
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 8,
+    "status": "ok",
+    "seconds": 18.6
   },
-  "technique": {
-    "verdict": "needs_correction",
-    "confidence": 0.85,
-    "strengths": [
-      "The lifter maintains a relatively upright torso throughout the descent and ascent.",
-      "The bar path appears vertical."
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "present",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 0.9
+    },
+    "visibility_limitations": [
+      "The camera angle makes judging the full range of motion and specific spinal positions difficult, especially at depth."
     ],
-    "issues": [
-      "The depth achieved is questionable; the hip joint does not appear to descend below the top of the knees (visible in frames 3-6).",
-      "Knee tracking seems slightly inward at times, suggesting potential valgus collapse."
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "invalid",
-    "confidence": 0.9,
-    "passed_criteria": [],
-    "failed_criteria": [
-      "The hip joint did not visibly descend below the top of the knees (visible in frames 3-6)."
-    ],
-    "unverifiable_criteria": []
-  },
-  "visibility_limitations": [
-    "Video quality and angle limit full assessment of knee tracking and ankle mobility."
-  ],
-  "summary": "The lifter performed a squat. The technique shows good torso positioning but fails to achieve adequate depth according to IPF standards (hip below knees)."
+    "summary": "The lifter performs a squat with noticeable knee valgus (knees caving inward) during both the descent and ascent. Furthermore, the lifter fails to achieve adequate depth, as the hip crease does not descend below the top of the knee. The attempt is invalid due to multiple technical faults and failing to meet IPF depth standards.",
+    "feedback": "Focus on maintaining proper knee tracking throughout the entire squat movement; actively push knees out against resistance to prevent valgus collapse."
+  }
 }

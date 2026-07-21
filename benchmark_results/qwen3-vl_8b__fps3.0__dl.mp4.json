@@ -1,32 +1,49 @@
 {
-  "exercise": {
-    "label": "deadlift",
-    "other_name": null,
-    "confidence": 0.95
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "dl.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 8,
+    "status": "ok",
+    "seconds": 25.3
   },
-  "technique": {
-    "verdict": "correct",
-    "confidence": 0.95,
-    "strengths": [
-      "Bent-over start with bar on floor; continuous ascent to standing position (lockout); controlled descent back to bent-over"
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "ipf_assessment": {
+      "verdict": "valid",
+      "confidence": 1.0
+    },
+    "visibility_limitations": [
+      "Camera angle focuses on lifter's upper body and bar, but frames capture full movement without hidden angles."
     ],
-    "issues": []
-  },
-  "ipf_assessment": {
-    "verdict": "valid",
-    "confidence": 0.95,
-    "passed_criteria": [
-      "continuous ascent without downward movement during ascent",
-      "no thigh support",
-      "erect finish with shoulders back and knees locked",
-      "bar held motionless at finish",
-      "controlled return"
-    ],
-    "failed_criteria": [],
-    "unverifiable_criteria": [
-      "Down command"
-    ]
-  },
-  "visibility_limitations": [],
-  "summary": "Deadlift performed correctly with visible adherence to IPF criteria; unverifiable criteria include down command."
+    "summary": "The lifter performs a deadlift with proper form—bar moves vertically without hitching or downward movement, and lockout is achieved. No IPF rule violations observed.",
+    "feedback": "Focus on maintaining a consistent bar path to avoid any drift during the pull."
+  }
 }

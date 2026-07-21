@@ -1,41 +1,49 @@
 {
-  "exercise": {
-    "label": "bench_press",
-    "other_name": null,
-    "confidence": 0.9
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "bp.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 19.3
   },
-  "technique": {
-    "verdict": "uncertain",
-    "confidence": 0.8,
-    "strengths": [
-      "Lifter lying on bench, bar pressed from chest level"
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 1.0
+    },
+    "visibility_limitations": [
+      "Camera angle shows the lifter's upper body and bar path clearly; no hidden movements or angles preventing judgment of bench press mechanics."
     ],
-    "issues": [
-      "Spotter assistance during ascent (visible in frames 5-7)"
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "invalid",
-    "confidence": 0.9,
-    "passed_criteria": [
-      "Head, shoulders, and buttocks remain on bench",
-      "Feet remain flat",
-      "Grip visible (hands gripping bar)",
-      "Bar touches chest or abdominal area (not belt)"
-    ],
-    "failed_criteria": [
-      "No assistance (spotter hands on bar during ascent)"
-    ],
-    "unverifiable_criteria": [
-      "Referee commands (audible)",
-      "Equipment approval (not visible)",
-      "Measurements (not visible)",
-      "Body positions hidden by camera angle"
-    ]
-  },
-  "visibility_limitations": [
-    "No clear view of bar path beyond chest level",
-    "Spotter's hands partially obscured in frames 5-7"
-  ],
-  "summary": "Bench press with visible spotter assistance during ascent violates IPF rule prohibiting assistance."
+    "summary": "The lifter performs a bench press with continuous upward movement from chest to lockout, showing no visible pause on the chest before pressing. This violates IPF rule bp_ipf_no_pause.",
+    "feedback": "Add a deliberate pause at the bottom (chest position) before initiating the press to meet IPF requirements."
+  }
 }

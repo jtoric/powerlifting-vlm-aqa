@@ -4,6 +4,9 @@ A Python script that detects **which exercise** is shown in a powerlifting video
 and assesses **whether the form is correct**, using the multimodal Gemma 4 model
 locally via [Ollama](https://ollama.com). Results are printed to the console.
 
+## Paper abstract
+Personalized strength coaching is expensive and lacks scalability. Automate action quality assessment (AQA) could change that, helping lifters train safely when a coach is not in the room. Yet the field has been held back by two persistent problems: there are very few realistic datasets, and most existing work depends on motion-capture rigs that simply do not survive contact with an ordinary gym. We address this with a dataset of real-world videos of the three competition lifts, squat, bench press and deadlift, recorded in the wild across different gyms, camera angles, lighting, and lifters of every skill level. Every video carries movement-specific quality labels that capture the technical faults and execution standards a coach actually looks for. We use this dataset to evaluate a range of open-source vision-language models on AQA, testing how well the models recognize each lift, catch technical errors, and generate feedback a lifter could use, all without any task-specific fine-tuning. We map out where current open-source models do well and where they fall short on fine-grained, domain-specific motion, and we show how wide the gap still is between general visual reasoning and the precision real technique assessment demands.
+
 ## Current status
 
 The script works with the **`gemma4:e4b`** model using **default parameters** (no

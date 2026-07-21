@@ -8,6 +8,8 @@ ok()  { echo -e "\033[32m[$(date '+%H:%M:%S')] ✓ $*\033[0m"; }
 err() { echo -e "\033[31m[$(date '+%H:%M:%S')] ✗ $*\033[0m" >&2; }
 
 REMOTE_DIR="${1:-$HOME/mipropaper}"
+shift || true
+BENCH_ARGS=("$@")   # proslijeđeno u benchmark.py (npr. --force, --models ...)
 OLLAMA_SIF="$HOME/ollama.sif"
 BENCHMARK_SIF="$HOME/benchmark.sif"
 
@@ -21,8 +23,8 @@ log "Čišćenje starih Ollama procesa (portovi 11434, 11435)..."
 pkill -u "$(whoami)" -f "ollama serve" 2>/dev/null || true
 sleep 3
 
-log "Brisanje starih benchmark_results..."
-rm -rf "$REMOTE_DIR/benchmark_results"
+# benchmark_results se NE briše: benchmark.py ima resume (preskače spremljene
+# runove) pa prekinuti run nastavlja gdje je stao. Za svjež run: --force.
 
 # ---------------------------------------------------------------------------
 # Images
@@ -82,6 +84,6 @@ apptainer exec -c --nv --nvccli \
     --env OLLAMA_HOSTS="http://localhost:11434,http://localhost:11435" \
     --bind "$REMOTE_DIR:/work" \
     --pwd /work \
-    "$BENCHMARK_SIF" python benchmark.py
+    "$BENCHMARK_SIF" python benchmark.py "${BENCH_ARGS[@]}"
 
 ok "Benchmark završen."

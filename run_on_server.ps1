@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Deploy the benchmark to a remote GPU server, run it via Apptainer, fetch results.
 
@@ -29,7 +29,10 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Remote,
 
-    [string]$RemoteDir = "~/mipropaper"
+    [string]$RemoteDir = "~/mipropaper",
+
+    # Dodatni argumenti za benchmark.py, npr. "--force" ili "--models qwen3-vl:8b"
+    [string]$BenchArgs = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -39,10 +42,17 @@ $StartTime = Get-Date
 #   StrictHostKeyChecking=accept-new  — auto-prihvaća novi host key, bez interaktivnog prompta
 #   BatchMode=yes                     — gasi sve interaktivne upite (zahtijeva key auth)
 function Invoke-SSH { param([string]$Cmd)
-    ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes $Remote $Cmd }
+    $out = ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes $Remote $Cmd
+    if ($LASTEXITCODE -ne 0) {
+        throw "SSH neuspješan (exit $LASTEXITCODE). Ako je 'Permission denied', pokreni: .\setup_ssh_key.ps1 $Remote"
+    }
+    $out }
 function Invoke-SCP { param([string[]]$Src, [string]$Dest, [switch]$Recurse)
     if ($Recurse) { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q -r $Src $Dest }
-    else          { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q    $Src $Dest } }
+    else          { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q    $Src $Dest }
+    if ($LASTEXITCODE -ne 0) {
+        throw "SCP neuspješan (exit $LASTEXITCODE): $($Src -join ', ') -> $Dest"
+    } }
 
 function Write-Step { param([int]$n, [int]$total, [string]$msg)
     Write-Host "[$n/$total] $msg" -ForegroundColor Cyan }
@@ -55,6 +65,8 @@ function Write-Skip { param([string]$msg)
 $codeFiles = @(
     "analyze_lift.py",
     "benchmark.py",
+    "taxonomy.py",
+    "evaluate.py",
     "benchmark.def",
     "requirements.txt",
     "server_run.sh"
@@ -81,12 +93,18 @@ if ($localCount -ne $remoteCount) {
     Write-Ok "data/ sinkroniziran ($localCount fajlova)."
 } else {
     Write-Skip "data/ preskočen — $localCount fajlova nepromijenjeno."
+    # Broj fajlova ne hvata izmjene sadržaja — labels.csv (anotacije) se zato
+    # kopira uvijek, sitan je.
+    if (Test-Path "data/labels.csv") {
+        Invoke-SCP @("data/labels.csv") "${Remote}:${RemoteDir}/data/"
+        Write-Ok "data/labels.csv osvježen."
+    }
 }
 
 # ---------------------------------------------------------------------------
 Write-Step 4 4 "Pokretanje benchmarka na serveru"
 Write-Host "    (prvi put: build benchmark.sif + pull modeli — može trajati dulje)" -ForegroundColor Yellow
-Invoke-SSH "bash $RemoteDir/server_run.sh $RemoteDir"
+Invoke-SSH "bash $RemoteDir/server_run.sh $RemoteDir $BenchArgs"
 
 # ---------------------------------------------------------------------------
 Write-Host ""

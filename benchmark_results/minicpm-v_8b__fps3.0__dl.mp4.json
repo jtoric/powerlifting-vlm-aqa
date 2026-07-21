@@ -1,35 +1,49 @@
 {
-  "exercise": {
-    "label": "deadlift",
-    "other_name": null,
-    "confidence": 1.0
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 8,
+    "status": "ok",
+    "seconds": 10.1
   },
-  "technique": {
-    "verdict": "uncertain",
-    "confidence": 0.5,
-    "strengths": [
-      "controlled re-rack"
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": "squats",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "not_visible",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "not_visible",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "ipf_assessment": {
+      "verdict": "valid",
+      "confidence": 1.0
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess certain errors."
     ],
-    "issues": [
-      "no thigh support",
-      "foot steps visible during descent or ascent"
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "invalid",
-    "confidence": 1.0,
-    "passed_criteria": [
-      "continuous ascent without downward movement",
-      "bar held motionless at finish"
-    ],
-    "failed_criteria": [
-      "thigh support visible during descent or ascent",
-      "foot steps visible during descent or ascent"
-    ],
-    "unverifiable_criteria": []
-  },
-  "visibility_limitations": [
-    "Foot steps are not clearly visible, but their presence is suggested by the lifter's movement."
-  ],
-  "summary": "The video depicts a deadlift exercise performed in an indoor gym setting. The individual starts with the barbell on the floor and proceeds to lift it while maintaining proper form throughout the ascent phase of the lift. However, there are visible issues such as thigh support during descent or ascent, which could potentially affect competition validity under IPF rules."
+    "summary": "This video shows a squat exercise performed by an individual in what appears to be a gym setting. The barbell is loaded with red and blue weight plates on each side. Throughout the sequence of frames, the lifter maintains proper form during the descent and ascent phases of the squat movement.",
+    "feedback": "To improve this technique, ensure that your knees bend at least 90 degrees before lowering into a deep squat position to maintain hip flexion throughout the lift."
+  }
 }

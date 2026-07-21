@@ -1,37 +1,50 @@
 {
-  "exercise": {
-    "label": "deadlift",
-    "other_name": null,
-    "confidence": 1.0
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 5.3
   },
-  "technique": {
-    "verdict": "uncertain",
-    "confidence": 0.5,
-    "strengths": [
-      "Upright start and finish with knees locked.",
-      "Continuous ascent without downward movement."
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 0.8
+    },
+    "visibility_limitations": [
+      "The lifter's knees are visibly bent during the descent, indicating a lack of depth.",
+      "There is no clear evidence that there was any downward movement of the bar during the ascent."
     ],
-    "issues": [
-      "No thigh support observed during the lift.",
-      "Foot steps are not visible, but no foot steps can be confirmed from this angle.",
-      "Bar held motionless at the top of the lift; controlled return is evident with both hands."
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "uncertain",
-    "confidence": 0.5,
-    "passed_criteria": [
-      "Continuous ascent without downward movement.",
-      "Bar held motionless at the top of the lift; controlled return is evident with both hands."
-    ],
-    "failed_criteria": [],
-    "unverifiable_criteria": [
-      "No thigh support observed during the lift.",
-      "Foot steps are not visible, but no foot steps can be confirmed from this angle."
-    ]
-  },
-  "visibility_limitations": [
-    "The lifter's head is obscured by the barbell and his feet cannot be seen."
-  ],
-  "summary": "Based on observable evidence in these frames, it appears that a deadlift was performed. The technique demonstrated shows an upright start with knees locked, continuous ascent without downward movement during the lift, and controlled return at the top of the lift with both hands."
+    "summary": "This video shows an individual performing a deadlift. The lift appears to be performed with proper form initially but lacks sufficient depth at the lowest point and does not reach full lockout, indicating potential errors in technique.",
+    "feedback": "To improve this performance, focus on achieving deeper hip flexion during the descent of the barbell and ensure that both knees are fully extended upon standing up."
+  }
 }

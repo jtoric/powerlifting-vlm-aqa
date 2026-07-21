@@ -1,0 +1,8 @@
+model,fps,gt_verdict,pred_verdict,count,decided_agreement,n_decided,pred_uncertain_rate
+gemma4:e4b,3.0,uncertain,invalid,3,0.0,0,0.0
+minicpm-v:8b,3.0,uncertain,invalid,2,0.0,0,0.0
+minicpm-v:8b,3.0,uncertain,valid,1,0.0,0,0.0
+qwen3-vl:4b,3.0,uncertain,invalid,1,0.0,0,0.0
+qwen3-vl:4b,3.0,uncertain,valid,2,0.0,0,0.0
+qwen3-vl:8b,3.0,uncertain,invalid,1,0.0,0,0.0
+qwen3-vl:8b,3.0,uncertain,valid,2,0.0,0,0.0

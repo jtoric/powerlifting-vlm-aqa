@@ -1,37 +1,47 @@
 {
-  "exercise": {
-    "label": "squat",
-    "other_name": null,
-    "confidence": 0.95
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "sq.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 15.2
   },
-  "technique": {
-    "verdict": "correct",
-    "confidence": 0.95,
-    "strengths": [
-      "Controlled descent and ascent visible in frames 2-4 (deep squat position with hips below knees)",
-      "No foot steps or assistance observed"
-    ],
-    "issues": []
-  },
-  "ipf_assessment": {
-    "verdict": "valid",
-    "confidence": 0.95,
-    "passed_criteria": [
-      "Upright locked-knee start and finish (frames 1, 5-6)",
-      "One descent (frame 2-3)",
-      "Hip joint below top of knees (frames 2-3)",
-      "No double bounce or downward movement during ascent (frames 4-5)",
-      "No foot steps",
-      "No assistance",
-      "No supportive elbow/arm contact with legs"
-    ],
-    "failed_criteria": [],
-    "unverifiable_criteria": [
-      "Down command (audible evidence required but not visible)"
-    ]
-  },
-  "visibility_limitations": [
-    "Camera angle does not show full body position for all criteria, but relevant parts are visible"
-  ],
-  "summary": "Squat performed with correct technique and IPF validity based on visible evidence."
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "valid",
+      "confidence": 1.0
+    },
+    "visibility_limitations": [],
+    "summary": "The lifter performs a squat with sufficient depth, no downward movement during ascent, full lockout, and proper bar alignment across all frames. No IPF rule violations observed.",
+    "feedback": ""
+  }
 }

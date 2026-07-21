@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "bp.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 30.8
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 0.95
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of lifter's body and bar position throughout the movement."
+    ],
+    "summary": "The lifter performs a bench press but fails to maintain a touch-and-go pause with the bar on the chest before pressing, violating IPF rules. This results in an invalid attempt under competition standards.",
+    "feedback": "Include a brief pause (touch-and-go) at the top of the descent before pressing up; this is essential for validity in IPF competitions."
+  }
+}

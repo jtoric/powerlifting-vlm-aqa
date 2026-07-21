@@ -1,33 +1,49 @@
 {
-  "exercise": {
-    "label": "bench_press",
-    "other_name": null,
-    "confidence": 0.95
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bp.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 22.7
   },
-  "technique": {
-    "verdict": "needs_correction",
-    "confidence": 0.85,
-    "strengths": [
-      "The lifter maintains a stable setup on the bench.",
-      "The bar path appears generally controlled."
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "ipf_assessment": {
+      "verdict": "invalid",
+      "confidence": 0.95
+    },
+    "visibility_limitations": [
+      "The lifter's head and upper back are partially obscured by the bar/rack structure during parts of the lift, making full spinal alignment assessment difficult."
     ],
-    "issues": [
-      "The elbows do not appear to reach shoulder level or below at the top of the press (visible in frames 1-14).",
-      "There is visible upward movement/thrusting with the upper body during the ascent, suggesting potential use of leg drive or back arching for assistance."
-    ]
-  },
-  "ipf_assessment": {
-    "verdict": "invalid",
-    "confidence": 0.9,
-    "passed_criteria": [],
-    "failed_criteria": [
-      "The elbows do not reach shoulder level or below at lockout (visible in frames 1-14).",
-      "There is visible upper-body thrusting/heaving during the ascent, which constitutes assistance."
-    ],
-    "unverifiable_criteria": []
-  },
-  "visibility_limitations": [
-    "The angle does not provide a clear view of the lifter's feet remaining flat throughout the entire lift."
-  ],
-  "summary": "Overall technique shows good setup but fails IPF criteria due to insufficient elbow depth and visible assistance during lockout."
+    "summary": "The lifter performs a bench press with good control through the descent and ascent. However, at the completion of the lift, the elbows are not fully locked out, resulting in an incomplete lockout.\n",
+    "feedback": "Focus on driving your elbows completely through the sticking point to achieve full extension and lock out the weight at the top."
+  }
 }
