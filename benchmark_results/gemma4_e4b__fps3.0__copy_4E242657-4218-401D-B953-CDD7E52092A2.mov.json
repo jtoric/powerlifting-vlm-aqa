@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_4E242657-4218-401D-B953-CDD7E52092A2.mov",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 17.6
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle provides a clear side/frontal view, but minor spinal shifts or deep knee tracking details are not fully visible."
+    ],
+    "summary": "The lifter executes a controlled squat with excellent depth and achieves full lockout at the top. The movement appears stable throughout the entire repetition, demonstrating solid foundational technique.",
+    "feedback": "Focus on maintaining maximum intra-abdominal pressure (bracing) throughout the ascent to ensure core rigidity and stability under load."
+  }
+}

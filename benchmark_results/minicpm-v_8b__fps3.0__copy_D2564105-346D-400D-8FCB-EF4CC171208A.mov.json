@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_D2564105-346D-400D-8FCB-EF4CC171208A.mov",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "status": "ok",
+    "seconds": 3.9
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the video frames provided."
+    ],
+    "summary": "The individual performs a deadlift with significant errors. The bar does not reach an upright position, indicating insufficient depth and early ascent of hips. There are also signs of hitching during the lift.",
+    "feedback": "To improve this performance, focus on achieving full hip extension at the bottom to ensure proper depth before initiating the upward movement. Additionally, work on maintaining a straight back throughout the entire deadlift cycle."
+  }
+}

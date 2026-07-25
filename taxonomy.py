@@ -142,7 +142,7 @@ DESCRIPTION_OF = {eid: desc for lift in LIFTS for eid, _, desc in TAXONOMY[lift]
 DATA_DIR = Path("data")
 LABELS_CSV = DATA_DIR / "labels.csv"
 
-META_COLUMNS = ["video", "label", "angle", "notes"]
+META_COLUMNS = ["video", "label", "angle"]
 LABELS_COLUMNS = META_COLUMNS + ERROR_IDS
 
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}

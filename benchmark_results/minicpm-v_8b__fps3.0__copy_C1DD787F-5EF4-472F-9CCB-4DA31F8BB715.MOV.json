@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_C1DD787F-5EF4-472F-9CCB-4DA31F8BB715.MOV",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 3.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": "squat deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the video frames provided."
+    ],
+    "summary": "The individual performs a deadlift with red Eleiko 2x50kg plates. The bar moves upward, indicating an ascent phase of the lift.",
+    "feedback": "Ensure to maintain a straight back and avoid rounding during the pull for better form. Keep knees locked at all times until fully upright."
+  }
+}

@@ -2,12 +2,12 @@
   "meta": {
     "model": "qwen3-vl:4b",
     "fps": 3.0,
-    "video": "sq.mp4",
+    "video": "copy_C1DD787F-5EF4-472F-9CCB-4DA31F8BB715.MOV",
     "expected": "squat",
-    "host": "http://localhost:11435",
+    "host": "http://localhost:11434",
     "n_frames": 10,
     "status": "ok",
-    "seconds": 7.2
+    "seconds": 6.3
   },
   "result": {
     "exercise": {
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "ipf_assessment": {
-      "verdict": "valid",
-      "confidence": 0.95
-    },
     "visibility_limitations": [
-      "Camera angle provides clear view of bar position and body alignment throughout the movement."
+      "Frames are sparse; however, key movement phases (bottom, top) are visible for depth and lockout assessment"
     ],
-    "summary": "The lifter executes a clean squat with adequate depth, proper lockout, and no visible technical faults or IPF violations in the provided frames. The movement sequence shows consistent form from initiation to completion.",
-    "feedback": "Focus on maintaining full knee extension at the top of the lift to ensure optimal lockout and prevent potential hip shoot issues in future repetitions."
+    "summary": "The lifter completes a squat with adequate depth, no downward bar movement during ascent, full lockout at the top, and proper alignment. No IPF violations or technique faults observed.",
+    "feedback": ""
   }
 }

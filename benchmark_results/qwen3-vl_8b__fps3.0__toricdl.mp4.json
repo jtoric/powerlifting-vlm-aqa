@@ -2,12 +2,12 @@
   "meta": {
     "model": "qwen3-vl:8b",
     "fps": 3.0,
-    "video": "dl.mp4",
+    "video": "toricdl.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
     "n_frames": 8,
     "status": "ok",
-    "seconds": 25.3
+    "seconds": 13.8
   },
   "result": {
     "exercise": {
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "absent",
       "dl_tech_hip_shoot": "absent"
     },
-    "ipf_assessment": {
-      "verdict": "valid",
-      "confidence": 1.0
-    },
     "visibility_limitations": [
-      "Camera angle focuses on lifter's upper body and bar, but frames capture full movement without hidden angles."
+      "Camera angle provides clear side view of bar path and body position, allowing full assessment"
     ],
-    "summary": "The lifter performs a deadlift with proper form—bar moves vertically without hitching or downward movement, and lockout is achieved. No IPF rule violations observed.",
-    "feedback": "Focus on maintaining a consistent bar path to avoid any drift during the pull."
+    "summary": "The clip shows a deadlift repetition with proper form: lifter starts from floor, lifts bar to standing position without downward movement or rounding, and maintains upright posture. No errors detected.",
+    "feedback": ""
   }
 }

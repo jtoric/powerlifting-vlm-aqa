@@ -2,25 +2,25 @@
   "meta": {
     "model": "gemma4:e4b",
     "fps": 3.0,
-    "video": "sq.mp4",
+    "video": "copy_DBFDC0FC-4EF4-415B-B37B-7F3D43238001.MOV",
     "expected": "squat",
     "host": "http://localhost:11435",
-    "n_frames": 10,
+    "n_frames": 8,
     "status": "ok",
-    "seconds": 15.9
+    "seconds": 8.8
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 0.95
+      "confidence": 0.98
     },
     "errors": {
-      "sq_ipf_depth": "present",
+      "sq_ipf_depth": "absent",
       "sq_ipf_downward_movement": "absent",
       "sq_ipf_no_lockout": "absent",
-      "sq_tech_knee_valgus": "not_visible",
-      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
       "sq_tech_uneven_bar": "absent",
       "bp_ipf_no_pause": "not_applicable",
       "bp_ipf_butt_lift": "not_applicable",
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "ipf_assessment": {
-      "verdict": "invalid",
-      "confidence": 0.9
-    },
     "visibility_limitations": [
-      "The camera angle makes judging the full depth of the squat difficult, especially at the bottom."
+      "Camera angle is slightly lateral, making definitive judgment of hip crease depth challenging."
     ],
-    "summary": "The lifter performs a squat with good bar path and overall control. However, based on the visible frames, the hip crease does not descend below the top of the knee at the lowest point, resulting in an insufficient depth violation.",
-    "feedback": "Focus on achieving greater depth by actively driving the hips down past your knees to ensure full range of motion."
+    "summary": "The lifter performs a controlled squat repetition. The movement shows consistent bar path and proper form throughout the descent and ascent, achieving apparent depth and finishing with full lockout.",
+    "feedback": "Maintain core tension through the entire range of motion to maximize stability at depth."
   }
 }

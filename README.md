@@ -96,7 +96,7 @@ python analyze_lift.py data\bench.mp4 --model gemma4:e4b --json
 ## Benchmark (models x fps x videos)
 
 `benchmark.py` runs a grid of models and `--fps` values over the labelled videos in
-`data/ground_truth.csv`, records predicted exercise vs. ground truth plus timing, and
+`data/labels.csv`, records predicted exercise vs. ground truth plus timing, and
 writes `benchmark_results/summary.csv` + one full JSON per run.
 
 ### Results summary

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "model": "qwen3-vl:4b",
+    "model": "gemma4:e4b",
     "fps": 3.0,
-    "video": "bp.mp4",
+    "video": "toricbp.mp4",
     "expected": "bench_press",
-    "host": "http://localhost:11435",
+    "host": "http://localhost:11434",
     "n_frames": 14,
     "status": "ok",
-    "seconds": 30.8
+    "seconds": 8.2
   },
   "result": {
     "exercise": {
@@ -22,7 +22,7 @@
       "sq_tech_knee_valgus": "not_applicable",
       "sq_tech_hip_shoot": "not_applicable",
       "sq_tech_uneven_bar": "not_applicable",
-      "bp_ipf_no_pause": "present",
+      "bp_ipf_no_pause": "not_visible",
       "bp_ipf_butt_lift": "absent",
       "bp_ipf_downward_movement": "absent",
       "bp_ipf_no_lockout": "absent",
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "ipf_assessment": {
-      "verdict": "invalid",
-      "confidence": 0.95
-    },
     "visibility_limitations": [
-      "Camera angle provides clear view of lifter's body and bar position throughout the movement."
+      "The frames are sparse samples, making definitive judgment on pauses or micro-movements difficult."
     ],
-    "summary": "The lifter performs a bench press but fails to maintain a touch-and-go pause with the bar on the chest before pressing, violating IPF rules. This results in an invalid attempt under competition standards.",
-    "feedback": "Include a brief pause (touch-and-go) at the top of the descent before pressing up; this is essential for validity in IPF competitions."
+    "summary": "The lifter is performing bench presses with a controlled and stable bar path. The technique appears solid across all visible repetitions, showing full lockout and maintaining proper form.",
+    "feedback": "Focus on maintaining consistent tension through the chest at the bottom of the lift to ensure maximum control before initiating the press."
   }
 }

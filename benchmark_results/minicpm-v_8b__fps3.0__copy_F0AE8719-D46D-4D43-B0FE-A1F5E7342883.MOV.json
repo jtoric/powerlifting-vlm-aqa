@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_F0AE8719-D46D-4D43-B0FE-A1F5E7342883.MOV",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "This video shows a deadlift performed with significant errors. The bar does not reach an upright lockout at the top of the lift and there are multiple technique faults including rounded back, hip shoot, uneven bar path during ascent, and downward movement before reaching final erect position.",
+    "feedback": "To improve this performance, focus on maintaining a flat lower back throughout the lift to prevent rounding. Ensure hips rise smoothly without shooting up early off the floor. Keep elbows fully extended at lockout for proper stabilization."
+  }
+}

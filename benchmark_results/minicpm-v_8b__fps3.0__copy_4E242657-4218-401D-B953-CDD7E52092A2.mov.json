@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_4E242657-4218-401D-B953-CDD7E52092A2.mov",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 5.8
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess facial expressions or breathing patterns which could indicate strain."
+    ],
+    "summary": "This clip shows a powerlifter performing a deadlift. The barbell has been lifted from the floor and brought up to hip level before starting the descent back down towards the ground. There is evidence of downward movement during the ascent, indicating that proper form may not have been maintained throughout the lift.",
+    "feedback": "To improve this performance, focus on maintaining a straight spine with no rounding or excessive arching while lifting from the floor and ensure to lock out at the top without any hitching motions. Additionally, work on keeping the bar close to your body during the pull."
+  }
+}

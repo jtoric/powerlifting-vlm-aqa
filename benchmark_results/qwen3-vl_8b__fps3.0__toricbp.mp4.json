@@ -1,19 +1,19 @@
 {
   "meta": {
-    "model": "gemma4:e4b",
+    "model": "qwen3-vl:8b",
     "fps": 3.0,
-    "video": "bp.mp4",
+    "video": "toricbp.mp4",
     "expected": "bench_press",
     "host": "http://localhost:11434",
     "n_frames": 14,
     "status": "ok",
-    "seconds": 22.7
+    "seconds": 8.1
   },
   "result": {
     "exercise": {
       "label": "bench_press",
       "other_name": null,
-      "confidence": 0.98
+      "confidence": 1.0
     },
     "errors": {
       "sq_ipf_depth": "not_applicable",
@@ -22,10 +22,10 @@
       "sq_tech_knee_valgus": "not_applicable",
       "sq_tech_hip_shoot": "not_applicable",
       "sq_tech_uneven_bar": "not_applicable",
-      "bp_ipf_no_pause": "absent",
+      "bp_ipf_no_pause": "present",
       "bp_ipf_butt_lift": "absent",
       "bp_ipf_downward_movement": "absent",
-      "bp_ipf_no_lockout": "present",
+      "bp_ipf_no_lockout": "absent",
       "bp_tech_bar_instability": "absent",
       "bp_tech_uneven_bar": "absent",
       "bp_tech_bounce": "absent",
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "ipf_assessment": {
-      "verdict": "invalid",
-      "confidence": 0.95
-    },
     "visibility_limitations": [
-      "The lifter's head and upper back are partially obscured by the bar/rack structure during parts of the lift, making full spinal alignment assessment difficult."
+      "Camera angle focuses on the bar and lifter's upper body, making it difficult to observe subtle movements like a chest pause or butt lift."
     ],
-    "summary": "The lifter performs a bench press with good control through the descent and ascent. However, at the completion of the lift, the elbows are not fully locked out, resulting in an incomplete lockout.\n",
-    "feedback": "Focus on driving your elbows completely through the sticking point to achieve full extension and lock out the weight at the top."
+    "summary": "The clip shows a bench press repetition where the lifter presses the bar from the chest without a visible motionless pause. The lift appears technically sound but violates IPF rule for no pause.",
+    "feedback": "Add a brief pause at the bottom of the press to meet IPF requirements; practice controlling the bar's descent for better form."
   }
 }

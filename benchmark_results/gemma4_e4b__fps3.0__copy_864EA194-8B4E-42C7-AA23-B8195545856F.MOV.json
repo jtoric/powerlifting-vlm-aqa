@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_864EA194-8B4E-42C7-AA23-B8195545856F.MOV",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 8.1
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle limits a full view of the lifter's lower back and hips at depth, but overall form appears solid."
+    ],
+    "summary": "The lifter performs a controlled squat repetition, demonstrating proper depth and maintaining a stable bar path throughout the movement. The ascent is smooth and controlled, achieving a strong lockout position.",
+    "feedback": "Maintain this excellent control through the entire range of motion; focus on keeping tension in the core to ensure the torso remains perfectly vertical at all times."
+  }
+}

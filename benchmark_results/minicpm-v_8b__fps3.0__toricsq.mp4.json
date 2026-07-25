@@ -2,17 +2,17 @@
   "meta": {
     "model": "minicpm-v:8b",
     "fps": 3.0,
-    "video": "sq.mp4",
+    "video": "toricsq.mp4",
     "expected": "squat",
     "host": "http://localhost:11435",
     "n_frames": 10,
     "status": "ok",
-    "seconds": 5.3
+    "seconds": 3.8
   },
   "result": {
     "exercise": {
-      "label": "deadlift",
-      "other_name": null,
+      "label": "squat",
+      "other_name": "Squat (Olympic Style)",
       "confidence": 1.0
     },
     "errors": {
@@ -30,21 +30,17 @@
       "bp_tech_uneven_bar": "present",
       "bp_tech_bounce": "not_visible",
       "dl_ipf_hitching": "not_visible",
-      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_downward_movement": "present",
       "dl_ipf_soft_lockout": "absent",
-      "dl_tech_rounded_back": "present",
+      "dl_tech_rounded_back": "not_visible",
       "dl_tech_bar_drift": "not_visible",
       "dl_tech_hip_shoot": "not_visible"
     },
-    "ipf_assessment": {
-      "verdict": "invalid",
-      "confidence": 0.8
-    },
     "visibility_limitations": [
       "The lifter's knees are visibly bent during the descent, indicating a lack of depth.",
-      "There is no clear evidence that there was any downward movement of the bar during the ascent."
+      "There is no clear evidence of downward movement on ascent."
     ],
-    "summary": "This video shows an individual performing a deadlift. The lift appears to be performed with proper form initially but lacks sufficient depth at the lowest point and does not reach full lockout, indicating potential errors in technique.",
-    "feedback": "To improve this performance, focus on achieving deeper hip flexion during the descent of the barbell and ensure that both knees are fully extended upon standing up."
+    "summary": "This video shows an individual performing squats with significant knee valgus and insufficient squat depth. The bar does not descend below the top of the knee at its lowest point, which indicates poor technique in terms of hip extension.",
+    "feedback": "To improve this lift, focus on maintaining a deeper squat position where your hips are lower than your knees to ensure proper alignment and muscle engagement."
   }
 }

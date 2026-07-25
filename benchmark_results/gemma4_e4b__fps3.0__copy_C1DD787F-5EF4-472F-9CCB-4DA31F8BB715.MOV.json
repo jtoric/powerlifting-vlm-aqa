@@ -1,19 +1,19 @@
 {
   "meta": {
-    "model": "qwen3-vl:8b",
+    "model": "gemma4:e4b",
     "fps": 3.0,
-    "video": "bp.mp4",
-    "expected": "bench_press",
-    "host": "http://localhost:11434",
-    "n_frames": 14,
+    "video": "copy_C1DD787F-5EF4-472F-9CCB-4DA31F8BB715.MOV",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
     "status": "ok",
-    "seconds": 19.3
+    "seconds": 9.8
   },
   "result": {
     "exercise": {
       "label": "bench_press",
       "other_name": null,
-      "confidence": 1.0
+      "confidence": 0.98
     },
     "errors": {
       "sq_ipf_depth": "not_applicable",
@@ -22,7 +22,7 @@
       "sq_tech_knee_valgus": "not_applicable",
       "sq_tech_hip_shoot": "not_applicable",
       "sq_tech_uneven_bar": "not_applicable",
-      "bp_ipf_no_pause": "present",
+      "bp_ipf_no_pause": "not_visible",
       "bp_ipf_butt_lift": "absent",
       "bp_ipf_downward_movement": "absent",
       "bp_ipf_no_lockout": "absent",
@@ -36,14 +36,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "ipf_assessment": {
-      "verdict": "invalid",
-      "confidence": 1.0
-    },
     "visibility_limitations": [
-      "Camera angle shows the lifter's upper body and bar path clearly; no hidden movements or angles preventing judgment of bench press mechanics."
+      "The bench surface and lifter's setup are partially obscured, making definitive judgment on the required pause (bp_ipf_no_pause) difficult."
     ],
-    "summary": "The lifter performs a bench press with continuous upward movement from chest to lockout, showing no visible pause on the chest before pressing. This violates IPF rule bp_ipf_no_pause.",
-    "feedback": "Add a deliberate pause at the bottom (chest position) before initiating the press to meet IPF requirements."
+    "summary": "The lifter executes a controlled bench press with stable bar path and full lockout at the top. The movement appears smooth and powerful throughout the repetition.",
+    "feedback": "Focus on maintaining tension through the chest at the bottom of the descent to maximize power application upon pressing out."
   }
 }
