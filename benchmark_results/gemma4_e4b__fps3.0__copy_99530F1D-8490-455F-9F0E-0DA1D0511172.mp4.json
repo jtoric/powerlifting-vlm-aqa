@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_99530F1D-8490-455F-9F0E-0DA1D0511172.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 15,
+    "status": "ok",
+    "seconds": 9.9
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle provides a clear view of the bar path and general torso alignment, but minute details regarding ankle or knee tracking at maximum depth are not fully visible."
+    ],
+    "summary": "The lifter executes a controlled squat repetition with good depth and a stable ascent. The movement appears technically sound across all observed phases, demonstrating solid control from the bottom to lockout.",
+    "feedback": "Focus on maintaining maximal core bracing throughout the entire lift, especially as you transition out of the deepest point, to ensure maximum stability under load."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_DCE5C71B-B07C-46BC-9B05-3E82D49B0C35.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 16,
+    "status": "ok",
+    "seconds": 5.2
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided, which affects assessing head position and facial expressions that could indicate effort or technique issues."
+    ],
+    "summary": "The video shows a person performing deadlifts with red 'Eleiko' 25 kg plates on an ATX squat rack. The bar appears to be lifted from the floor without any hitching motions during ascent, but there is evidence of downward movement before reaching the final erect position (deadlock). No significant errors are observed in terms of hip shoot or rounded back; however, a soft lockout and potential knee valgus could indicate technique improvements. The lifter's face being not visible affects assessing head positioning.",
+    "feedback": "To improve deadlift form, focus on maintaining an upright torso throughout the lift without rounding the spine. Ensure knees are bent slightly at hip flexion to avoid excessive back arching. Practice a soft lockout with controlled extension of hips and shoulders for better stability."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_F1E31BE6-DCE6-4E5F-BC5B-99CA8DA88804.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "status": "ok",
+    "seconds": 11.2
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of hip crease and knee position throughout the movement, allowing assessment of depth and lockout."
+    ],
+    "summary": "The lifter performs a clean squat with sufficient depth (hip crease below knee at lowest point) and full lockout. No technique faults or IPF rule violations observed.",
+    "feedback": "Maintain consistent hip drive through the descent to ensure full depth; focus on keeping the bar path centered throughout the movement."
+  }
+}

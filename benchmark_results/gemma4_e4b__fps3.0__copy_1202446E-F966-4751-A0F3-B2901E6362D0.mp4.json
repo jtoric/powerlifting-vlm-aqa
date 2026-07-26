@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_1202446E-F966-4751-A0F3-B2901E6362D0.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 9.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "None"
+    ],
+    "summary": "The lifter successfully completed a bench press repetition with good overall bar path and lockout. However, the descent into the bottom position appears to transition immediately into the upward press without a visible pause.",
+    "feedback": "Focus on establishing a controlled, motionless pause when the bar touches your chest before initiating the press to ensure full adherence to IPF rules."
+  }
+}

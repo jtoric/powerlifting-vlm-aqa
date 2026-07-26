@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_8C7E5737-FE65-41FF-B898-50A1771D02BE.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 10.0
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "Camera angle does not capture full back curvature for rounding assessment",
+      "Bar drift and hip shoot timing cannot be confirmed due to sparse frame sampling"
+    ],
+    "summary": "The clip shows a deadlift repetition with the lifter progressing from a low position to an upright lockout. No clear IPF rule violations or technique faults are evident in the provided frames.",
+    "feedback": "Maintain a neutral spine throughout the lift; avoid rushing the hip drive to prevent rounding and ensure proper bar path."
+  }
+}

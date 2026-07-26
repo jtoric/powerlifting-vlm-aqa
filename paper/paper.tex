@@ -19,29 +19,33 @@
 
 \begin{document}
 
-\title{Zero-Shot Technique Assessment of the Powerlifts with Open-Source Vision-Language Models}
+\title{A Real-World Powerlifting Video Dataset for Action Quality Assessment with Vision-Language Models}
 
 \author{
 \IEEEauthorblockN{
-J. Tori\'{c}\IEEEauthorrefmark{1}
+J. Tori\'{c}\IEEEauthorrefmark{1},
+M. \v{S}arlija\IEEEauthorrefmark{1},
+L. Petrovi\'{c}\IEEEauthorrefmark{2}
 }
 
-% TODO: ispravna afilijacija
 \IEEEauthorblockA{\IEEEauthorrefmark{1}
-Name of Institution/Department, City, Croatia}
+University of Zadar, Zadar, Croatia}
 
-masperado@gmail.com
+\IEEEauthorblockA{\IEEEauthorrefmark{2}
+University of Zagreb, Zagreb, Croatia}
+
+jtoric@unizd.hr, msarlija23@unizd.hr, luka.petrovic@fer.unizg.hr
 }
 
 \maketitle
 
 \begin{abstract}
-Personalized strength coaching is expensive and difficult to scale, and automated assessment of barbell exercise technique could help lifters train more safely when a coach is not present. Progress is limited by two persistent problems: realistic data are scarce, and much prior work depends on motion-capture rigs or laboratory recording conditions that do not survive contact with an ordinary gym. We present a pilot benchmark for technique assessment of the three competition powerlifts: squat, bench press and deadlift. We define an observable error taxonomy of nineteen binary items grounded in the International Powerlifting Federation technical rules and in common coaching practice, annotate a pilot dataset of single-repetition videos recorded with phone cameras in ordinary gyms, and evaluate four open-source vision-language models in a strict zero-shot setting with schema-constrained output on consumer-grade hardware. The evaluated models recognize which lift is being performed almost perfectly, yet largely fail to detect the technique errors within it, with the strongest models defaulting to reporting clean technique. We analyze these failure modes, quantify the gap between exercise recognition and fine-grained technique assessment, and release the taxonomy, protocol and tooling as a baseline for future work.
+Personalized strength coaching is expensive and lacks scalability. Automate action quality assessment (AQA) could change that, helping lifters train safely when a coach is not in the room. Yet the field has been held back by two persistent problems: there are very few realistic datasets, and most existing work depends on motion-capture rigs that simply do not survive contact with an ordinary gym. We address this with a dataset of real-world videos of the three competition lifts, squat, bench press and deadlift, recorded in the wild across different gyms, camera angles, lighting, and lifters of every skill level. Every video carries movement-specific quality labels that capture the technical faults and execution standards a coach actually looks for. We use this dataset to evaluate a range of open-source vision-language models on AQA, testing how well the models recognize each lift, catch technical errors, and generate feedback a lifter could use, all without any task-specific fine-tuning. We map out where current open-source models do well and where they fall short on fine-grained, domain-specific motion, and we show how wide the gap still is between general visual reasoning and the precision real technique assessment demands.
 \end{abstract}
 
 \renewcommand\IEEEkeywordsname{Keywords}
 \begin{IEEEkeywords}
-\textit{action quality assessment, vision-language models, powerlifting, zero-shot evaluation, exercise technique}
+\textit{Action Quality Assessment, Powerlifting, Vision-Language Models}
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -87,7 +91,8 @@ A competition validity verdict is \emph{derived}, never separately asserted: an 
 \label{tab:taxonomy}
 \centering
 \footnotesize
-\begin{tabular}{llp{4.6cm}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llp{4.1cm}}
 \hline
 Item & Level & Description \\
 \hline
@@ -128,6 +133,7 @@ The current pilot dataset contains \StatNVideos{} clips (\StatNSquat{} squat, \S
 \label{tab:dataset}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \input{../benchmark_results/eval/table_dataset.tex}
 \end{table}
 
@@ -148,31 +154,32 @@ We evaluate four open-weight VLMs, chosen to span model families and sizes that 
 \section{Results}
 
 \subsection{Lift Recognition vs.\ Error Detection}
-Table~\ref{tab:main} summarizes the benchmark. The dissociation between recognition and assessment is the central result: both Qwen3-VL models identify the performed lift perfectly, and Gemma~4 E4B nearly so, yet macro-F1 for error detection stays close to zero for every model.
-% TODO(refresh): brojevi u tekstu ispod odrazavaju trenutni pilot (15 videa) - osvjeziti nakon prosirenja dataseta.
+Table~\ref{tab:main} summarizes the benchmark. Both Qwen3-VL models identify the performed lift perfectly. The two weaker models fail in strikingly systematic directions: Gemma~4 E4B classified every single deadlift in the dataset as a squat, and MiniCPM-V classified nearly every squat as a deadlift, while both handled the bench press reliably. Misrecognition is thus not random noise but a directional prior, and every downstream judgment inherits it. A handful of runs (five of 164) returned no usable analysis and are excluded from the affected models' scores.
 
 \begin{table}
 \caption{Main results at 3 frames per second: lift recognition accuracy, macro-F1 for error detection (overall, IPF items, technique items), and mean runtime per video.}
 \label{tab:main}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \input{../benchmark_results/eval/table_main.tex}
 \end{table}
 
-The failure is not uniform noise; it has structure. Qwen3-VL 4B answered \emph{absent} for every single item on every clip, and Qwen3-VL 8B did so for all but one item, i.e., the strongest recognizers default to declaring technique clean. This ``clean by default'' mode is invisible to any metric that rewards specificity and is exposed only because the dataset contains annotated faults. MiniCPM-V shows the opposite degeneracy: it scatters \emph{present} marks broadly (including on items of lifts not shown in the clip; cross-lift confusion rate 1.0) and reaches nontrivial recall only at precision levels that make its output useless as feedback. Gemma~4 E4B, the weakest lift recognizer among the accurate models, is paradoxically the only model with a genuinely selective detection: it flags knee valgus with perfect precision and F1 of 0.8 while missing essentially everything else.
+Error detection, in contrast, fails everywhere, and the failure has structure rather than being uniform noise. The Qwen models default to declaring technique clean: both answer \emph{absent} on about 95 percent of items and flag essentially nothing, despite the dataset being deliberately fault-dense. Their macro-F1 of about 0.02 is the quantitative face of a qualitative behavior we call ``clean by default'', which is invisible to any evaluation that lacks annotated faults. Gemma~4 detects essentially nothing either. MiniCPM-V attains the highest macro-F1 (0.17), but the diagnostics expose it as the opposite degeneracy rather than competence: it marks 42 percent of all items \emph{present}, ignores the lift identity almost completely (cross-lift confusion rate 0.99), and buys its recall at precisions between 0.15 and 0.4, useless as feedback. Macro-F1 alone would crown the fault-spammer; the bias diagnostics are what keep the ranking honest.
 
 \begin{table}
 \caption{Per-error F1 at 3 frames per second. The number in parentheses is the count of positive ground-truth examples; items with no positives are shown as dashes.}
 \label{tab:pererror}
 \centering
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
 \input{../benchmark_results/eval/table_per_error.tex}
 \end{table}
 
-Table~\ref{tab:pererror} breaks detection down per item. The few successes are informative. The single bench-press clip with no visible chest pause was correctly flagged by Qwen3-VL 8B, a temporally demanding judgment that suggests the failure on other items is not purely an inability to read motion from sampled frames. Conversely, insufficient squat depth, the single most consequential and most visually salient IPF criterion, was missed by every model on every positive example.
+Table~\ref{tab:pererror} breaks detection down per item. The lone exception to Qwen's silence is itself instructive: both Qwen models flag a missing chest pause on the bench press with perfect recall but low precision (0.29 for the 8B model), i.e., they assert it on far more bench clips than actually lack a pause. This pattern is more consistent with a learned prior that gym bench pressing is touch-and-go than with a temporal judgment read from the frames. Conversely, insufficient squat depth, the single most consequential and most visually salient IPF criterion, was missed by every model on every positive example, as was every squat and deadlift item by every model except the fault-spamming MiniCPM-V.
 
 \subsection{Derived Competition Verdicts}
-Because verdicts are derived from item marks, verdict agreement inherits the detection failure: agreement on decided clips is approximately at chance for all models. The two Qwen models declare almost every attempt valid; MiniCPM-V declares almost every attempt invalid. Neither behavior is usable refereeing, and the agreement metric correctly collapses both to coin-flipping despite their opposite biases.
+Because verdicts are derived from item marks, verdict agreement inherits the detection failure. The dataset is deliberately fault-dense (25 of 41 attempts are invalid under the derived ground-truth verdict), so a trivial referee that calls every attempt invalid scores 0.61. No model beats that baseline: MiniCPM-V \emph{is} that trivial referee (it derives invalid for all 41 clips), the Qwen models reach 0.57--0.63 by declaring most attempts valid and recovering a few invalids through their bench-pause flag, and Gemma~4 sits at 0.55. Opposite biases, same conclusion: none of the models referees above the majority-class baseline.
 
 \subsection{Runtime}
 All models process a clip in seconds on a single consumer GPU (Table~\ref{tab:main}), and the full benchmark over the pilot dataset completes in minutes on two GPUs. Latency is therefore not the obstacle to local VLM-based technique feedback; assessment quality is.
@@ -183,9 +190,9 @@ Three recurring patterns characterize the failures.
 
 \emph{Confident cleanliness.} The strongest models produce fluent, specific summaries (``sufficient depth, no downward movement, full lockout'') that assert the absence of faults which are present in the ground truth. The summaries read like competent coaching; the item marks show they are not grounded in the frames.
 
-\emph{Cascading misclassification.} When Gemma~4 misidentified a deadlift as a squat, it proceeded to judge squat criteria on it and declared the attempt invalid for insufficient squat depth. The closed-vocabulary design at least makes such cascades measurable (as cross-lift confusion) instead of burying them in prose.
+\emph{Cascading misclassification.} Gemma~4 misidentifies every deadlift as a squat, and then coherently judges squat criteria on it, in several cases declaring the attempt invalid for insufficient squat depth, on a lift that has no depth requirement. The judgment pipeline is internally consistent and wrong from the first step. The closed-vocabulary design at least makes such cascades measurable (as cross-lift confusion) instead of burying them in prose.
 
-\emph{Indiscriminate abstention or assertion.} MiniCPM-V marks the majority of items \emph{not visible} while simultaneously scattering \emph{present} marks across lifts not shown in the clip; its abstention is not a calibrated statement about visibility. In contrast, the Qwen models almost never abstain, even on items that genuinely cannot be judged from the given angle, which is the same overconfidence as ``confident cleanliness'' in a different guise.
+\emph{Indiscriminate abstention or assertion.} MiniCPM-V splits almost all items between \emph{present} (42 percent) and \emph{not visible} (42 percent), scattering both across lifts not shown in the clip; its abstention is not a calibrated statement about visibility. In contrast, the Qwen models almost never abstain, even on items that genuinely cannot be judged from the given angle, which is the same overconfidence as ``confident cleanliness'' in a different guise.
 % TODO: dodati frame-strip figuru s jednim pogodkom (bench no-pause) i jednim promasajem (dubina) kad budu odabrani reprezentativni klipovi.
 
 \section{Limitations}

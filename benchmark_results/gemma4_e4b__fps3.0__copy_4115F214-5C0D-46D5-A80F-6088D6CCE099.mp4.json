@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_4115F214-5C0D-46D5-A80F-6088D6CCE099.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "status": "ok",
+    "seconds": 7.6
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The frames only capture the ascent phase of the lift, making judgment on the initial setup and pause difficult."
+    ],
+    "summary": "The lifter successfully executes a bench press with good bar path and lockout. The primary technical fault observed is the lack of a visible motionless pause (touch-and-go) before initiating the upward press.",
+    "feedback": "Focus on establishing a controlled, motionless pause when the bar contacts your chest to ensure full control throughout the entire range of motion."
+  }
+}

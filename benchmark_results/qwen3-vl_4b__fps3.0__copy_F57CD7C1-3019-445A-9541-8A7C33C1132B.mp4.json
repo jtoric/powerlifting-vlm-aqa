@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_F57CD7C1-3019-445A-9541-8A7C33C1132B.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "status": "ok",
+    "seconds": 12.8
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of lifter's body position and bar movement throughout the lift."
+    ],
+    "summary": "The lifter executes a deadlift with proper depth, lockout, and no visible technique faults or IPF violations. The movement is smooth from initiation to completion.",
+    "feedback": "Maintain consistent hip drive and back tension for optimal form; no errors detected requiring correction."
+  }
+}

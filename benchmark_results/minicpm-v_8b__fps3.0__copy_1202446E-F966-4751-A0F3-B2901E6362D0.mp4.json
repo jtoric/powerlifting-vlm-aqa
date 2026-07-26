@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_1202446E-F966-4751-A0F3-B2901E6362D0.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 4.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess head position and neck alignment.",
+      "Only the lower body of the lifter is shown; upper body movements cannot be evaluated."
+    ],
+    "summary": "This video shows a bench press lift where the bar descends below chest level before being pressed back up. The lifter's form includes an insufficient depth during the descent, and there appears to have been downward movement during the ascent.",
+    "feedback": "To improve this bench press technique, ensure that you maintain proper alignment with your feet shoulder-width apart and engage core muscles throughout the lift. Focus on keeping a neutral spine position by avoiding rounding of the back or hips shooting up too early."
+  }
+}

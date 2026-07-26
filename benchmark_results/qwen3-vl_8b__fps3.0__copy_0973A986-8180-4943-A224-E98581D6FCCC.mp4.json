@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "copy_0973A986-8180-4943-A224-E98581D6FCCC.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 13.6
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Side view angle allows observation of bar path and body position, but does not capture full chest contact details for pause confirmation."
+    ],
+    "summary": "The lifter performs a bench press with no visible motionless pause on the chest before pressing (IPF violation). Overall assessment: The lift is technically sound except for the missing mandatory pause.",
+    "feedback": "Add a deliberate 1-2 second pause at the bottom of the press to meet IPF requirements; this will also improve control and strength development."
+  }
+}

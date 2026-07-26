@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_4115F214-5C0D-46D5-A80F-6088D6CCE099.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "status": "ok",
+    "seconds": 4.1
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames, making it difficult to assess head position and facial expressions.",
+      "Only partial views of the barbell are shown; full assessment of grip or hand positioning cannot be made."
+    ],
+    "summary": "This video shows a bench press repetition where the lifter has performed an incomplete lift. The movement includes significant downward motion during the ascent, indicating that there was no pause with the bar on chest level before pressing upwards.",
+    "feedback": "To improve this bench press technique, ensure to maintain a stable grip and avoid excessive wobbling or uneven extension of arms throughout the entire repetition."
+  }
+}

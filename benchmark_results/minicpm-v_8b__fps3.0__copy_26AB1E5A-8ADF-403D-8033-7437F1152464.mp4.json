@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_26AB1E5A-8ADF-403D-8033-7437F1152464.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 4.5
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess their technique or form."
+    ],
+    "summary": "In this video clip of a bench press repetition, the barbell descends towards and then rises from chest level. The lifter maintains proper form with elbows fully extended at the bottom position but fails to pause momentarily on the chest before pressing upwards, which is an IPF rule violation for 'bp_ipf_no_pause'. Additionally, there's evidence of a downward movement during the press (bp_ipf_downward_movement), and the barbell appears unstable or unevenly positioned throughout the lift. The lifter could benefit from ensuring they pause momentarily on chest level before pressing upwards to avoid this error in future repetitions.",
+    "feedback": "To improve bench press technique, ensure you take a brief moment of stillness with the bar paused at chest level during each repetition."
+  }
+}

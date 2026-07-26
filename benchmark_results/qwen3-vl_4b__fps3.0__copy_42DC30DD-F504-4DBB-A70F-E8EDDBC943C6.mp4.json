@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_42DC30DD-F504-4DBB-A70F-E8EDDBC943C6.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 12.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of bar path and body position throughout the lift."
+    ],
+    "summary": "The lifter performs a clean deadlift with full depth and lockout, showing proper technique without common faults like hip shoot or bar drift. The movement is smooth and controlled from start to finish.",
+    "feedback": "Focus on maintaining a steady hip drive throughout the lift to prevent early hip elevation."
+  }
+}

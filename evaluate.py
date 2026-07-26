@@ -315,6 +315,19 @@ def _short(eid: str) -> str:
     return eid.split("_", 2)[2].replace("_", " ")
 
 
+_MODEL_SHORT = {
+    "qwen3-vl:8b": "Qwen-8B",
+    "qwen3-vl:4b": "Qwen-4B",
+    "qwen3-vl:32b": "Qwen-32B",
+    "minicpm-v:8b": "MiniCPM",
+    "gemma4:e4b": "Gemma-E4B",
+}
+
+
+def _model(name: str) -> str:
+    return _MODEL_SHORT.get(name, _esc(name))
+
+
 def latex_tables(results: dict[tuple[str, float], dict],
                  gt: dict[str, dict]) -> dict[str, str]:
     """{filename: content} of \\input-ready LaTeX for the paper."""
@@ -327,7 +340,7 @@ def latex_tables(results: dict[tuple[str, float], dict],
     for m, f in groups:
         r = results[(m, f)]
         main.append(
-            f"{_esc(m)} & {r['accuracy']:.2f}"
+            f"{_model(m)} & {r['accuracy']:.2f}"
             f" & {r['macros'][('all', '')][0]:.2f}"
             f" & {r['macros'][('track', 'ipf')][0]:.2f}"
             f" & {r['macros'][('track', 'tech')][0]:.2f}"
@@ -337,7 +350,7 @@ def latex_tables(results: dict[tuple[str, float], dict],
 
     # --- table_per_error.tex: F1 per error, grouped by lift ---
     ncols = len(groups)
-    header = " & ".join(_esc(m) for m, _ in groups)
+    header = " & ".join(_model(m) for m, _ in groups)
     per = [_GEN, "\\begin{tabular}{l" + "r" * ncols + "}\n\\hline\n"
            f"Error (support) & {header} \\\\\n\\hline\n"]
     for lift in LIFTS:

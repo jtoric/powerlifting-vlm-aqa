@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_E7F0E2A0-3FC2-45F7-8ADA-85B9982895CC.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "status": "ok",
+    "seconds": 4.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in some frames, making it difficult to assess the depth of their squat or any errors related to hip extension."
+    ],
+    "summary": "This video shows a deadlift performed by an individual. The barbell has red weight plates and appears to be lifted from the floor with proper form. However, there is evidence that during the ascent phase (frames 2-4), the lifter's hips rise noticeably faster than their chest exits the bottom position, which could indicate a 'good-morning' pattern—a technique fault known as hip shoot.",
+    "feedback": "To improve this deadlift, focus on maintaining an upright torso throughout the lift. Ensure that your hips and knees are fully extended at the top of the movement to avoid any technical faults such as hip shoot."
+  }
+}

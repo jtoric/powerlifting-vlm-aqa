@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_E7A3FD03-2F9C-43B1-8180-4983383E530E.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 8.2
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle limits a full view of the lifter's lower back and hips at depth."
+    ],
+    "summary": "The lifter executes a controlled squat with excellent depth, maintaining a stable torso throughout the movement. The ascent is powerful and culminates in a solid lockout position. Overall, this appears to be a technically sound repetition.",
+    "feedback": "Focus on maintaining maximum core tension (bracing) throughout the entire descent and ascent to ensure optimal spinal rigidity under load."
+  }
+}

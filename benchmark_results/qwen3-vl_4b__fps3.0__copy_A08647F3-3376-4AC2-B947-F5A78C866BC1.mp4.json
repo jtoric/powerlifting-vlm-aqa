@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_A08647F3-3376-4AC2-B947-F5A78C866BC1.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "status": "no_analysis",
+    "seconds": 38.2
+  },
+  "result": null
+}

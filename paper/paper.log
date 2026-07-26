@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  26 JUL 2026 01:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  26 JUL 2026 22:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -494,20 +494,17 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 36.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
 
  (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 
  (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
@@ -518,31 +515,21 @@ vijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 ]
 
 
-Overfull \hbox (24.91685pt too wide) in paragraph at lines 90--118
- [][] 
- []
-
-
 
 [2] (../benchmark_results/eval/table_dataset.tex)
 
 (../benchmark_results/eval/table_main.tex)
 
 [3] (../benchmark_results/eval/table_per_error.tex)
-Overfull \hbox (79.8088pt too wide) in paragraph at lines 2--170
- [][] 
- []
 
 
-
-
-Underfull \hbox (badness 1412) in paragraph at lines 188--190
+Underfull \hbox (badness 1412) in paragraph at lines 195--197
 []\T1/ptm/m/it/10 Indiscriminate ab-sten-tion or as-ser-tion. \T1/ptm/m/n/10 Mi
 niCPM-V
  []
 
 
-Underfull \hbox (badness 4492) in paragraph at lines 198--199
+Underfull \hbox (badness 4492) in paragraph at lines 205--206
 []\T1/ptm/m/n/10 We in-tro-duced a rule-grounded, closed-vocabulary
  []
 
@@ -559,6 +546,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 25--28
 \T1/ptm/m/n/8 ver-sion 3,'' $https : / / www . powerlifting . sport / rules / c
 odes / info /
  []
+
+
 
 
 Underfull \hbox (badness 2698) in paragraph at lines 83--85
@@ -580,62 +569,28 @@ Before submitting the final camera ready copy, remember to:
 
 
 
-
-
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
-[leftcolumn badness]: 1000000 on 25.12021pt
-[rightcolumn badness]: 1000000 on 25.12021pt
+[leftcolumn badness]: 1000000 on 38.39421pt
+[rightcolumn badness]: 1000000 on 38.39421pt
+[leftcolumn badness]: 1000000 on 38.39421pt
+[rightcolumn badness]: 1000000 on 38.39421pt
+[leftcolumn badness]: 1000000 on 38.39421pt
+[rightcolumn badness]: 1000000 on 38.39421pt
+[leftcolumn badness]: 1000000 on 38.39421pt
+[rightcolumn badness]: 1000000 on 38.39421pt
+[leftcolumn badness]: 1000000 on 38.39421pt
+[rightcolumn badness]: 1000000 on 38.39421pt
 - LAST -
-Extra skip:48.5318pt
-Left:364.79987pt/1.73193pt
-Right:318.0pt/0.0pt
-Split: 360.89993pt
-Output:360.89993pt
-Pageshrink: 0.0pt
-Pagestretch: 0.0pt
+Extra skip:15.68176pt
+Left:430.94983pt/1.73193pt
+Right:417.0pt/0.0pt
+Split: 427.47491pt
+Output:427.47491pt
+Pageshrink: 1.0pt
+Pagestretch: 3.5pt
 @colht:700.50687pt
-FLUSHEND [output]: 360.89993pt
-FLUSHEND [leftcolumn badness]: 65
-FUSHEND [rightcolumn badness]: 10000
+FLUSHEND [output]: 427.47491pt
+FLUSHEND [leftcolumn badness]: 46
+FUSHEND [rightcolumn badness]: 530
 [5] (paper.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
@@ -643,13 +598,13 @@ L3 programming layer <2025-09-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5504 strings out of 468130
- 86884 string characters out of 5430149
- 517377 words of memory out of 5000000
- 34033 multiletter control sequences out of 15000+600000
- 745276 words of font info for 166 fonts, out of 8000000 for 9000
+ 5507 strings out of 468130
+ 86919 string characters out of 5430149
+ 524813 words of memory out of 5000000
+ 34034 multiletter control sequences out of 15000+600000
+ 747490 words of font info for 168 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,14n,79p,1345b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,14n,79p,1259b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmsy7.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
 sfonts/cm/cmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/
@@ -657,7 +612,7 @@ urw/times/utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1
 /urw/times/utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/typ
 e1/urw/times/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (5 pages, 107603 bytes).
+Output written on paper.pdf (5 pages, 109753 bytes).
 PDF statistics:
  49 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

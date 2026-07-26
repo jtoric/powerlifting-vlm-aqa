@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_454D083F-39E8-461C-8ABC-BAF7912EF64C.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench_press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess head position and facial expressions.",
+      "Only a portion of the bench press movement is captured within each frame. The full range of motion from chest pause to bar extension cannot be determined."
+    ],
+    "summary": "In this sequence of images depicting a bench press exercise, there are visible errors including insufficient depth during descent (sq_ipf_depth), downward movement during ascent (sq_ipf_downward_movement and bp_ipf_downward_movement), lack of full lockout at the end of the lift (sq_ipf_no_lockout and bp_ipf_no_lockout), and an uneven bar path with noticeable wobbling or shaking (bp_tech_bar_instability). The lifter's technique could benefit from a pause on the chest before pressing, ensuring proper form during the press phase.",
+    "feedback": "To improve bench press execution, focus on maintaining a stable bar position throughout the movement. Ensure to engage core muscles and maintain an upright torso by keeping shoulders back and hips squared under load. Additionally, practice pausing at chest level for one count before initiating the press."
+  }
+}

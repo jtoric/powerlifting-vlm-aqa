@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "copy_408F1D28-B7A0-4915-8C75-7F26D4A6F1E7.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 20,
+    "status": "ok",
+    "seconds": 6.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear side view of body position and bar alignment."
+    ],
+    "summary": "The lifter executes a clean deadlift with full depth, proper lockout, and no visible errors. Movement is smooth from floor to erect position.",
+    "feedback": "Focus on maintaining a straight back through the lift to prevent rounding; ensure hips drive powerfully without early hip elevation."
+  }
+}

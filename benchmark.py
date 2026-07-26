@@ -28,6 +28,7 @@ Usage:
 import argparse
 import concurrent.futures
 import csv
+import hashlib
 import json
 import os
 import queue
@@ -39,7 +40,7 @@ from pathlib import Path
 
 import ollama
 
-from analyze_lift import analyze, extract_frames, AnalysisError
+from analyze_lift import ANALYSIS_PROMPT, ANALYSIS_SCHEMA, analyze, extract_frames, AnalysisError
 from taxonomy import load_labels
 
 # ---------------------------------------------------------------------------
@@ -93,6 +94,18 @@ def _safe_name(text: str) -> str:
     return text.replace(":", "_").replace("/", "_")
 
 
+# Fingerprints stored in each run's meta. Resume re-runs a combination when
+# either changes: the prompt/schema in code, or the video file's content
+# (e.g. a clip re-trimmed under the same name).
+CONFIG_HASH = hashlib.sha256(
+    (ANALYSIS_PROMPT + json.dumps(ANALYSIS_SCHEMA, sort_keys=True)).encode("utf-8")
+).hexdigest()[:12]
+
+
+def _video_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
 def _json_path(model: str, fps: float, video: str) -> Path:
     return OUTPUT_DIR / f"{_safe_name(model)}__fps{fps}__{video}.json"
 
@@ -118,8 +131,11 @@ def _summary_row(meta: dict, result: dict | None) -> dict:
     return row
 
 
-def _load_existing_run(model: str, fps: float, video: str, expected: str) -> dict | None:
-    """Rebuild a summary row from a previously saved per-run JSON, or None."""
+def _load_existing_run(
+    model: str, fps: float, video: str, expected: str, video_hash: str,
+) -> dict | None:
+    """Rebuild a summary row from a previously saved per-run JSON, or None
+    when the run is missing or was produced with different inputs."""
     path = _json_path(model, fps, video)
     if not path.exists():
         return None
@@ -131,6 +147,13 @@ def _load_existing_run(model: str, fps: float, video: str, expected: str) -> dic
     # treating them as done would silently mix incompatible results - re-run.
     meta = data.get("meta")
     if not meta:
+        return None
+    # Stale-input guard: re-run when the prompt/schema or the video content
+    # changed since the run was saved. Runs from before these fields existed
+    # are accepted as-is (they gain fingerprints on their next re-run).
+    if meta.get("config_hash", CONFIG_HASH) != CONFIG_HASH:
+        return None
+    if meta.get("video_hash", video_hash) != video_hash:
         return None
     meta = {
         "model": model, "fps": fps, "video": video, "expected": expected,
@@ -149,6 +172,7 @@ def _run_one(
     video: str,
     frames: list[bytes],
     expected: str,
+    video_hash: str,
     host: str,
     index: int,
     total: int,
@@ -163,6 +187,8 @@ def _run_one(
         "expected": expected,
         "host": host,
         "n_frames": len(frames),
+        "config_hash": CONFIG_HASH,
+        "video_hash": video_hash,
         "status": "ok",
     }
 
@@ -202,6 +228,25 @@ def _run_one(
 # ---------------------------------------------------------------------------
 
 
+def purge_stale_results(known_videos: set[str]) -> None:
+    """Delete saved runs that can no longer be evaluated: files for videos
+    that are no longer in labels.csv (renamed/removed) and files in the old
+    pre-meta format. Runs for videos still in the dataset are kept - that is
+    what resume and multi-server splits rely on."""
+    removed = 0
+    for path in OUTPUT_DIR.glob("*.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            video = (data.get("meta") or {}).get("video")
+        except (json.JSONDecodeError, OSError):
+            video = None
+        if video is None or video not in known_videos:
+            path.unlink()
+            removed += 1
+    if removed:
+        print(f"Purged {removed} stale result files.", file=sys.stderr)
+
+
 def run_benchmark(
     models: list[str],
     fps_values: list[float],
@@ -210,6 +255,7 @@ def run_benchmark(
 ) -> list[dict]:
     """Run the grid (skipping already-saved runs) and write the summary CSV."""
     labels = load_labels()
+    all_videos = {row["video"] for row in labels}
     ground_truth = {row["video"]: row["label"] for row in labels}
     if video_patterns:
         ground_truth = {
@@ -220,6 +266,7 @@ def run_benchmark(
         raise SystemExit("No videos matched. Check data/labels.csv and --videos.")
 
     OUTPUT_DIR.mkdir(exist_ok=True)
+    purge_stale_results(all_videos)
 
     hosts = os.environ.get("OLLAMA_HOSTS", "http://localhost:11434").split(",")
     for host in hosts:
@@ -233,12 +280,16 @@ def run_benchmark(
         for video in videos
     ]
 
+    video_hashes = {video: _video_hash(DATA_DIR / video) for video in videos}
+
     # Resume: split into already-done runs (summary rebuilt from disk) and
     # combinations that still need to execute.
     done_rows: list[dict] = []
     todo: list[tuple[str, float, str]] = []
     for model, fps, video in combinations:
-        row = None if force else _load_existing_run(model, fps, video, ground_truth[video])
+        row = None if force else _load_existing_run(
+            model, fps, video, ground_truth[video], video_hashes[video]
+        )
         if row is not None:
             done_rows.append(row)
         else:
@@ -266,6 +317,7 @@ def run_benchmark(
                 model, fps, video,
                 frames_cache[(video, fps)],
                 ground_truth[video],
+                video_hashes[video],
                 host, index, total,
             )
         finally:

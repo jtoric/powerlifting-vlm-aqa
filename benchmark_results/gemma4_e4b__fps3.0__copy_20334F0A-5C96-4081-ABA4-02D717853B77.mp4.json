@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_20334F0A-5C96-4081-ABA4-02D717853B77.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 17,
+    "status": "ok",
+    "seconds": 10.0
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Side/front camera angle limits full view of knee tracking and bar path relative to midline."
+    ],
+    "summary": "The lifter executes a controlled squat repetition, achieving adequate depth and maintaining stability throughout the movement. The ascent is strong and appears locked out correctly.",
+    "feedback": "Focus on keeping the chest up slightly more during the entire lift, especially through the bottom phase, to maintain optimal spinal positioning and core tension."
+  }
+}

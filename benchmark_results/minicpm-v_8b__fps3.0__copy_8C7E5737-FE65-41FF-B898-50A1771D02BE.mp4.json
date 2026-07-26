@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_8C7E5737-FE65-41FF-B898-50A1771D02BE.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 4.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's movements are captured from a side angle, which may not provide a complete view of the barbell and body position during certain phases."
+    ],
+    "summary": "This video shows an individual performing deadlifts. The lifters' form includes bending at the hips and knees to grasp the loaded barbell on the floor. During the descent phase, there is noticeable downward movement of the bar which indicates a potential error in technique or execution.",
+    "feedback": "To improve this exercise, ensure that during the descent phase, you maintain proper hip hinge angle by keeping your back straight and avoid letting the hips drop too far forward. This will help prevent unnecessary strain on lower back muscles."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_42DC30DD-F504-4DBB-A70F-E8EDDBC943C6.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "status": "ok",
+    "seconds": 5.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": "Squat Clean (Deadlift with Barbell)",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided, which affects assessing facial expressions and head position during the lift."
+    ],
+    "summary": "The video shows a person performing deadlifts with barbell loaded. The errors present include insufficient depth of squat (sq_ipf_depth), any downward movement of the bar during ascent (sq_ipf_downward_movement) or descent (sq_ipf_no_lockout and sq_tech_knee_valgus), bench press without pause, buttocks lifting off the bench (bp_ipf_butt_lift), no lockout at completion of lift (bp_ipf_no_lockout), deadlift hitching during ascent (dl_ipf_hitching) or descent (dl_ipf_downward_movement and dl_tech_knee_valgus), rounded back under load, bar drifting forward away from body (dl_tech_bar_drift).",
+    "feedback": "To improve the squat depth, ensure hips descend below knees at the lowest point. To avoid bench press errors, pause with the bar on chest before pressing up and maintain a stable position throughout. For deadlifts, focus on maintaining an upright torso during descent to prevent hitching, ensuring full lockout of legs and hips for stability."
+  }
+}

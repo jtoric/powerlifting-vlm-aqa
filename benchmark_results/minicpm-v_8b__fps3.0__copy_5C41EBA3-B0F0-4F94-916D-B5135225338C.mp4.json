@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "copy_5C41EBA3-B0F0-4F94-916D-B5135225338C.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "status": "ok",
+    "seconds": 4.1
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess their facial expressions and technique."
+    ],
+    "summary": "In this clip of a deadlift repetition, there are several errors present. The lifter exhibits insufficient depth during the descent (sq_ipf_depth), any downward movement of the bar during the ascent (sq_ipf_downward_movement), and an uneven distribution of weight on their feet as indicated by the drift of the bar across frames.",
+    "feedback": "To improve, focus on maintaining a deeper squat position to ensure proper hip flexion. Additionally, work on keeping the bar stable throughout the lift without drifting or tilting it significantly (sq_tech_bar_instability). Lastly, pay attention to your grip and hand positioning during the pull to avoid any unnecessary movement that could lead to errors such as rounded back."
+  }
+}

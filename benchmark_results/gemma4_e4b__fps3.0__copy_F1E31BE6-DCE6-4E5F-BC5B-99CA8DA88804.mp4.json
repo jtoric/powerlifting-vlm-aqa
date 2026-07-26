@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "copy_F1E31BE6-DCE6-4E5F-BC5B-99CA8DA88804.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "status": "ok",
+    "seconds": 8.6
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "present",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Perspective makes precise hip crease depth judgment difficult."
+    ],
+    "summary": "The lifter executes a controlled squat with good overall bar path and achieving full lockout. The primary technical fault observed is slight knee valgus (knees caving inward) during the movement, which should be corrected to maintain optimal joint alignment.",
+    "feedback": "Focus on actively pushing knees out throughout the entire range of motion to prevent knee valgus; ensure your knees track directly over your feet as you descend and ascend."
+  }
+}
