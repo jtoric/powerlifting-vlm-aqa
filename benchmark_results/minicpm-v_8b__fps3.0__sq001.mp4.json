@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq001.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "d69fb0b8ce6b",
+    "status": "ok",
+    "seconds": 2.7
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "not_visible",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess certain errors."
+    ],
+    "summary": "This video shows a powerlifter performing squats in an indoor gym. The barbell is loaded with weight plates and held at shoulder height during the descent phase of each squat. Throughout the clips, there are indications that depth may be insufficient as the lifter's hips do not descend below their knees when fully extended upward from the bottom position.",
+    "feedback": "To improve technique in squats, focus on achieving a full hip extension by ensuring your thighs reach parallel to or just above the floor at the top of each rep. Additionally, work on maintaining an upright torso and avoid collapsing forward during the descent."
+  }
+}

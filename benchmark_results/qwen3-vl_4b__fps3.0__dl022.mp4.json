@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "dl022.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b0f992d4e130",
+    "status": "ok",
+    "seconds": 10.1
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Side view camera angle provides clear observation of lifter's form and bar position throughout the movement."
+    ],
+    "summary": "The clip shows a single deadlift repetition where the lifter maintains proper form throughout, lifting the bar from a low stance to full lockout without visible errors in technique or IPF rules.",
+    "feedback": "Maintain consistent hip drive during the lift to ensure smooth ascent and avoid early hip movement."
+  }
+}

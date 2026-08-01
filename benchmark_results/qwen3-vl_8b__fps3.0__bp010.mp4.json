@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "bp010.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "115719694e8d",
+    "status": "ok",
+    "seconds": 47.6
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.9
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Frames do not show a clear pause on the chest before pressing, making bp_ipf_no_pause judgment based on frame transitions."
+    ],
+    "summary": "The lifter performs a bench press with no visible pause on the chest (bp_ipf_no_pause violation). All other technique faults are absent.",
+    "feedback": "Add a deliberate pause at the bottom of the bench press to comply with IPF rules and improve control."
+  }
+}

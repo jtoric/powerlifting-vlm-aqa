@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp014.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b97fb318740",
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's feet are not visible in the frame, making it difficult to assess their position and stability.",
+      "Only a portion of the barbell is shown at any given time due to camera framing; this limits visibility during certain phases."
+    ],
+    "summary": "This video captures an individual performing a bench press exercise. The lifter's feet are not visible in the frame, which makes it challenging to assess their stability and technique comprehensively.",
+    "feedback": "Ensure that your feet remain flat on the ground throughout the lift for better balance and control. Additionally, maintain proper form by keeping elbows fully extended at the completion of each press."
+  }
+}

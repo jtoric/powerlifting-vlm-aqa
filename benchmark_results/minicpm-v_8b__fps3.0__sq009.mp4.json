@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq009.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "c764609a2562",
+    "status": "ok",
+    "seconds": 5.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": "squat deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "The video shows a person performing a deadlift with significant upward movement of the bar during the ascent. The lift appears uncontrolled and lacks proper technique, as evidenced by the downward motion of the bar and an early hip shoot.",
+    "feedback": "To improve this performance, focus on maintaining a straight back throughout the entire pull without rounding or arching your lower back. Additionally, ensure to keep knees slightly bent at all times during the lift."
+  }
+}

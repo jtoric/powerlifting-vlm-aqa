@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "bp013.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "09793536bfb2",
+    "status": "ok",
+    "seconds": 15.5
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle focuses on the lifter's upper body and bar path, but does not capture lower body details for squat/deadlift errors."
+    ],
+    "summary": "The lifter performs a bench press with no visible IPF violations or technique faults in the sampled frames. The bar moves smoothly from chest to overhead without pauses or bounces.",
+    "feedback": "Focus on maintaining a brief pause on the chest before pressing up for better technique and potential strength gains."
+  }
+}

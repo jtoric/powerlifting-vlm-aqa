@@ -202,15 +202,27 @@ body {
 video { max-height: 100%; max-width: min(70vw, 100%); background: #000;
         border: 1px solid var(--line); }
 #filmstrip {
-  position: absolute; left: 14px; top: 14px; bottom: 14px; width: 130px;
-  display: flex; flex-direction: column; gap: 3px; overflow-y: auto;
+  position: absolute; left: 14px; top: 14px; bottom: 14px; width: 190px;
+  display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
   scrollbar-width: thin;
 }
 #filmstrip button {
-  all: unset; cursor: pointer; padding: 5px 8px; font: 12px var(--mono);
-  color: var(--dim); border-left: 3px solid var(--line);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  padding: 6px 8px; font: 12px var(--mono); color: var(--dim);
+  border-left: 3px solid var(--line);
 }
+#filmstrip button:hover { background: var(--panel); }
+#filmstrip .fs-num { opacity: .55; min-width: 3ch; text-align: right; }
+#filmstrip .fs-lift {
+  font-size: 10px; letter-spacing: .08em; padding: 1px 4px; border-radius: 2px;
+  border: 1px solid var(--line); color: var(--dim);
+}
+#filmstrip .fs-lift.sq { color: #7aa2f7; border-color: #33456e; }
+#filmstrip .fs-lift.bp { color: #e0879e; border-color: #5c3040; }
+#filmstrip .fs-lift.dl { color: #4fd6be; border-color: #1f5449; }
+#filmstrip .fs-name { flex: 1; overflow: hidden; text-overflow: ellipsis;
+                      white-space: nowrap; }
+#filmstrip .fs-chk { color: var(--green); }
 #filmstrip button.done { border-left-color: var(--green); color: var(--ink); }
 #filmstrip button.cur { background: var(--panel2); color: #fff;
                         border-left-color: var(--red); }
@@ -316,6 +328,7 @@ const $ = id => document.getElementById(id);
 const CYCLE = {"": "present", "present": "not_visible", "not_visible": ""};
 const LIFT_KEYS = {q: 0, w: 1, e: 2};
 const LIFT_HR = {squat: "&#268;u&#269;anj", bench_press: "Ben&#269;", deadlift: "Deadlift"};
+const LIFT_TAG = {squat: "SQ", bench_press: "BP", deadlift: "DL"};
 
 function isDone(row) {
   if (!S.lifts.includes(row.label)) return false;
@@ -358,11 +371,22 @@ function render() {
 
   const done = S.videos.filter(isDone).length;
   $("progress").innerHTML = `<b>${done}</b>/${S.videos.length} anotirano`;
-  $("filmstrip").innerHTML = S.videos.map((r, i) =>
-    `<button class="${i === idx ? "cur" : isDone(r) ? "done" : ""}" data-i="${i}">` +
-    `${isDone(r) ? "&#10003; " : ""}${r.video}</button>`).join("");
+  $("filmstrip").innerHTML = S.videos.map((r, i) => {
+    const done = isDone(r);
+    const tag = LIFT_TAG[r.label] || "?";
+    const base = r.video.replace(/\.[^.]+$/, "");
+    const name = base.length > 12 ? base.slice(0, 11) + "&#8230;" : base;
+    return `<button class="${i === idx ? "cur" : done ? "done" : ""}"` +
+      ` data-i="${i}" title="${r.video}">` +
+      `<span class="fs-num">${i + 1}</span>` +
+      `<span class="fs-lift ${tag === "?" ? "" : tag.toLowerCase()}">${tag}</span>` +
+      `<span class="fs-name">${name}</span>` +
+      `${done ? '<span class="fs-chk">&#10003;</span>' : ""}</button>`;
+  }).join("");
   for (const b of document.querySelectorAll("#filmstrip button"))
     b.onclick = () => load(+b.dataset.i);
+  const curBtn = document.querySelector("#filmstrip .cur");
+  if (curBtn) curBtn.scrollIntoView({ block: "nearest" });
 }
 
 function cycle(eid) {

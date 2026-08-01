@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp010.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "115719694e8d",
+    "status": "ok",
+    "seconds": 4.8
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess head position and neck alignment.",
+      "Only partial views of the barbell are shown at times due to camera framing."
+    ],
+    "summary": "This individual performed a bench press with significant depth during the descent. The lift was completed without locking out their elbows fully after pressing the weight overhead, indicating an error in technique. There is also evidence that the lifter's chest did not pause long enough on the bar before initiating the press.",
+    "feedback": "To improve this bench press repetition, focus on maintaining a stable and controlled movement pattern from start to finish. Ensure your chest stays flat against the bench throughout the lift, with no significant sagging or rising of the torso during the descent phase. Additionally, aim for full elbow extension at the top of the press."
+  }
+}

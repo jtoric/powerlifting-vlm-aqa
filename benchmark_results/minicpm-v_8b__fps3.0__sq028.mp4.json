@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq028.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "9fffc326f2ba",
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess their facial expressions or technique."
+    ],
+    "summary": "In this clip of a deadlift repetition, there are several errors present. The lifter exhibits downward movement during the ascent (sq_ipf_downward_movement), and they do not lock out at the start or completion of the lift (sq_ipf_no_lockout). Additionally, their form includes a noticeable hip shoot early in the pull (dl_tech_hip_shoot) which is indicative of poor technique. The bar appears to drift forward during the ascent (bp_tech_bar_instability), and there's evidence that it bounces off the chest at some point (bp_tech_bounce).",
+    "feedback": "To improve this deadlift, focus on maintaining a straight back throughout the lift without rounding or arching your lower back. Work on keeping the bar close to your body by engaging your core muscles during the pull and ensuring that you lock out fully at both hip extension and knee extension."
+  }
+}

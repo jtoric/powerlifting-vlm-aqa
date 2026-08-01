@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl006.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 15,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "118af4c7d01d",
+    "status": "ok",
+    "seconds": 4.5
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": "squat deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "camera angle prevents a clear view of the lifter's lower body during certain frames."
+    ],
+    "summary": "The video captures an individual performing a deadlift with significant depth, as evidenced by their hip crease descending below the knee at the lowest point. The bar is held in front and close to the body throughout the lift. There are indications that there may be some technique faults such as potential rounded back or early hip shoot during the ascent.",
+    "feedback": "To improve this deadlift, focus on maintaining a neutral spine position with shoulders squared over hips at all times. Additionally, work on keeping the bar close and in front of your body to maintain proper form."
+  }
+}

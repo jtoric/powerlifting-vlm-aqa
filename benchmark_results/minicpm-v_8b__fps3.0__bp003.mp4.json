@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp003.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "3898bfc269f9",
+    "status": "ok",
+    "seconds": 4.5
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess head position and facial expressions.",
+      "Only the lower body of the lifter is shown in some frames, limiting visibility of technique details."
+    ],
+    "summary": "In this video clip, a person performs a bench press exercise. The barbell descends towards their chest with proper form before being pushed back up without any significant downward movement during the ascent. However, there are errors present such as not achieving full lockout at the end and having an uneven extension of arms which could be improved for better technique.",
+    "feedback": "To improve bench press technique, ensure to achieve a complete lockout with fully extended elbows at the top position. Additionally, focus on maintaining even arm extensions during the lift to avoid any side-to-side bar movement."
+  }
+}

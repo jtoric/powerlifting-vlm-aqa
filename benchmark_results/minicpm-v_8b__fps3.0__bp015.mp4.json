@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp015.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "c321df89267a",
+    "status": "ok",
+    "seconds": 4.6
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's feet are not visible in the frames, making it difficult to assess their position and stability."
+    ],
+    "summary": "In this video clip of a bench press repetition, there is evidence that the bar has moved downward during the lift (downward movement), indicating an error. The lifter also appears to have insufficient depth at the lowest point of the descent with respect to hip crease over knee level (sq_ipf_depth). Additionally, it seems like the bar may be unevenly extended on either side due to technique fault (bp_tech_uneven_bar and bp_tech_bounce), as well as a potential issue with shoulder extension at the completion of the press (bp_ipf_no_lockout). The lifter's feet are not visible in all frames, which limits our ability to assess their stability. Overall, there is evidence for multiple errors during this bench press repetition.",
+    "feedback": "To improve technique and avoid these errors next session, consider focusing on maintaining a stable bar path with minimal wobbling or bouncing (bp_tech_bar_instability). Ensure that the feet are positioned correctly under the hips to provide stability throughout the lift. Additionally, work on achieving full extension of the elbows at the completion of each press repetition."
+  }
+}

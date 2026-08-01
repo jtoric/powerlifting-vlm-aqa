@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl011.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "f26d14decc14",
+    "status": "ok",
+    "seconds": 8.2
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle limits a perfect view of spinal curvature and bar drift."
+    ],
+    "summary": "The lifter executes a controlled squat repetition, demonstrating adequate depth and maintaining an upright torso throughout the ascent. The movement appears technically sound with no visible rule violations or major technique faults.",
+    "feedback": "Focus on driving through the heels and keeping tension in the core to maintain maximum tightness from the bottom position until lockout."
+  }
+}

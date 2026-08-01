@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl026.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b3f1a00f555",
+    "status": "ok",
+    "seconds": 5.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the frames, making it difficult to assess their technique."
+    ],
+    "summary": "This video shows a deadlift performed by an individual. The barbell has red and green plates on each side with additional blue and silver weights at one end. Throughout the sequence, there are errors present such as insufficient depth during descent (sq_ipf_depth), downward movement of the bar during ascent (sq_ipf_downward_movement), lack of a lockout position in both squatting phases (sq_ipf_no_lockout) and bench press phase (bp_ipf_no_lockout), uneven extension of arms leading to an uneven bar path (bp_tech_uneven_bar), and early hip shoot off the floor during ascent (dl_tech_hip_shoot). The lifter's technique also includes rounded back, which is a common error in deadlifts. To improve their form, they should focus on maintaining a flat back throughout the lift, ensuring proper alignment of hips over knees at all times, and keeping elbows close to the body during the press phase.",
+    "feedback": "To correct these errors, ensure that you maintain a flat back with your lower back aligned properly under your shoulders. Keep your hips above your knees when lifting off from the ground (sq_ipf_depth). During the ascent of both phases, avoid any downward movement or double bounces on the barbell to prevent losing balance and control. Focus on keeping an even grip throughout the lift by ensuring that elbows are close together at all times during the press phase."
+  }
+}

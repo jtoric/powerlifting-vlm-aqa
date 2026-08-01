@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl002.mov",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "6e55e11e029e",
+    "status": "ok",
+    "seconds": 4.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames provided.",
+      "The camera angle does not allow a clear view of the barbell during certain phases of the lift."
+    ],
+    "summary": "This video shows an individual performing deadlifts with significant errors. The depth reached by the hips was insufficient, as evidenced by the lifter's knees rising above their ankles at the bottom position. There is also evidence of a hitching motion where the barbell may have been supported on the thighs during the ascent. Additionally, there were instances of downward movement before reaching an upright standing position and soft locking out with bent knees.",
+    "feedback": "To improve this deadlift technique, focus on achieving full hip extension by lowering your hips to below knee level at the bottom of the lift. Work on maintaining a straight back throughout the lift without rounding or arching excessively. Practice keeping the barbell close to the body and avoid any drifts forward during the pull."
+  }
+}

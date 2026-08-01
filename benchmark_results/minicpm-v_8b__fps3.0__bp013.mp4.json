@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp013.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "09793536bfb2",
+    "status": "ok",
+    "seconds": 4.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames, making it difficult to assess their facial expressions or technique."
+    ],
+    "summary": "In this video clip of a bench press repetition, there are several errors present. The bar does not pause at chest level before being pressed upward (bp_ipf_no_pause), and during the ascent, the lifter's back is rounded under load (dl_tech_rounded_back). Additionally, the bar appears to be unstable as it wobbles or shakes while moving up from the chest (bp_tech_bar_instability) and there seems to be an uneven extension of arms with a tilted bar path during the press. The lifter's knees are not fully extended at the completion of the lift (bp_ipf_no_lockout), indicating that they did not finish erect.",
+    "feedback": "To improve, focus on maintaining proper form throughout the bench press repetition by ensuring your back remains flat and straight, engaging core muscles to stabilize the spine. Work on keeping elbows fully extended during the press phase and ensure a stable bar path with no wobbling or tilting."
+  }
+}

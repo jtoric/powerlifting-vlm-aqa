@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl013.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 8,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "c5cb0d240ef8",
+    "status": "ok",
+    "seconds": 3.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "sq_ipf_depth",
+      "sq_ipf_downward_movement",
+      "sq_ipf_no_lockout",
+      "sq_tech_knee_valgus",
+      "sq_tech_hip_shoot",
+      "sq_tech_uneven_bar",
+      "bp_ipf_no_pause",
+      "bp_ipf_butt_lift",
+      "bp_ipf_downward_movement",
+      "bp_ipf_no_lockout",
+      "bp_tech_bar_instability",
+      "bp_tech_uneven_bar",
+      "bp_tech_bounce",
+      "dl_ipf_hitching",
+      "dl_ipf_downward_movement",
+      "dl_ipf_soft_lockout",
+      "dl_tech_rounded_back",
+      "dl_tech_bar_drift",
+      "dl_tech_hip_shoot"
+    ],
+    "summary": "The lifter performs a deadlift with significant errors. The descent is not deep enough, as the hip crease does not descend below the knee at any point during the lift (sq_ipf_depth). There's also evidence of hitching or ratcheting on the thighs during the ascent (dl_ipf_hitching), and early upward movement before reaching a fully upright position with locked knees (dl_ipf_downward_movement, dl_ipf_soft_lockout). The lifter should focus on achieving deeper hip flexion to improve squat form. Additionally, they need to ensure that their back remains straight throughout the lift without rounding or excessive arching of the lumbar spine.",
+    "feedback": "To correct these errors, work on maintaining a deep squat position with hips below knees at all times during descent and ascent. Practice controlled movements through the full range of motion in both directions (squat up to parallel). Also, focus on keeping an upright torso throughout the lift without excessive arching or rounding."
+  }
+}

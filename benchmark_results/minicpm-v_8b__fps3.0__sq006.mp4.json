@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq006.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 9,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "0e3eb7ef3508",
+    "status": "ok",
+    "seconds": 3.8
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": "Squatting movement with barbell on the shoulders, bending at hips and knees to lower body into squat position before standing back up.",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the frame, making it difficult to assess depth and lockout."
+    ],
+    "summary": "This video shows a squat movement with a barbell on the shoulders. The lifter bends at hips and knees during descent but does not fully extend back up into an upright position after lifting. There are no signs of significant errors such as insufficient depth, downward movements during ascent, or uneven bar placement.",
+    "feedback": "Ensure to maintain proper form by keeping a straight torso throughout the squat movement and extending your legs completely at the top."
+  }
+}

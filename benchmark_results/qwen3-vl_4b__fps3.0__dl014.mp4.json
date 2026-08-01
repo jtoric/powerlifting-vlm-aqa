@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "dl014.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "6ba9fe35fe87",
+    "status": "ok",
+    "seconds": 12.0
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of lifter's back and bar position throughout the movement."
+    ],
+    "summary": "The clip depicts a clean deadlift repetition with full lockout, no IPF rule violations or technique faults observed in the provided frames.",
+    "feedback": "Focus on maintaining a straight back and controlled hip drive during the lift to prevent any rounding or excessive torso lean."
+  }
+}

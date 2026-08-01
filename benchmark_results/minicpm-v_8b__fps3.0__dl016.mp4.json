@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl016.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 17,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "85dd22264c6c",
+    "status": "ok",
+    "seconds": 4.8
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": "Olympic deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the lifter's upper body is not visible in the frames, making it difficult to assess their technique or form."
+    ],
+    "summary": "The video captures a deadlift performed by an individual. The barbell starts on the ground and is lifted off the floor with proper grip and stance before being lowered back down without any significant errors observed during this repetition.",
+    "feedback": "Ensure that your hips rise smoothly as you lift, maintaining a straight torso to avoid rounding of the spine or excessive hip thrusting."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "bp009.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4f5ec898ec51",
+    "status": "no_analysis",
+    "seconds": 83.0
+  },
+  "result": null
+}

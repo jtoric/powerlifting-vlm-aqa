@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq007.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "186256546bc3",
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess certain errors.",
+      "The camera angle does not provide a clear view of the bar path during the ascent and descent."
+    ],
+    "summary": "This video shows an individual performing a deadlift. The lift demonstrates several technical faults including insufficient depth (sq_ipf_depth), downward movement during the ascent, lack of full lockout at both ends, knee valgus, hip shoot, and uneven bar position.",
+    "feedback": "To improve this technique, focus on maintaining proper form throughout the entire lift cycle: ensure a deep squat with hips below knees, maintain an upright torso without excessive rounding or leaning forward during descent. Work on keeping the bar stable by engaging core muscles to prevent wobbling (bp_tech_bar_instability). Additionally, practice hip drive and knee extension at the top of the pull for better lockout."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq014.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "516ca22e51a2",
+    "status": "ok",
+    "seconds": 4.2
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess head position and facial expressions."
+    ],
+    "summary": "In this video clip of a deadlift repetition, the barbell descends below parallel before being lifted back up. The lifter exhibits an upward movement during the ascent phase which indicates potential errors in technique such as insufficient depth or hitching at the top. There is no evidence to suggest that any lockout was not achieved properly.",
+    "feedback": "To improve this deadlift, focus on maintaining a deeper squat position and ensuring the hips drive through fully before initiating the upward movement of the barbell."
+  }
+}

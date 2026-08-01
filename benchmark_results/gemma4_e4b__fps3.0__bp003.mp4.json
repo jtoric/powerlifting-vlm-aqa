@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bp003.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "3898bfc269f9",
+    "status": "ok",
+    "seconds": 8.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Fixed side profile camera angle limits full view of the lifter's body and bar path."
+    ],
+    "summary": "The clip shows a controlled bench press repetition. The lifter maintains good form, demonstrating proper lockout at the top and keeping the buttocks engaged throughout the lift.",
+    "feedback": "Focus on maintaining constant tension through your upper back and shoulders to ensure stability from setup to lockout."
+  }
+}

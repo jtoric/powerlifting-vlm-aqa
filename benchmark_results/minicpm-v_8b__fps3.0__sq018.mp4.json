@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq018.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 9,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "a0442eb8abc4",
+    "status": "ok",
+    "seconds": 4.0
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the frames, making it difficult to assess their technique."
+    ],
+    "summary": "This video shows a deadlift performed by an individual. The barbell has been lifted from the floor and raised until fully extended at hip level before descending back down towards the ground. There are several errors present including insufficient depth during descent (sq_ipf_depth), downward movement of the bar during ascent (sq_ipf_downward_movement, bp_ipf_downward_movement), lack of a pause with the bar on chest for bench press (bp_ipf_no_pause), and failure to finish erect at completion (dl_ipf_soft_lockout). The lifter's technique could benefit from improved depth in their squat descent, ensuring no downward movement during ascent, maintaining proper form throughout the lift, and finishing fully upright.",
+    "feedback": "To improve your deadlifts, focus on achieving a full hip extension by lowering into the hole with knees behind you. Ensure to maintain an upright torso at all times without leaning too far forward or backward. Practice squatting down deeper while keeping elbows close to body during descent. Finally, ensure that shoulders are back and hips fully extended upon standing up."
+  }
+}

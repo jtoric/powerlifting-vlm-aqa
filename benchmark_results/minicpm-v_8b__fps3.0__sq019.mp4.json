@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq019.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7b222ecfe54a",
+    "status": "ok",
+    "seconds": 4.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames."
+    ],
+    "summary": "In this clip, a powerlifter performs a deadlift with significant errors. The bar does not reach an upright position at any point during the lift (present sq_tech_hip_shoot), and there are multiple instances of downward movement before reaching the final erect position (present dl_ipf_downward_movement). Additionally, evidence suggests that the lifter's technique includes a hitching motion with their thighs supporting or ratcheting the bar on the ascent phase. The video frames do not provide enough information to assess errors related to squatting and bench pressing techniques.",
+    "feedback": "To improve this deadlift performance, focus on maintaining an upright torso throughout the lift (avoid hip shooting), ensuring a full lockout at the top of the movement with knees straightened and shoulders back. Additionally, work on reducing or eliminating hitching motions by keeping the bar close to the body during ascent."
+  }
+}

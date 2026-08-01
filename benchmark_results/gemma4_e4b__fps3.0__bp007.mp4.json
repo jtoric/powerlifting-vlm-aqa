@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bp007.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 9,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "09899c69077d",
+    "status": "ok",
+    "seconds": 8.0
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Side view limits full assessment of bar path stability and shoulder retraction."
+    ],
+    "summary": "The lifter successfully executes a controlled bench press, demonstrating proper descent, pausing on the chest, and achieving full lockout at the top. The movement appears stable and adheres to fundamental powerlifting technique principles.",
+    "feedback": "Focus on maintaining extreme tightness in the upper back (scapular retraction) throughout the entire lift to maximize stability and transfer force efficiently."
+  }
+}

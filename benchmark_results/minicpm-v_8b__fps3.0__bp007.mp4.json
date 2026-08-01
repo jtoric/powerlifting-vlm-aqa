@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp007.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 9,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "09899c69077d",
+    "status": "ok",
+    "seconds": 4.0
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess their facial expression or technique."
+    ],
+    "summary": "In this video clip of a bench press repetition, the lifter exhibits several errors. The depth during the descent and ascent indicates insufficient hip extension below knee level (sq_ipf_depth), as well as downward movement of the bar during the press phase (bp_ipf_downward_movement). Additionally, there is evidence that the bar has moved down slightly before reaching a stable position at chest height (bp_ipf_butt_lift) or even bounced off the chest to start the press. The lifter also appears to have an uneven extension of their arms with visible wobbling and shifting during the lift (bp_tech_bar_instability).",
+    "feedback": "To improve this bench press repetition, focus on maintaining a stable bar path by keeping it centered over your chest throughout the movement. Ensure that you pause momentarily at chest level before pressing to avoid downward movements of the bar. Work on achieving full extension in both arms and hips during the lift to ensure proper form."
+  }
+}

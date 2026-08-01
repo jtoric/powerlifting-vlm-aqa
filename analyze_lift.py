@@ -291,9 +291,10 @@ def analyze(
         # temperature 0 for deterministic, repeatable classification.
         # num_predict: large headroom. "Thinking" models (e.g. qwen3-vl) spend
         # tokens on internal reasoning before emitting the JSON; with too small a
-        # budget they run out and return an empty string. 8192 covers that; models
-        # that don't think (gemma, minicpm) just stop early and are unaffected.
-        options={"temperature": 0.0, "num_predict": 8192},
+        # budget they run out and return an empty string. On a handful of clips
+        # qwen's reasoning deterministically overran 8192, so the cap is 16384;
+        # models that don't think (gemma, minicpm) stop early and are unaffected.
+        options={"temperature": 0.0, "num_predict": 16384},
     )
     result = _parse_result(response["message"]["content"])
     if not _has_analysis(result):

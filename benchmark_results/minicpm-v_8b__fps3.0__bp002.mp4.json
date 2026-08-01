@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp002.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "43971393591a",
+    "status": "ok",
+    "seconds": 5.9
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench_press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "the bar is visibly uneven, asymmetric extension of the arms; the bar tilts to one side"
+    ],
+    "summary": "The video captures a bench press repetition where the lifter's form and technique are being assessed. The lifter maintains proper grip on the barbell with elbows fully extended at chest level during the lift.",
+    "feedback": "Ensure that there is no downward movement of the entire bar, as this could indicate an improper pause or bounce off the chest."
+  }
+}

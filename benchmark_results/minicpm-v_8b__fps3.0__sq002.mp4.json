@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq002.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "13ed247d6168",
+    "status": "ok",
+    "seconds": 4.8
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the frames, making it difficult to assess their technique."
+    ],
+    "summary": "In this video clip of a deadlift repetition, there are several errors present. The lifter does not achieve sufficient depth during the descent (sq_ipf_depth), and any downward movement occurs before reaching an upright position at the start or completion of the lift (sq_ipf_downward_movement). Additionally, they fail to lock out their knees fully after completing the lift (sq_ipf_no_lockout) and demonstrate a technique fault with rounded back during the ascent. The bar is visibly tilted away from the body throughout the movement (bp_tech_bar_instability), indicating an uneven extension of arms. There's also evidence of a hitching motion where supporting or ratcheting occurs on the thighs during the ascent (dl_ipf_hitching).",
+    "feedback": "To improve, focus on achieving full depth in the squat phase to ensure proper hip and knee joint alignment. Work on maintaining an upright torso throughout the lift by keeping shoulders back and hips squared under load. Address bar stability issues by ensuring even extension of arms during the press. Lastly, avoid hitching motions; instead, aim for a smooth ascent with controlled body movements."
+  }
+}

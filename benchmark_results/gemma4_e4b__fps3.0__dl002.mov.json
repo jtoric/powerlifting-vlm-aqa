@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl002.mov",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "6e55e11e029e",
+    "status": "ok",
+    "seconds": 10.6
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle is slightly elevated and positioned to the side, which may obscure minor bar shifts or subtle knee tracking issues."
+    ],
+    "summary": "The lifter executes a controlled squat repetition. The movement demonstrates good depth, stable bar path, and proper lockout at the top of the lift. Overall technique appears solid throughout the entire range of motion.",
+    "feedback": "Focus on maintaining core tension throughout the entire lift to ensure maximum stability when accelerating out of the bottom position."
+  }
+}

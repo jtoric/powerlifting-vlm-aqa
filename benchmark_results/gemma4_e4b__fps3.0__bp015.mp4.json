@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bp015.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "c321df89267a",
+    "status": "ok",
+    "seconds": 8.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle is side-on, which limits a full view of the lifter's feet and lower back."
+    ],
+    "summary": "The lifter successfully executes a controlled bench press repetition. The bar path appears stable throughout the descent and ascent, and lockout is achieved with visible control.",
+    "feedback": "Maintain this consistent bar path and focus on keeping the shoulders retracted to maximize stability through the entire range of motion."
+  }
+}

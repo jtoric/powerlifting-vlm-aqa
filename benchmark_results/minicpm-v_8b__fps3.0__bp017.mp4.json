@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp017.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "1f3499eee01b",
+    "status": "ok",
+    "seconds": 4.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames.",
+      "The camera angle does not show the entire bench press movement."
+    ],
+    "summary": "In this sequence of images, a person performs a bench press exercise with assistance from another individual. The barbell is held above their chest as they extend their arms to lift it off the rack and then lower it back down without completing the full motion.",
+    "feedback": "To improve form during the bench press, ensure that you maintain a stable grip on the bar throughout the movement. Avoid letting your elbows flare outwards or inward excessively. Focus on keeping your chest close to the bar as you push upwards."
+  }
+}

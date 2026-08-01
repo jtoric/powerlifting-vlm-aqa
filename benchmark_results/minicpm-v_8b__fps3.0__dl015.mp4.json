@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl015.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7368e774b65b",
+    "status": "ok",
+    "seconds": 4.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the frames, making it difficult to assess their technique."
+    ],
+    "summary": "In this video clip of a deadlift repetition, the lifter exhibits several errors including insufficient depth during descent (sq_ipf_depth), downward movement before reaching an upright position at the end of the lift (dl_ipf_downward_movement and dl_tech_hip_shoot), soft lockout with shoulders not fully back or knees locked (dl_ipf_soft_lockout), rounded back under load, bar drifting forward away from the body during the pull (dl_tech_bar_drift), and a bounce off the chest at the start of the press (bp_tech_bounce). The lifter's technique could be improved by ensuring proper depth throughout the lift, maintaining an upright torso with hips not rising too quickly out of the bottom position, locking knees fully during the ascent to avoid soft lockout, keeping back straight and shoulders pulled back under load, avoiding bar drift forward, and eliminating bounces off the chest.",
+    "feedback": "To improve technique in deadlifts, focus on maintaining a deep squat with hips descending below knee creases at the lowest point of descent. Ensure an upright torso throughout the lift without excessive hip rise or rounded lower back. Lock knees fully during ascent to avoid soft lockout and maintain proper bar path by keeping it close to the body."
+  }
+}

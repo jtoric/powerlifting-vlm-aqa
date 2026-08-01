@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl001.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 19,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "d3b03cd0e87e",
+    "status": "ok",
+    "seconds": 5.2
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided, making it difficult to assess facial expressions or head position during the lift."
+    ],
+    "summary": "The video shows a powerlifting deadlift performed by an individual. The barbell moves upward and downward as part of the exercise cycle, indicating that there are errors present such as hitching (supporting on thighs) and potential soft lockout at the top. There is also evidence of downward movement during the ascent phase.",
+    "feedback": "To improve this deadlift performance, focus on maintaining a straight back throughout the lift to avoid rounding your spine. Ensure you have proper hip drive and knee extension as you rise from the bottom position. Additionally, work on keeping the bar stable by minimizing wobbling or drifting."
+  }
+}

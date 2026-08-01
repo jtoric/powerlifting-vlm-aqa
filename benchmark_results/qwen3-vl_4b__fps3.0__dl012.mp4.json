@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "dl012.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 18,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "f4eaa3ed0e22",
+    "status": "ok",
+    "seconds": 7.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of lifter's body and bar position throughout the lift."
+    ],
+    "summary": "The clip shows a single deadlift repetition where the lifter starts from a bent-over position, lifts the barbell to an upright stance without visible errors in form or movement.",
+    "feedback": "Maintain a neutral spine throughout the lift and ensure full hip extension during the ascent to avoid any rounding or early hip movement."
+  }
+}

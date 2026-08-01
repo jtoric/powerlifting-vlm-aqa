@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "sq021.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "83a95d1c19ff",
+    "status": "ok",
+    "seconds": 8.9
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle does not provide a full view of the lifter's lumbar spine, making definitive judgment on spinal rounding difficult."
+    ],
+    "summary": "The lifter executes a deep squat with excellent control throughout the entire movement. The depth achieved is significant, and the ascent appears smooth and powerful, demonstrating solid foundational technique across all sampled frames.",
+    "feedback": "Focus on maintaining maximal core tension and bracing through the bottom of the squat to ensure stability and maximize power output."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl023.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 19,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "38f0382912fe",
+    "status": "ok",
+    "seconds": 10.1
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle provides a clear side view, but the full range of motion at depth or lockout might be slightly obscured by equipment/body parts."
+    ],
+    "summary": "The lifter performs a controlled squat repetition with the bar across the upper back. The movement demonstrates good depth and an upright torso throughout both the descent and ascent phases.",
+    "feedback": "Focus on maintaining constant tension in the core and bracing hard before initiating the lift to maximize stability through the bottom position."
+  }
+}

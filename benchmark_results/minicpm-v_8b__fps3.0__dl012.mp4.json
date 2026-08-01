@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl012.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 18,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "f4eaa3ed0e22",
+    "status": "ok",
+    "seconds": 2.9
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames, making it difficult to assess head position and facial expressions.",
+      "Some of the barbell movement occurs outside the frame boundaries."
+    ],
+    "summary": "This video shows a deadlift performed with several errors. The lifter does not achieve sufficient depth during the descent (sq_ipf_depth), engages in downward movements during both the ascent and descent (sq_ipf_downward_movement, bp_ipf_downward_movement) which are indicative of poor technique.",
+    "feedback": "To improve this lift, focus on achieving a deeper squat position by keeping hips back under load. Ensure to maintain an upright torso throughout the movement without excessive rounding or leaning forward at any point."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq013.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "8c3d6825dd55",
+    "status": "ok",
+    "seconds": 2.8
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": "Squats, Squat Clean (Olympic lifting variation)",
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "not_visible",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess depth and lockout."
+    ],
+    "summary": "This video shows a powerlifter performing squats with a loaded barbell. The squat form appears stable throughout the descent and ascent, but there are indications of potential errors such as insufficient depth during the descent (sq_ipf_depth) or an uneven distribution in the lifter's grip on the bar (bp_tech_uneven_bar).",
+    "feedback": "To improve your squats, focus on maintaining a deeper squat position to ensure that the hip crease descends below the knee at its lowest point. Additionally, work on ensuring even weight distribution across both hands and avoid any tilting or unevenness in grip."
+  }
+}

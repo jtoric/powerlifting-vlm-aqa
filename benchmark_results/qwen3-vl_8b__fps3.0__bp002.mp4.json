@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "bp002.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "43971393591a",
+    "status": "ok",
+    "seconds": 12.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "No frame shows a motionless pause on the chest; movement is continuous from start to finish"
+    ],
+    "summary": "Lifter performs bench press with no visible motionless pause on the chest (violating IPF rule), but other technical faults are absent. Overall, the lift has one critical error.",
+    "feedback": "Add a brief pause at the bottom of the press to meet IPF rules; focus on controlling the bar path for stability."
+  }
+}

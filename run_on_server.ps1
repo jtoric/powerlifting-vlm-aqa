@@ -23,6 +23,9 @@
 .EXAMPLE
     .\run_on_server.ps1 korisnik@server.example.com
     .\run_on_server.ps1 korisnik@gpu-box -RemoteDir /home/korisnik/mipropaper
+    .\run_on_server.ps1 korisnik@gpu-box -Detach     # run u pozadini, laptop se gasi
+    .\run_on_server.ps1 korisnik@gpu-box -Status     # kako napreduje?
+    .\run_on_server.ps1 korisnik@gpu-box -Fetch      # preuzmi rezultate kad je gotovo
 #>
 
 param(
@@ -32,7 +35,20 @@ param(
     [string]$RemoteDir = "~/mipropaper",
 
     # Dodatni argumenti za benchmark.py, npr. "--force" ili "--models qwen3-vl:8b"
-    [string]$BenchArgs = ""
+    [string]$BenchArgs = "",
+
+    # Deploy + pokreni benchmark pod nohup na serveru pa odmah izađi.
+    [switch]$Detach,
+
+    # Samo provjeri stanje pozadinskog runa (pid, broj rezultata, rep loga).
+    [switch]$Status,
+
+    # Samo preuzmi benchmark_results/ (bez deploya i bez pokretanja).
+    [switch]$Fetch,
+
+    # Prije sinkronizacije obriši remote data/ i benchmark_results/
+    # (potrebno jednom nakon preimenovanja/brisanja videa - scp inače merga).
+    [switch]$CleanRemote
 )
 
 $ErrorActionPreference = "Stop"
@@ -61,6 +77,43 @@ function Write-Ok   { param([string]$msg)
 function Write-Skip { param([string]$msg)
     Write-Host "    ~ $msg" -ForegroundColor Yellow }
 
+function Get-Results {
+    Write-Host ""
+    Write-Host "Preuzimanje rezultata..." -ForegroundColor Cyan
+    $remoteResultsExist = (Invoke-SSH "test -d $RemoteDir/benchmark_results && echo yes || echo no").Trim()
+    if ($remoteResultsExist -ne "yes") {
+        Write-Host "    GREŠKA: benchmark_results ne postoji na serveru — benchmark nije uspio." -ForegroundColor Red
+        exit 1
+    }
+    New-Item -ItemType Directory -Force -Path "benchmark_results" | Out-Null
+    Invoke-SCP @("${Remote}:${RemoteDir}/benchmark_results") "." -Recurse
+    Write-Ok "Rezultati u .\benchmark_results\ (summary.csv)."
+}
+
+# Bash izrazi s $! i $(...) drže se u single-quote stringovima da ih
+# PowerShell ne interpretira.
+$probeRunning = 'if [ -f bench.pid ] && kill -0 "$(cat bench.pid)" 2>/dev/null; then echo yes; else echo no; fi'
+
+# ---------------------------------------------------------------------------
+# -Status / -Fetch: bez deploya, samo pogled/preuzimanje
+# ---------------------------------------------------------------------------
+if ($Status) {
+    $cmd = "cd $RemoteDir 2>/dev/null || exit 0; " +
+        'if [ -f bench.pid ] && kill -0 "$(cat bench.pid)" 2>/dev/null; then echo "STANJE: RUNNING (pid $(cat bench.pid))"; else echo "STANJE: nije aktivan"; fi; ' +
+        'echo "Gotovih JSON rezultata: $(ls benchmark_results/*.json 2>/dev/null | wc -l)"; ' +
+        'echo "--- bench.log (zadnjih 10 linija) ---"; tail -n 10 bench.log 2>/dev/null || echo "(nema bench.log)"'
+    Invoke-SSH $cmd | Write-Host
+    exit 0
+}
+if ($Fetch) {
+    $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
+    if ($running -eq "yes") {
+        Write-Skip "Run još traje — preuzimam djelomične rezultate (resume ih kasnije dovrši)."
+    }
+    Get-Results
+    exit 0
+}
+
 # Code files — always copy (tiny, <100 KB total)
 $codeFiles = @(
     "analyze_lift.py",
@@ -76,6 +129,16 @@ $codeFiles = @(
 Write-Step 1 4 "Priprema remote direktorija"
 Invoke-SSH "mkdir -p $RemoteDir"
 Write-Ok "Direktorij spreman: $RemoteDir"
+
+if ($CleanRemote) {
+    $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
+    if ($running -eq "yes") {
+        Write-Host "    GREŠKA: benchmark trenutno radi na serveru — ne brišem. (-Status za detalje)" -ForegroundColor Red
+        exit 1
+    }
+    Invoke-SSH "rm -rf $RemoteDir/data $RemoteDir/benchmark_results"
+    Write-Ok "Remote data/ i benchmark_results/ obrisani."
+}
 
 # ---------------------------------------------------------------------------
 Write-Step 2 4 "Kopiranje koda ($($codeFiles.Count) fajlova)"
@@ -103,20 +166,27 @@ if ($localCount -ne $remoteCount) {
 
 # ---------------------------------------------------------------------------
 Write-Step 4 4 "Pokretanje benchmarka na serveru"
+if ($Detach) {
+    $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
+    if ($running -eq "yes") {
+        Write-Host "    GREŠKA: benchmark već radi na serveru. (-Status za detalje)" -ForegroundColor Red
+        exit 1
+    }
+    $cmd = "cd $RemoteDir && nohup bash server_run.sh $RemoteDir $BenchArgs > bench.log 2>&1 < /dev/null " +
+        '& echo $! > bench.pid; sleep 1; echo "pid $(cat bench.pid)"'
+    Invoke-SSH $cmd | Write-Host
+    Write-Ok "Benchmark radi u pozadini na serveru — laptop se smije ugasiti."
+    Write-Host ""
+    Write-Host "Provjera:    .\run_on_server.ps1 $Remote -Status" -ForegroundColor Cyan
+    Write-Host "Preuzimanje: .\run_on_server.ps1 $Remote -Fetch" -ForegroundColor Cyan
+    exit 0
+}
 Write-Host "    (prvi put: build benchmark.sif + pull modeli — može trajati dulje)" -ForegroundColor Yellow
 Invoke-SSH "bash $RemoteDir/server_run.sh $RemoteDir $BenchArgs"
 
 # ---------------------------------------------------------------------------
-Write-Host ""
-Write-Host "Preuzimanje rezultata..." -ForegroundColor Cyan
-$remoteResultsExist = (Invoke-SSH "test -d $RemoteDir/benchmark_results && echo yes || echo no").Trim()
-if ($remoteResultsExist -ne "yes") {
-    Write-Host "    GREŠKA: benchmark_results ne postoji na serveru — benchmark nije uspio." -ForegroundColor Red
-    exit 1
-}
-New-Item -ItemType Directory -Force -Path "benchmark_results" | Out-Null
-Invoke-SCP @("${Remote}:${RemoteDir}/benchmark_results") "." -Recurse
+Get-Results
 
 $elapsed = [int]((Get-Date) - $StartTime).TotalSeconds
 Write-Host ""
-Write-Host "Gotovo za ${elapsed}s. Rezultati u .\benchmark_results\ (summary.csv)." -ForegroundColor Green
+Write-Host "Gotovo za ${elapsed}s." -ForegroundColor Green

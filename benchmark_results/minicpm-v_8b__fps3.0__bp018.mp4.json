@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp018.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "ea07d6b1cbf1",
+    "status": "ok",
+    "seconds": 4.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames provided.",
+      "Only partial views of some equipment and surroundings are shown."
+    ],
+    "summary": "In this video, a person performs a bench press exercise with significant downward movement during the ascent. The barbell shows noticeable instability throughout the lift, indicating potential technique faults such as uneven extension or wobbling. There is evidence that suggests an IPF rule violation due to no visible pause on the chest before pressing and possible upward movement of the buttocks.",
+    "feedback": "To improve bench press stability and reduce downward movements during ascent, consider focusing on maintaining a neutral spine position throughout the lift. Additionally, ensure proper grip width for your body type and practice controlled bar path adjustments."
+  }
+}

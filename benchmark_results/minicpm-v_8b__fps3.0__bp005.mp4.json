@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp005.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "23c5fa4796b0",
+    "status": "ok",
+    "seconds": 2.9
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's feet are not visible, making it difficult to assess squat depth or hip position.",
+      "Only the barbell and upper body of the person assisting with the bench press are partially visible; thus, errors related to their technique cannot be assessed."
+    ],
+    "summary": "This video shows a bench press repetition where both the lifter's feet (which could indicate proper squat form) and the spotter's full technique are not clearly visible. The barbell is visibly unstable during the lift due to wobbling or an erratic path, indicating potential technical faults in the bench press.",
+    "feedback": "To improve stability and ensure a controlled movement of the barbell, focus on maintaining a steady grip throughout the entire motion. Additionally, work on ensuring that your feet are positioned correctly for proper squat depth during subsequent repetitions."
+  }
+}

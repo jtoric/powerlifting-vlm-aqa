@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  26 JUL 2026 22:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.1)  2 AUG 2026 00:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **./paper.tex
 (paper.tex
-LaTeX2e <2025-06-01> patch level 1
-L3 programming layer <2025-09-02>
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
 (MIPRO.cls (IEEEtran.cls
 Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 -- See the "IEEEtran_HOWTO" manual for usage information.
@@ -19,7 +19,7 @@ Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 \@IEEEtrantmptoksA=\toks17
 LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
 03.
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
 -- Using 210mm x 297mm (a4) paper.
@@ -117,17 +117,17 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 \@IEEEtranrubishbin=\box54
 )
 ** ATTENTION: Overriding command lockouts (line 2).
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
-Package: geometry 2020/01/02 v5.9 Page Geometry
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks18
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
 \Gm@cnth=\count290
@@ -143,30 +143,30 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layoutvoffset=\dimen179
 \Gm@dimlist=\toks19
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)
-)) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+) (C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
-Package: amsmath 2025/06/16 v2.17y AMS math features
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip52
 
 For additional information on amsmath, use the `?' option.
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
 \ex@=\dimen180
 ))
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen181
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count293
@@ -214,53 +214,51 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \multlinegap=\skip53
 \multlinetaggap=\skip54
 \mathdisplay@stack=\toks24
-LaTeX Info: Redefining \[ on input line 2949.
-LaTeX Info: Redefining \] on input line 2950.
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+)) (C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.
-cfg
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.de
-f
-File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen189
 \Gin@req@width=\dimen190
-) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
+) (C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+)
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx
-)
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -270,15 +268,15 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
-Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
+) (C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
 6.
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 ))
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/sttools\flushend.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/sttools\flushend.sty
 Package: flushend 2025/06/18 v4.3 Balancing columns in twocolumn mode (ST)
 \flushend@@lastskip@a=\skip55
 \flushend@@lastskip@b=\skip56
@@ -300,14 +298,15 @@ Package: flushend 2025/06/18 v4.3 Balancing columns in twocolumn mode (ST)
 \atColsEnd=\toks26
 \oldbreak@skip=\dimen195
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip57
 \multirow@cntb=\count307
 \multirow@dima=\skip58
 \bigstrutjot=\dimen196
-) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
-Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
+)
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
 \c@tracingmulticols=\count308
 \mult@box=\box65
 \multicol@leftmargin=\dimen197
@@ -377,8 +376,8 @@ Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
 \mc@col@check@num=\count317
 \g__mc_curr_col_int=\count318
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
-Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen262
 \ar@mcellbox=\box111
 \extrarowheight=\dimen263
@@ -387,11 +386,11 @@ Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \backup@length=\skip62
 \ar@cellbox=\box112
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen264
 \lightrulewidth=\dimen265
@@ -410,10 +409,11 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count321
 \@lastruleclass=\count322
 \@thisrulewidth=\dimen276
-) (../benchmark_results/eval/stats.tex)
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
-ftex.def
-File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
+)
+(../benchmark_results/eval/stats.tex)
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count323
 ) (paper.aux)
 \openout1 = `paper.aux'.
@@ -469,8 +469,8 @@ LaTeX Font Info:    ... okay on input line 20.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
-kii
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count324
 \scratchdimen=\dimen277
@@ -484,43 +484,37 @@ kii
 \makeMPintoPDFobject=\count329
 \everyMPtoPDFconversion=\toks29
 )
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
-base.sty
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.
-cfg
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 40.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
 
- (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+ (C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 
- (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+
+(C:\Users\maspe\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+[1{C:/Users/maspe/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ma
+spe/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
-
-[1{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Z
-vijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
-
-
-]
-
-
-
-[2] (../benchmark_results/eval/table_dataset.tex)
-
-(../benchmark_results/eval/table_main.tex)
-
-[3] (../benchmark_results/eval/table_per_error.tex)
+] [2]
+(../benchmark_results/eval/table_dataset.tex)
+(../benchmark_results/eval/table_main.tex) [3]
+(../benchmark_results/eval/table_per_error.tex)
+Underfull \vbox (badness 1502) has occurred while \output is active []
 
 
 Underfull \hbox (badness 1412) in paragraph at lines 195--197
@@ -528,14 +522,12 @@ Underfull \hbox (badness 1412) in paragraph at lines 195--197
 niCPM-V
  []
 
-
+[4]
 Underfull \hbox (badness 4492) in paragraph at lines 205--206
 []\T1/ptm/m/n/10 We in-tro-duced a rule-grounded, closed-vocabulary
  []
 
-
-
-[4] (paper.bbl
+(paper.bbl
 Underfull \hbox (badness 3907) in paragraph at lines 25--28
 []\T1/ptm/m/n/8 International Pow-er-lift-ing Fed-er-a-tion, ``Tech-ni-cal rule
 s book,
@@ -546,8 +538,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 25--28
 \T1/ptm/m/n/8 ver-sion 3,'' $https : / / www . powerlifting . sport / rules / c
 odes / info /
  []
-
-
 
 
 Underfull \hbox (badness 2698) in paragraph at lines 83--85
@@ -567,52 +557,40 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-
-
-[leftcolumn badness]: 1000000 on 38.39421pt
-[rightcolumn badness]: 1000000 on 38.39421pt
-[leftcolumn badness]: 1000000 on 38.39421pt
-[rightcolumn badness]: 1000000 on 38.39421pt
-[leftcolumn badness]: 1000000 on 38.39421pt
-[rightcolumn badness]: 1000000 on 38.39421pt
-[leftcolumn badness]: 1000000 on 38.39421pt
-[rightcolumn badness]: 1000000 on 38.39421pt
-[leftcolumn badness]: 1000000 on 38.39421pt
-[rightcolumn badness]: 1000000 on 38.39421pt
 - LAST -
-Extra skip:15.68176pt
-Left:430.94983pt/1.73193pt
-Right:417.0pt/0.0pt
-Split: 427.47491pt
-Output:427.47491pt
+Extra skip:0.0pt
+Left:598.79987pt/2.16492pt
+Right:595.79987pt/0.0pt
+Split: 597.29987pt
+Output:597.29987pt
 Pageshrink: 1.0pt
-Pagestretch: 3.5pt
+Pagestretch: 12.99998pt
 @colht:700.50687pt
-FLUSHEND [output]: 427.47491pt
-FLUSHEND [leftcolumn badness]: 46
-FUSHEND [rightcolumn badness]: 530
+FLUSHEND [output]: 597.29987pt
+FLUSHEND [leftcolumn badness]: 4
+FUSHEND [rightcolumn badness]: 0
 [5] (paper.aux)
  ***********
-LaTeX2e <2025-06-01> patch level 1
-L3 programming layer <2025-09-02>
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5507 strings out of 468130
- 86919 string characters out of 5430149
- 524813 words of memory out of 5000000
- 34034 multiletter control sequences out of 15000+600000
- 747490 words of font info for 168 fonts, out of 8000000 for 9000
+ 5516 strings out of 467871
+ 86945 string characters out of 5418377
+ 533468 words of memory out of 5000000
+ 34302 multiletter control sequences out of 15000+600000
+ 748386 words of font info for 168 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,14n,79p,1259b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
-/cmsy7.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
-sfonts/cm/cmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/
-urw/times/utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1
-/urw/times/utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/urw/times/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (5 pages, 109753 bytes).
+ 72i,14n,79p,1259b,370s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmsy7.pfb><C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
+onts/cm/cmsy8.pfb><C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/urw
+/times/utmb8a.pfb><C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/urw
+/times/utmbi8a.pfb><C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/ur
+w/times/utmr8a.pfb><C:/Users/maspe/AppData/Local/Programs/MiKTeX/fonts/type1/ur
+w/times/utmri8a.pfb>
+Output written on paper.pdf (5 pages, 110851 bytes).
 PDF statistics:
  49 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

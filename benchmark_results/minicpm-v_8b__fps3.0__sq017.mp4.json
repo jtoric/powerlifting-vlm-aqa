@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sq017.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "dd06127931ec",
+    "status": "ok",
+    "seconds": 4.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess their facial expressions or technique."
+    ],
+    "summary": "This clip shows a powerlifting deadlift performed by an individual wearing yellow and black attire. The barbell loaded with red and green plates is lifted from the floor to hip level before being lowered back down. Throughout this movement, there are visible errors such as downward movements during the ascent (sq_ipf_downward_movement), lack of full lockout at both ends (sq_ipf_no_lockout, dl_ipf_soft_lockout), knee valgus and rounded back issues (sq_tech_knee_valgus, sq_tech_hip_shoot, dl_tech_rounded_back). The bar also appears to be unstable during the lift. To improve technique in future sessions, it is recommended that the lifter focus on maintaining a straight torso throughout the deadlift movement and ensure proper hip extension at the bottom of the pull.",
+    "feedback": "To enhance your deadlift performance, concentrate on keeping an upright posture with shoulders back and hips squared over during both phases. Work on engaging core muscles to maintain stability and avoid rounding the spine or collapsing the lower back. Additionally, practice a controlled descent without allowing any downward movement (sq_ipf_downward_movement) of the barbell."
+  }
+}

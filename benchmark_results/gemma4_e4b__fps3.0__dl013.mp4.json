@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl013.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 8,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "c5cb0d240ef8",
+    "status": "ok",
+    "seconds": 9.1
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle limits a full view of the lifter's lower back and hips at depth."
+    ],
+    "summary": "The lifter successfully completes a squat repetition, demonstrating adequate depth and maintaining control throughout both the descent and ascent. The bar path appears stable, and lockout is achieved properly.",
+    "feedback": "Focus on keeping tension in the upper back and core throughout the entire movement to maintain optimal spinal rigidity from start to finish."
+  }
+}

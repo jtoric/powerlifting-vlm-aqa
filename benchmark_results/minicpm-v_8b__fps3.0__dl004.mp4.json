@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dl004.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7b6663131b09",
+    "status": "ok",
+    "seconds": 4.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "camera angle prevents a clear view of the lifter's lower body during some frames."
+    ],
+    "summary": "The video shows an individual performing deadlifts in a gym. The barbell is loaded with heavy plates, and the person lifts it from the floor to hip level before lowering back down. There are errors present such as hitching (supporting or ratcheting the bar on the thighs during the ascent) and downward movement of the bar before reaching the final erect position.",
+    "feedback": "To improve technique in deadlifts, focus on maintaining a straight spine throughout the lift to avoid rounding your back. Additionally, work on keeping the hips level by not allowing them to shoot up early off the floor."
+  }
+}

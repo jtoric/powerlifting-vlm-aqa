@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bp009.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4f5ec898ec51",
+    "status": "ok",
+    "seconds": 4.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess facial expressions or head position.",
+      "Only the lower body and barbell are clearly in view; upper body movements cannot be fully assessed."
+    ],
+    "summary": "This video shows a bench press repetition where the lifter has completed an upward movement of the bar. The error checklist indicates several errors, including insufficient depth during descent (sq_ipf_depth), downward movement during ascent (bp_ipf_downward_movement and bp_tech_bar_instability), lack of full extension at the elbow upon completion of the press (bp_ipf_no_lockout), and an uneven arm extension leading to a tilted barbell.",
+    "feedback": "To improve, focus on maintaining proper form throughout the bench press. Ensure that you keep your back straight with no rounding during the descent or ascent. Work on extending fully at the elbow upon completing the press to avoid any wobbling of the bar. Additionally, aim for an even distribution of weight in both arms and maintain a stable bar path."
+  }
+}

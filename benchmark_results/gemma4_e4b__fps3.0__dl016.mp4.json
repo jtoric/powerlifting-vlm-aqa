@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dl016.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 17,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "85dd22264c6c",
+    "status": "ok",
+    "seconds": 7.9
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle is lateral, which slightly limits the assessment of perfect knee tracking (valgus)."
+    ],
+    "summary": "The lifter executes a controlled squat repetition, achieving good depth and maintaining a stable bar path throughout the ascent. The movement appears technically sound across all visible phases.",
+    "feedback": "Focus on bracing the core aggressively at the bottom of the squat to maintain maximum rigidity before initiating the upward drive."
+  }
+}
