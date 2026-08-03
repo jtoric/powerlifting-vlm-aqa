@@ -1,5 +1,6 @@
 model,fps,n_ok,accuracy,avg_seconds
 gemma4:e4b,3.0,100,0.65,8.5
 minicpm-v:8b,3.0,100,0.71,4.3
+qwen3-vl:32b,3.0,100,1.0,772.2
 qwen3-vl:4b,3.0,95,1.0,17.2
 qwen3-vl:8b,3.0,97,0.99,19.6

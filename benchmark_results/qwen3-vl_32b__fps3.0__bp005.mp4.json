@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bp005.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "23c5fa4796b0",
+    "status": "ok",
+    "seconds": 1358.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle and frame spacing prevent clear observation of the bar's position on the chest (for pause/bounce), as these events may occur between frames."
+    ],
+    "summary": "The clip depicts a bench press repetition where the lifter lowers the bar to the chest and presses it upward with assistance from a spotter. No IPF rule violations are evident, but some technique faults like no pause or bounce cannot be confirmed due to frame limitations.",
+    "feedback": "Focus on maintaining a controlled descent with a brief pause on the chest before initiating the press to enhance form stability."
+  }
+}

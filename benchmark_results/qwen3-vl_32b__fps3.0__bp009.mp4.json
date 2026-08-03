@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bp009.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4f5ec898ec51",
+    "status": "ok",
+    "seconds": 1091.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "bp_ipf_no_pause: frames do not capture a stationary moment on the chest; transition between descent and ascent is not visible in any frame"
+    ],
+    "summary": "The video shows a single repetition of the bench press where the lifter descends to the chest and presses upward. The key issue is the absence of a required motionless pause on the chest before pressing, which violates IPF rules. All other aspects (lockout, bar stability) appear correct.",
+    "feedback": "To meet IPF standards, practice a clear, stationary pause with the bar on the chest before initiating the press to ensure proper form and rule compliance."
+  }
+}

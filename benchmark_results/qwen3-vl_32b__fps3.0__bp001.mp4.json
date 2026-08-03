@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bp001.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4ef24a0d1ec7",
+    "status": "ok",
+    "seconds": 1287.2
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "sparse frame sampling makes it difficult to confirm the exact timing of chest contact and whether a bounce occurred"
+    ],
+    "summary": "The clip shows a single bench press repetition where the lifter descends the bar to the chest and presses it back up. The main error observed is no visible pause on the chest (IPF rule violation), which would make the attempt invalid under IPF rules. Other errors like butt lift or lockout are not present.",
+    "feedback": "To meet IPF standards, the lifter should practice a deliberate, motionless pause with the bar on the chest before initiating the press to ensure proper form and compliance with competition rules."
+  }
+}

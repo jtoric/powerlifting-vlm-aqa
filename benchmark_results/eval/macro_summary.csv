@@ -11,6 +11,12 @@ minicpm-v:8b,3.0,lift,bench_press,0.118,7
 minicpm-v:8b,3.0,lift,deadlift,0.231,6
 minicpm-v:8b,3.0,track,ipf,0.15,10
 minicpm-v:8b,3.0,track,tech,0.093,9
+qwen3-vl:32b,3.0,all,,0.021,19
+qwen3-vl:32b,3.0,lift,squat,0.0,6
+qwen3-vl:32b,3.0,lift,bench_press,0.057,7
+qwen3-vl:32b,3.0,lift,deadlift,0.0,6
+qwen3-vl:32b,3.0,track,ipf,0.04,10
+qwen3-vl:32b,3.0,track,tech,0.0,9
 qwen3-vl:4b,3.0,all,,0.022,19
 qwen3-vl:4b,3.0,lift,squat,0.0,6
 qwen3-vl:4b,3.0,lift,bench_press,0.06,7

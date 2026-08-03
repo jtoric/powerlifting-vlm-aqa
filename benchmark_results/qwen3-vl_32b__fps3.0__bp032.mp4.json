@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bp032.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "6523dd7e8295",
+    "status": "ok",
+    "seconds": 1374.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "11 frames are sparse, brief events like pause/bounce may fall between frames"
+    ],
+    "summary": "The clip shows a single bench press repetition. The lifter descends to chest level, presses upward, and achieves lockout. No clear IPF violations are evident in the frames provided for bench press errors except possible issues with pause/bounce which can't be confirmed due to sparse sampling.",
+    "feedback": "Focus on ensuring a visible pause on the chest before pressing to meet IPF standards; this may require slowing down the descent slightly at the bottom position."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "dl023.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 19,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "38f0382912fe",
+    "status": "ok",
+    "seconds": 474.2
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Side view limits visibility of front body position, but back and bar path are clear."
+    ],
+    "summary": "The clip shows a deadlift repetition from the floor to lockout. The lifter maintains a straight back and proper bar path throughout the movement, with no obvious IPF violations or technique faults observed in the provided frames.",
+    "feedback": ""
+  }
+}

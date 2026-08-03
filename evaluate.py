@@ -326,7 +326,7 @@ _MODEL_SHORT = {
     "qwen3-vl:4b": "Qwen-4B",
     "qwen3-vl:32b": "Qwen-32B",
     "minicpm-v:8b": "MiniCPM",
-    "gemma4:e4b": "Gemma-E4B",
+    "gemma4:e4b": "Gemma",
 }
 
 

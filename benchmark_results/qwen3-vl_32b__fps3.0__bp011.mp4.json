@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bp011.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "ac9d71661e23",
+    "status": "ok",
+    "seconds": 1675.8
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "No frame shows bar at rest on chest; transition from descent to ascent occurs between frames"
+    ],
+    "summary": "The lifter performs a bench press repetition with the bar descending to the chest and ascending to lockout. The buttocks remain in contact with the bench, and arms fully extend at the top of the lift. However, the presence of a pause or bounce on the chest cannot be confirmed due to frame spacing.",
+    "feedback": "Ensure a clear, motionless pause on the chest before initiating the press to meet IPF standards for competition validity."
+  }
+}

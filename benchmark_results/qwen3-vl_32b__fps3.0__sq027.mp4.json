@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "sq027.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "f8c7ba2eda63",
+    "status": "ok",
+    "seconds": 380.6
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "No major obstructions for squat form assessment; bar and lower body visible throughout."
+    ],
+    "summary": "The video shows a single squat repetition with the lifter descending to sufficient depth, maintaining proper knee alignment, and achieving full lockout. All IPF rule violations are absent.",
+    "feedback": "Focus on maintaining consistent bar path and ensuring knees track over toes during descent for optimal form."
+  }
+}

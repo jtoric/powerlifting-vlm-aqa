@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "dl004.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7b6663131b09",
+    "status": "ok",
+    "seconds": 430.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "visibility_limitations": [
+      "Camera angle from side, but sufficient to observe bar path and back position"
+    ],
+    "summary": "The clip shows a conventional deadlift repetition where the lifter descends into a hinged position, pulls the bar up with a straight back, and locks out at the top. No IPF rule violations or major technique faults are evident from the provided frames.",
+    "feedback": "Focus on ensuring consistent bar path alignment with the body throughout the pull."
+  }
+}
