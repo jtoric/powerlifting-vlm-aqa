@@ -1,21 +1,21 @@
 {
   "meta": {
-    "model": "gemma4:e4b",
-    "fps": 3.0,
-    "video": "dl002.mov",
-    "expected": "deadlift",
+    "model": "qwen3-vl:8b",
+    "fps": 1.0,
+    "video": "sq022.mp4",
+    "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 14,
+    "n_frames": 4,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "6e55e11e029e",
+    "video_hash": "5b3e7773ae8e",
     "status": "ok",
-    "seconds": 10.6
+    "seconds": 8.4
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 0.98
+      "confidence": 0.95
     },
     "errors": {
       "sq_ipf_depth": "absent",
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle is slightly elevated and positioned to the side, which may obscure minor bar shifts or subtle knee tracking issues."
+      "Camera angle focuses on upper body/bar path; lower body details (hip crease) inferred from posture"
     ],
-    "summary": "The lifter executes a controlled squat repetition. The movement demonstrates good depth, stable bar path, and proper lockout at the top of the lift. Overall technique appears solid throughout the entire range of motion.",
-    "feedback": "Focus on maintaining core tension throughout the entire lift to ensure maximum stability when accelerating out of the bottom position."
+    "summary": "The lifter performs a squat with sufficient depth and full lockout, showing no IPF violations or technique faults in the sampled frames. Overall form appears correct.",
+    "feedback": ""
   }
 }

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 5.0,
+    "video": "sq022.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 20,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b3e7773ae8e",
+    "status": "ok",
+    "seconds": 13.5
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle obscures the lifter's lower body and the exact contact point with the bench."
+    ],
+    "summary": "The clip captures a controlled repetition of the bench press. The bar path is stable, and the lifter successfully achieves full lockout at the top of the movement. Overall technique appears solid.",
+    "feedback": "Maintain maximum tension through the chest throughout the entire range of motion to ensure consistent power application."
+  }
+}

@@ -1,21 +1,21 @@
 {
   "meta": {
-    "model": "gemma4:e4b",
-    "fps": 3.0,
-    "video": "sq004.mov",
+    "model": "qwen3-vl:8b",
+    "fps": 5.0,
+    "video": "sq022.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 11,
+    "n_frames": 20,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "173ca86113e7",
+    "video_hash": "5b3e7773ae8e",
     "status": "ok",
-    "seconds": 8.4
+    "seconds": 31.6
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 0.98
+      "confidence": 1.0
     },
     "errors": {
       "sq_ipf_depth": "absent",
@@ -34,14 +34,14 @@
       "dl_ipf_hitching": "not_applicable",
       "dl_ipf_downward_movement": "not_applicable",
       "dl_ipf_soft_lockout": "not_applicable",
-      "dl_tech_rounded_back": "absent",
+      "dl_tech_rounded_back": "not_applicable",
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "The camera angle is slightly lateral, which may obscure minor bar drift or subtle knee tracking issues."
+      "Camera angle shows full squat movement without obstruction"
     ],
-    "summary": "The clip captures a controlled squat repetition. The lifter demonstrates solid technique, achieving adequate depth and maintaining a stable torso throughout the ascent without visible rule violations or technical faults.",
-    "feedback": "Focus on maintaining core tension throughout the entire movement to ensure maximum stability at the bottom position."
+    "summary": "The lifter performs a clean squat with sufficient depth and proper lockout; no IPF violations or technique faults observed in the frames provided.",
+    "feedback": ""
   }
 }

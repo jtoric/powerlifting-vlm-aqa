@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 5.0,
+    "video": "sq016.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 18,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "ebd86c47765c",
+    "status": "ok",
+    "seconds": 6.7
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear side view of lifter's body and bar position; frames capture full movement sequence"
+    ],
+    "summary": "The clip shows a clean squat repetition with sufficient depth, proper lockout, and no technical faults. The lifter maintains consistent form throughout the lift.",
+    "feedback": "Focus on maintaining deep knee flexion and full hip extension at the bottom to ensure optimal depth for next session."
+  }
+}

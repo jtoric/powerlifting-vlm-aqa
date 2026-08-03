@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 1.0,
+    "video": "bp016.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 2,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "829ad4e93e03",
+    "status": "ok",
+    "seconds": 20.8
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle limits a full view of the lifter's lower back and hips, but butt contact appears maintained."
+    ],
+    "summary": "The clip captures a bench press repetition where the bar path is stable and lockout is achieved. The primary technical fault observed is the lack of a controlled pause on the chest before initiating the press.",
+    "feedback": "To improve technique and strength, focus on implementing a deliberate, motionless pause when the bar touches your chest at the bottom of the descent."
+  }
+}

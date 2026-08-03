@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "sq002.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 4,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "13ed247d6168",
+    "status": "ok",
+    "seconds": 3.0
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "present",
+      "sq_ipf_downward_movement": "not_visible",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "not_visible",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the first frame, making it difficult to assess depth and lockout."
+    ],
+    "summary": "This video shows a squat performed by an individual with evidence of insufficient depth (sq_ipf_depth) as their hip crease does not descend below the top of the knee at the lowest point. The lifter's technique also includes noticeable rounding of the back during the descent and ascent, indicating potential lumbar or thoracic spine issues.",
+    "feedback": "To improve squat form, focus on maintaining a neutral spine throughout the movement with minimal rounding (sq_tech_knee_valgus). Additionally, ensure that your hips descend below your knees at the lowest point of the lift to achieve proper depth. Consider incorporating exercises like deadlifts and lunges into your training regimen for improved hip mobility."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 1.0,
+    "video": "bp016.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 2,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "829ad4e93e03",
+    "status": "ok",
+    "seconds": 21.1
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Frames are sparse; pause between frames not visible"
+    ],
+    "summary": "The lifter performs a bench press without a motionless pause with the bar on the chest before pressing, violating IPF rules. The movement is continuous from bottom to lockout.",
+    "feedback": "Include a brief pause (even if minimal) with the bar on your chest before pressing up to meet IPF standards."
+  }
+}

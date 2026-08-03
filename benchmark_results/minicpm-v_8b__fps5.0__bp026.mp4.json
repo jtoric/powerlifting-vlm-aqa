@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 5.0,
+    "video": "bp026.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 19,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b94e7b4572a2",
+    "status": "ok",
+    "seconds": 5.5
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench_press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the bar is visibly uneven, asymmetric extension of the arms; the bar tilts to one side"
+    ],
+    "summary": "The lifter performed a bench press with significant errors. The depth was insufficient as evidenced by not reaching below knee level at the lowest point during descent and ascent. There were also issues with upward movement during the lift's ascent phase, indicating a bounce or sink of the bar on the chest. Additionally, there is evidence that the lifter did not lock out their elbows fully upon completion of the press.",
+    "feedback": "To improve bench pressing technique, focus on achieving full depth at the lowest point and ensuring no downward movement during the lift's ascent phase to avoid bounces or sinks. Work on maintaining a stable bar path without tilting it unevenly."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 1.0,
+    "video": "dl019.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 5,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7025d27419f9",
+    "status": "ok",
+    "seconds": 25.9
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "Camera angle does not clearly show spine curvature for rounded back assessment",
+      "Frame timing does not capture hip movement relative to chest during ascent"
+    ],
+    "summary": "The lifter performs a deadlift with insufficient lockout at the top of the lift, failing to fully extend knees and maintain an upright torso. The bar moves upward during ascent without downward movement before lockout.",
+    "feedback": "Focus on achieving full knee extension and maintaining an upright torso at the lockout position to ensure proper form and reduce injury risk."
+  }
+}

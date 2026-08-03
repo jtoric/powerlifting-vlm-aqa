@@ -90,18 +90,20 @@ function Get-Results {
     Write-Ok "Rezultati u .\benchmark_results\ (summary.csv)."
 }
 
-# Bash izrazi s $! i $(...) drže se u single-quote stringovima da ih
-# PowerShell ne interpretira.
-$probeRunning = 'if [ -f bench.pid ] && kill -0 "$(cat bench.pid)" 2>/dev/null; then echo yes; else echo no; fi'
+# VAŽNO: Windows ssh.exe + PowerShell 5.1 GUTAJU ugniježđene dvostruke
+# navodnike u argumentima — remote bash naredbe zato NE SMIJU sadržavati
+# dvostruke navodnike ni zagrade izvan $(...). Drži ih quote-free.
+# [s] trik: regex ne matcha vlastitu naredbu koja sadrži taj string.
+$probeRunning = 'if pgrep -f [s]erver_run.sh >/dev/null 2>&1; then echo yes; else echo no; fi'
 
 # ---------------------------------------------------------------------------
 # -Status / -Fetch: bez deploya, samo pogled/preuzimanje
 # ---------------------------------------------------------------------------
 if ($Status) {
     $cmd = "cd $RemoteDir 2>/dev/null || exit 0; " +
-        'if [ -f bench.pid ] && kill -0 "$(cat bench.pid)" 2>/dev/null; then echo "STANJE: RUNNING (pid $(cat bench.pid))"; else echo "STANJE: nije aktivan"; fi; ' +
-        'echo "Gotovih JSON rezultata: $(ls benchmark_results/*.json 2>/dev/null | wc -l)"; ' +
-        'echo "--- bench.log (zadnjih 10 linija) ---"; tail -n 10 bench.log 2>/dev/null || echo "(nema bench.log)"'
+        'echo === STANJE ===; pgrep -af [s]erver_run.sh || echo nije aktivan; ' +
+        'echo === Gotovih JSON rezultata ===; ls benchmark_results/*.json 2>/dev/null | wc -l; ' +
+        'echo === bench.log, zadnjih 10 linija ===; tail -n 10 bench.log 2>/dev/null || echo nema bench.log'
     Invoke-SSH $cmd | Write-Host
     exit 0
 }
@@ -173,7 +175,7 @@ if ($Detach) {
         exit 1
     }
     $cmd = "cd $RemoteDir && nohup bash server_run.sh $RemoteDir $BenchArgs > bench.log 2>&1 < /dev/null " +
-        '& echo $! > bench.pid; sleep 1; echo "pid $(cat bench.pid)"'
+        '& echo $! > bench.pid; sleep 1; echo pid:; cat bench.pid'
     Invoke-SSH $cmd | Write-Host
     Write-Ok "Benchmark radi u pozadini na serveru — laptop se smije ugasiti."
     Write-Host ""

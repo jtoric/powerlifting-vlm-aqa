@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 1.0,
+    "video": "bp025.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 3,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "2a8b19d0f82e",
+    "status": "ok",
+    "seconds": 19.0
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Only three frames are provided, limiting assessment of the full range of motion."
+    ],
+    "summary": "The lifter successfully completed a bench press repetition with excellent lockout and bar path stability. However, based on the visible movement across the frames, the lift appears to be performed without the required motionless pause at the chest.",
+    "feedback": "Focus on establishing a controlled, motionless pause (pause strength) when the bar touches your chest before initiating the upward drive next session."
+  }
+}

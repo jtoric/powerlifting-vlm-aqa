@@ -1,28 +1,28 @@
 {
   "meta": {
-    "model": "qwen3-vl:4b",
-    "fps": 3.0,
-    "video": "sq004.mov",
+    "model": "qwen3-vl:8b",
+    "fps": 1.0,
+    "video": "sq016.mp4",
     "expected": "squat",
     "host": "http://localhost:11435",
-    "n_frames": 11,
+    "n_frames": 3,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "173ca86113e7",
+    "video_hash": "ebd86c47765c",
     "status": "ok",
-    "seconds": 14.8
+    "seconds": 28.8
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 0.95
+      "confidence": 1.0
     },
     "errors": {
-      "sq_ipf_depth": "absent",
+      "sq_ipf_depth": "not_visible",
       "sq_ipf_downward_movement": "absent",
       "sq_ipf_no_lockout": "absent",
       "sq_tech_knee_valgus": "absent",
-      "sq_tech_hip_shoot": "absent",
+      "sq_tech_hip_shoot": "not_visible",
       "sq_tech_uneven_bar": "absent",
       "bp_ipf_no_pause": "not_applicable",
       "bp_ipf_butt_lift": "not_applicable",
@@ -38,8 +38,11 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "visibility_limitations": [],
-    "summary": "The lifter completes a clean squat with adequate depth, proper lockout, and no technique faults observed in the provided frames. Overall assessment: Technique is sound for this repetition.",
-    "feedback": "Maintain consistent form; focus on maintaining hip drive through the descent to ensure full depth without compromising stability."
+    "visibility_limitations": [
+      "Camera angle obscures hip crease position",
+      "Camera angle does not capture torso movement during ascent/descent"
+    ],
+    "summary": "The clip shows a squat repetition with descent and ascent phases. The lifter appears to complete the lift without visible IPF violations or technique faults in the sampled frames.",
+    "feedback": ""
   }
 }

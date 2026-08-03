@@ -58,7 +58,7 @@ This paper answers that question empirically, in the strictest practical setting
 
 Our contributions are:
 \begin{itemize}
-  \item a real-world dataset of \StatNVideos{} single-repetition gym videos of the three powerlifts, recorded from twenty recreational lifters and balanced across the lifts, together with a lightweight collection and annotation protocol and tooling;
+  \item a real-world dataset of \StatNVideos{} single-repetition gym videos of the three powerlifts, recorded from twenty lifters and balanced across the lifts, together with a lightweight collection and annotation protocol and tooling;
   \item the observable, per-lift error taxonomy the dataset is annotated against (nineteen binary items on two levels: IPF rule violations and coaching-level technique faults), designed so that a competition validity verdict can be \emph{derived} from the item marks rather than asked of the model or the annotator;
   \item a zero-shot benchmark of four open-source VLMs covering lift recognition, per-error detection, derived competition verdicts, and runtime on consumer hardware;
   \item an analysis of characteristic failure modes, including a systematic ``clean by default'' bias of the strongest models, which perfect lift recognition conceals.
@@ -122,11 +122,17 @@ Item & Level & Description \\
 \end{tabular}
 \end{table}
 
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figure_dataset.jpg}
+\caption{Example single-repetition clips from the dataset, shown as four uniformly sampled frames each: squat (top), bench press (middle) and deadlift (bottom). Clips come from different gyms, camera placements and lighting conditions, with racks, plates and other equipment routinely occluding parts of the lifter.}
+\label{fig:dataset}
+\end{figure*}
+
 \subsection{Collection and Annotation Protocol}
-Videos were recorded with ordinary phone cameras during real training sessions of twenty consenting recreational lifters of varying skill, across different gyms, lighting conditions and camera placements (side, front, and 45-degree front views), and each clip was manually trimmed to exactly one repetition. Single-repetition clips make the clip-level label unambiguous (an error either occurs in the repetition or it does not) and standardize the temporal density of the frame sampling described below. Most positive labels arise from faults that occurred spontaneously in ordinary training sets; to guarantee that every taxonomy item has positive examples, a small additional subset of repetitions was performed with deliberately exaggerated faults, a practice we disclose here explicitly.
+Videos were recorded with ordinary phone cameras during real training sessions of twenty consenting lifters of varying skill, in seventeen distinct gym environments ranging from commercial chains to home garages, under varied lighting and camera placements (side, front, and 45-degree front views), and each clip was manually trimmed to exactly one repetition. Fig.~\ref{fig:dataset} shows three example clips as frame sequences, one per lift. Single-repetition clips make the clip-level label unambiguous (an error either occurs in the repetition or it does not) and standardize the temporal density of the frame sampling described below. Most positive labels arise from faults that occurred spontaneously in ordinary training sets; to guarantee that every taxonomy item has positive examples, a small additional subset of repetitions was performed with deliberately exaggerated faults, a practice we disclose here explicitly.
 
 The dataset contains \StatNVideos{} clips (\StatNSquat{} squat, \StatNBench{} bench press, \StatNDeadlift{} deadlift), with \StatNPositive{} positive error labels overall; \StatNInvalid{} clips are invalid attempts under the derived IPF verdict. Table~\ref{tab:dataset} gives the per-item label distribution. All clips were annotated by the first author, an experienced competitive lifter, using a purpose-built annotation tool that enforces the closed vocabulary; the single-annotator design is an acknowledged limitation (Section~\ref{sec:limitations}).
-% TODO(refresh): dodati broj teretana kad se izbroji (autor javlja naknadno).
 
 \begin{table}
 \caption{Ground-truth label distribution per taxonomy item.}
@@ -140,10 +146,12 @@ The dataset contains \StatNVideos{} clips (\StatNSquat{} squat, \StatNBench{} be
 \section{Method}
 
 \subsection{Pipeline}
-Each clip is processed by a deliberately minimal, fully local pipeline: (1)~frames are sampled uniformly across the clip at 3 frames per second, capped at 20 frames, and downscaled so the longest side does not exceed 896 pixels; (2)~the frames are sent, in chronological order, in a single chat request to a VLM served by Ollama \cite{ollama}; (3)~the model's answer is constrained by a JSON schema to contain exactly one value per taxonomy item. There is no pose estimation, no tracking, no per-lift branching, and no fine-tuning; the taxonomy in the prompt and the schema are generated from the same source definition, so they cannot diverge.
+Each clip is processed by a deliberately minimal, fully local pipeline: (1)~frames are sampled uniformly across the clip at 3 frames per second, capped at 20 frames, and downscaled so the longest side does not exceed 896 pixels before JPEG encoding; at typical clip lengths of 2--4 seconds this yields 6--12 frames per repetition, a payload small enough for a single request. (2)~The frames are sent, in chronological order, in one chat request to a VLM served by Ollama \cite{ollama}. We use a single call per clip by design: lift identification and error judgment share one context, so the model's checklist answers can be conditioned on everything it saw, and per-clip latency stays at one model invocation. (3)~The model's answer is constrained by a JSON schema to contain exactly one value per taxonomy item. There is no pose estimation, no tracking, no per-lift branching, and no fine-tuning; the taxonomy in the prompt and the schema are generated programmatically from the same source definition, so the checklist the model reads, the grammar that constrains its output, the annotation vocabulary and the evaluation columns cannot diverge.
 
 \subsection{Prompting and Output Schema}
-The prompt states that the input is a chronologically ordered sample of frames from a single repetition, describes how to identify the three lifts, and lists all nineteen taxonomy items with one-line definitions. For every item the model must answer \emph{present}, \emph{absent}, \emph{not visible}, or \emph{not applicable} (the item belongs to a lift other than the one shown). The prompt further instructs the model to use only visible evidence, to prefer \emph{not visible} over guessing when the angle or the frame timing prevents a judgment, and to avoid inferring referee commands or audio. Schema-constrained decoding \cite{willard2023outlines} guarantees that all nineteen items are answered from the closed vocabulary, which removes parsing failures and prevents item omission from silently inflating metrics. Decoding is greedy (temperature zero).
+The prompt (about 1300 tokens) states that the input is a chronologically ordered sample of frames from a single repetition, explicitly warns the model that the images are distinct moments in time rather than one photograph, describes how to identify the three lifts from body and bar position, and lists all nineteen taxonomy items with one-line definitions and their level (rule violation vs.\ technique fault). For every item the model must answer \emph{present}, \emph{absent}, \emph{not visible}, or \emph{not applicable} (the item belongs to a lift other than the one shown). Evidence rules instruct the model to use only what is visible, to prefer \emph{not visible} over guessing when the angle or the frame timing prevents a judgment, not to use abstention as a default, and to avoid inferring referee commands or audio. Besides the checklist, the model returns a short free-text summary and one or two sentences of coaching feedback, which feed the qualitative analysis in Section~\ref{sec:qualitative}.
+
+In the output schema, every taxonomy item is a \emph{required} key with a four-value enumeration, so schema-constrained decoding \cite{willard2023outlines} guarantees a complete, parseable answer: item omission cannot silently inflate metrics and no reply is ever discarded for formatting reasons. Decoding is greedy (temperature zero) with a generous token budget for models that emit internal reasoning before the JSON.
 
 \subsection{Models and Hardware}
 We evaluate four open-weight VLMs, chosen to span model families and sizes that fit consumer GPUs: Qwen3-VL 8B and Qwen3-VL 4B \cite{qwen3vl,bai2025qwen25vl} (two sizes of one family, isolating the effect of scale from architecture), MiniCPM-V 8B \cite{yao2024minicpmv}, and Gemma~4 E4B \cite{gemma4,gemmateam2025gemma3}. All models run through the same pipeline, unmodified, distributed over two NVIDIA GeForce RTX 5090 GPUs (32 GB each) with one model instance per GPU.
@@ -181,10 +189,23 @@ Table~\ref{tab:pererror} breaks detection down per item. The lone exception to Q
 \subsection{Derived Competition Verdicts}
 Because verdicts are derived from item marks, verdict agreement inherits the detection failure. The ground-truth verdicts are close to balanced (\StatNInvalid{} of \StatNVideos{} attempts invalid), so the majority-class baseline, a trivial referee that calls every attempt valid, scores 0.57. No model meaningfully beats it: MiniCPM-V is the opposite trivial referee (it derives invalid for every single clip, scoring 0.43), the Qwen models reach 0.58 (4B) and 0.60 (8B) by declaring most attempts valid and recovering a few invalids through their bench-pause flag, and Gemma~4 sits at 0.57 while abstaining on almost half the clips: judging the wrong lift leaves the true lift's IPF items marked not applicable, so no verdict can be derived. Opposite biases, same conclusion: none of the models referees above the majority-class baseline.
 
+\subsection{Frame-rate Sensitivity}
+An obvious objection to a negative result is that 3 frames per second may simply provide too little temporal evidence: a chest pause or a bounce can fall between samples. To isolate the effect of sampling density we re-ran the benchmark at 1 and 5 frames per second on a fault-dense subset of twelve clips (four per lift, chosen for the most positive labels), and compare all rates on the nine clips with successful runs at every rate (Table~\ref{tab:fps}). The answer is unambiguous for the strongest models: the Qwen models classify the lift perfectly at every rate and their detection macro-F1 stays in the 0.05--0.08 band whether they see roughly 3, 8 or 15 frames per clip. More temporal evidence does not move them off ``clean by default''. The weaker models fluctuate without a consistent trend (MiniCPM-V's variation reflects its fault-spamming noise; Gemma~4 actually degrades at 5 frames per second). The gap is therefore not an artifact of sparse sampling.
+
+\begin{table}
+\caption{Frame-rate sensitivity: lift-recognition accuracy and detection macro-F1 at 1, 3 and 5 frames per second, on the nine subset clips with successful runs at all rates.}
+\label{tab:fps}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{../benchmark_results/eval/table_fps.tex}
+\end{table}
+
 \subsection{Runtime}
 All models process a clip in seconds on a single consumer GPU (Table~\ref{tab:main}), and the full benchmark over the pilot dataset completes in minutes on two GPUs. Latency is therefore not the obstacle to local VLM-based technique feedback; assessment quality is.
 
 \section{Qualitative Analysis}
+\label{sec:qualitative}
 
 Three recurring patterns characterize the failures.
 
@@ -198,13 +219,13 @@ Three recurring patterns characterize the failures.
 \section{Limitations}
 \label{sec:limitations}
 
-The dataset is balanced across the three lifts but remains modest in size and single-annotator, and a minority of faults are deliberately exaggerated demonstrations rather than spontaneous errors. Several taxonomy items have only two positive examples, so their per-item scores are indicative at best. All results are zero-shot with a single prompt; prompt optimization, few-shot exemplars, or chain-of-thought variants might shift the numbers, though the degenerate all-absent mode suggests the gap is not primarily a prompting artifact. Frame sampling at 3 frames per second bounds the temporal evidence available to the models; events shorter than the sampling interval can be genuinely invisible, and a systematic frame-rate ablation is left for future work. Finally, we evaluate open-weight models deployable on consumer hardware; frontier proprietary models may behave differently, but they do not serve the local, privacy-preserving use case that motivates this study.
+The dataset is balanced across the three lifts but remains modest in size and single-annotator, and a minority of faults are deliberately exaggerated demonstrations rather than spontaneous errors. Several taxonomy items have only two positive examples, so their per-item scores are indicative at best. All results are zero-shot with a single prompt; prompt optimization, few-shot exemplars, or chain-of-thought variants might shift the numbers, though the degenerate all-absent mode suggests the gap is not primarily a prompting artifact. Sampled frames still bound the temporal evidence in principle, but the frame-rate sensitivity experiment (Table~\ref{tab:fps}) shows the conclusions are stable from 1 to 5 frames per second, so denser sampling within this range is not the missing ingredient. Finally, we evaluate open-weight models deployable on consumer hardware; frontier proprietary models may behave differently, but they do not serve the local, privacy-preserving use case that motivates this study.
 
 \section{Conclusion}
 
 We introduced a rule-grounded, closed-vocabulary benchmark for technique assessment of the three powerlifts and used it to measure how far current open-source vision-language models are from useful technique feedback. The answer is: far, in a specific and measurable way. Models that recognize the lift perfectly detect almost none of its faults, and the dominant failure mode is a systematic bias toward declaring technique clean, occasionally inverted into indiscriminate fault-spamming. Because the benchmark derives competition verdicts from item-level marks, these failures surface as near-chance verdict agreement rather than hiding behind fluent prose.
 
-The practical implications are twofold. For users: current open-source VLMs, run locally, cannot yet be trusted as form checkers, and their confident summaries are precisely the failure to be wary of. For researchers: the gap worth attacking is fine-grained, rule-grounded motion judgment, and closed-set error detection over in-the-wild lifting video is a compact, measurable proxy for it. We will extend the dataset toward more positive examples for the rarest items and a wider pool of lifters and gyms, add a frame-rate ablation and a comparison of staged versus spontaneous faults, and investigate whether light supervision on the taxonomy can close a gap that scale alone, on this evidence, does not.
+The practical implications are twofold. For users: current open-source VLMs, run locally, cannot yet be trusted as form checkers, and their confident summaries are precisely the failure to be wary of. For researchers: the gap worth attacking is fine-grained, rule-grounded motion judgment, and closed-set error detection over in-the-wild lifting video is a compact, measurable proxy for it. We will extend the dataset toward more positive examples for the rarest items and a wider pool of lifters and gyms, add a comparison of staged versus spontaneous faults, and investigate whether light supervision on the taxonomy can close a gap that scale alone, on this evidence, does not.
 
 \section*{acknowledgment}
 The author thanks the lifters who contributed training footage.

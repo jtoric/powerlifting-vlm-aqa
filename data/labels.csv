@@ -35,7 +35,7 @@ bp033.mp4,bench_press,45_front_right,,,,,,,absent,absent,absent,absent,absent,ab
 bp034.mp4,bench_press,side,,,,,,,absent,present,absent,absent,absent,absent,absent,,,,,,
 bp035.mp4,bench_press,45_front_right,,,,,,,present,absent,absent,absent,absent,absent,absent,,,,,,
 dl001.mp4,deadlift,front,,,,,,,,,,,,,,absent,absent,absent,absent,absent,absent
-dl002.mov,deadlift,45_front_right,,,,,,,,,,,,,,absent,absent,absent,absent,absent,absent
+dl002.mp4,deadlift,45_front_right,,,,,,,,,,,,,,absent,absent,absent,absent,absent,absent
 dl003.mp4,deadlift,side,,,,,,,,,,,,,,absent,absent,absent,absent,absent,absent
 dl004.mp4,deadlift,45_front_right,,,,,,,,,,,,,,absent,absent,absent,absent,absent,absent
 dl005.mp4,deadlift,45_front_right,,,,,,,,,,,,,,absent,absent,present,absent,absent,absent
@@ -69,7 +69,7 @@ dl032.mp4,deadlift,45_front_right,,,,,,,,,,,,,,absent,absent,absent,absent,absen
 sq001.mp4,squat,front,absent,absent,absent,absent,absent,present,,,,,,,,,,,,,
 sq002.mp4,squat,side,absent,absent,absent,present,present,absent,,,,,,,,,,,,,
 sq003.mp4,squat,side,absent,absent,absent,absent,absent,absent,,,,,,,,,,,,,
-sq004.mov,squat,45_front_right,present,absent,absent,absent,absent,absent,,,,,,,,,,,,,
+sq004.mp4,squat,45_front_right,present,absent,absent,absent,absent,absent,,,,,,,,,,,,,
 sq005.mp4,squat,45_front_right,present,absent,absent,absent,absent,absent,,,,,,,,,,,,,
 sq006.mp4,squat,45_front_right,absent,absent,absent,present,absent,absent,,,,,,,,,,,,,
 sq007.mp4,squat,side,absent,absent,absent,absent,absent,absent,,,,,,,,,,,,,

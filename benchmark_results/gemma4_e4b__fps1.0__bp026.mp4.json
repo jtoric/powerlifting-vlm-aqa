@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 1.0,
+    "video": "bp026.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 3,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b94e7b4572a2",
+    "status": "ok",
+    "seconds": 8.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle limits clear view of the lifter's lower back/hips for definitive assessment of butt lift or spinal rounding.",
+      "The start point (bottom position) is not fully visible across all frames, limiting judgment on required pauses."
+    ],
+    "summary": "The clip captures a controlled bench press repetition. The lifter demonstrates solid technique throughout the ascent, maintaining bar stability and achieving full lockout without observable rule violations or technical faults in the observed movement phase.",
+    "feedback": "Focus on maintaining shoulder retraction and scapular tightness through the entire range of motion to maximize upper back tension and power transfer."
+  }
+}

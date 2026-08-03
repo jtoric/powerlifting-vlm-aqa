@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 5.0,
+    "video": "bp026.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 19,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b94e7b4572a2",
+    "status": "ok",
+    "seconds": 25.0
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      ""
+    ],
+    "summary": "The clip shows a single bench press repetition where the lifter moves from lockout to bottom without a visible pause at chest level before pressing back up, violating the IPF rule requiring a touch-and-go (pause) before the press.",
+    "feedback": "Ensure you include a brief pause with the bar on your chest before pressing back up; this is critical for valid bench press under IPF rules."
+  }
+}

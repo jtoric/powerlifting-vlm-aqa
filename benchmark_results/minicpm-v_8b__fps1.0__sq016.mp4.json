@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "sq016.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 3,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "ebd86c47765c",
+    "status": "ok",
+    "seconds": 2.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the first frame, making it difficult to assess their technique.",
+      "The barbell position changes between frames, indicating movement during the lift."
+    ],
+    "summary": "This video shows a deadlift being performed. The lifter has an incomplete lockout at the top of the lift and exhibits hip shoot early on, which is indicative of improper form. Additionally, there appears to be some downward movement of the bar before reaching the final erect position.",
+    "feedback": "To improve this technique, focus on maintaining a full lockout with knees straight and hips squared under load during the ascent. Work on keeping an upright torso throughout the lift by engaging your core muscles. Lastly, ensure that you do not allow any significant downward movement of the bar before reaching the final erect position."
+  }
+}

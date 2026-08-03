@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "dl018.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 5,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4135b5b3fedb",
+    "status": "ok",
+    "seconds": 3.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the first and last frames, making it difficult to assess their technique."
+    ],
+    "summary": "This video shows a deadlift performed by an individual. The barbell has red weight plates on each side with '150' indicating 150 pounds per plate. Throughout the lift, there are errors present such as insufficient depth during descent (sq_ipf_depth), downward movement of the bar during ascent (sq_ipf_downward_movement and bp_ipf_downward_movement), lack of a lockout at the top position for both squatting movements (sq_ipf_no_lockout and bp_ipf_no_lockout) and deadlifts, knee valgus or inward knees during descent (sq_tech_knee_valgus and dl_tech_rounded_back), hips rising too quickly out of the bottom in a good-morning pattern (sq_tech_hip_shoot and dl_tech_hip_shoot). The bar is visibly tilted to one side, indicating instability during the press phase. There's also evidence of rounded back under load (dl_tech_rounded_back) which could be improved for better form.",
+    "feedback": "To improve technique in deadlifts, focus on maintaining a flat back and engaging your core muscles throughout the lift. Ensure that you keep your hips low to maintain proper depth during descent. During ascent, avoid letting the bar move downward or bouncing off the floor; aim for smooth transitions from squatting position to standing upright with knees fully locked."
+  }
+}

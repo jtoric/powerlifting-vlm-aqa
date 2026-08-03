@@ -2,12 +2,12 @@
   "meta": {
     "model": "minicpm-v:8b",
     "fps": 3.0,
-    "video": "sq004.mov",
+    "video": "sq004.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
     "n_frames": 11,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "173ca86113e7",
+    "video_hash": "13ae48642127",
     "status": "ok",
     "seconds": 3.8
   },

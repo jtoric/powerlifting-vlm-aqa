@@ -2,12 +2,12 @@
   "meta": {
     "model": "qwen3-vl:4b",
     "fps": 3.0,
-    "video": "dl002.mov",
+    "video": "dl002.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
     "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "6e55e11e029e",
+    "video_hash": "35083cbbae3b",
     "status": "ok",
     "seconds": 9.3
   },

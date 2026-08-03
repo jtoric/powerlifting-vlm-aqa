@@ -227,8 +227,14 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
     print(f"wrote {path}", file=sys.stderr)
 
 
-def write_outputs(results: dict[tuple[str, float], dict], gt: dict[str, dict]) -> None:
-    """Write all CSVs + LaTeX includes for {(model, fps): evaluate_group(...)}."""
+def write_outputs(
+    results: dict[tuple[str, float], dict],
+    gt: dict[str, dict],
+    latex_results: dict[tuple[str, float], dict] | None = None,
+) -> None:
+    """Write all CSVs (from `results`) + LaTeX includes (from `latex_results`,
+    defaulting to `results` - the caller restricts it to the canonical fps
+    when several fps values are loaded)."""
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     groups = sorted(results)
 
@@ -296,7 +302,7 @@ def write_outputs(results: dict[tuple[str, float], dict], gt: dict[str, dict]) -
           for (t, p), c in sorted(results[(m, f)]["verdict"]["confusion"].items())],
     )
 
-    for name, content in latex_tables(results, gt).items():
+    for name, content in latex_tables(latex_results or results, gt).items():
         (EVAL_DIR / name).write_text(content, encoding="utf-8")
         print(f"wrote {EVAL_DIR / name}", file=sys.stderr)
 
@@ -412,6 +418,55 @@ def latex_tables(results: dict[tuple[str, float], dict],
     }
 
 
+def fps_ablation_table(grouped: dict[tuple[str, float], list[dict]],
+                       gt: dict[str, dict]) -> str | None:
+    """table_fps.tex: accuracy and macro-F1 per (model x fps).
+
+    Comparable numbers require the SAME videos at every fps, so metrics are
+    computed only over the intersection of videos with an ok run in every
+    (model, fps) group; models missing any fps entirely (e.g. a model run
+    only at the canonical fps) are excluded. Returns None when fewer than
+    two fps values are present.
+    """
+    fps_values = sorted({f for _, f in grouped})
+    if len(fps_values) < 2:
+        return None
+    models = sorted(
+        m for m in {m for m, _ in grouped}
+        if all((m, f) in grouped for f in fps_values)
+    )
+    if not models:
+        return None
+
+    common: set[str] | None = None
+    for m in models:
+        for f in fps_values:
+            vids = {r["video"] for r in grouped[(m, f)]
+                    if r["status"] == "ok" and r["result"]}
+            common = vids if common is None else common & vids
+    if not common:
+        return None
+
+    header = " & ".join(
+        f"Acc@{f:g} & F1@{f:g}" for f in fps_values
+    )
+    parts = [_GEN,
+             f"% {len(common)} videos common to all fps values: "
+             f"{', '.join(sorted(common))}\n",
+             "\\begin{tabular}{l" + "rr" * len(fps_values) + "}\n\\hline\n"
+             f"Model & {header} \\\\\n\\hline\n"]
+    for m in models:
+        cells = []
+        for f in fps_values:
+            subset = [r for r in grouped[(m, f)] if r["video"] in common]
+            res = evaluate_group(subset, gt)
+            cells.append(f"{res['accuracy']:.2f}")
+            cells.append(f"{res['macros'][('all', '')][0]:.2f}")
+        parts.append(f"{_model(m)} & " + " & ".join(cells) + " \\\\\n")
+    parts.append("\\hline\n\\end{tabular}\n")
+    return "".join(parts)
+
+
 def write_heatmap(results: dict[tuple[str, float], dict]) -> None:
     """Per-error F1 heatmap (errors x model/fps groups); needs matplotlib."""
     try:
@@ -473,9 +528,30 @@ def main() -> int:
         grouped[(r["model"], float(r["fps"]))].append(r)
 
     results = {key: evaluate_group(group, gt) for key, group in grouped.items()}
-    write_outputs(results, gt)
+
+    # With several fps values loaded, the paper's main tables must stay on the
+    # canonical fps (3.0 when present); the ablation gets its own include.
+    fps_values = {f for _, f in results}
+    if len(fps_values) > 1:
+        canonical = 3.0 if 3.0 in fps_values else max(
+            fps_values,
+            key=lambda f: sum(len(v) for (m, g), v in grouped.items() if g == f),
+        )
+        latex_results = {k: v for k, v in results.items() if k[1] == canonical}
+        print(f"Multiple fps values loaded - LaTeX tables use fps {canonical:g}; "
+              "table_fps.tex covers the ablation.", file=sys.stderr)
+    else:
+        latex_results = results
+
+    write_outputs(results, gt, latex_results)
+
+    fps_table = fps_ablation_table(grouped, gt)
+    if fps_table is not None:
+        (EVAL_DIR / "table_fps.tex").write_text(fps_table, encoding="utf-8")
+        print(f"wrote {EVAL_DIR / 'table_fps.tex'}", file=sys.stderr)
+
     if args.figures:
-        write_heatmap(results)
+        write_heatmap(latex_results)
 
     print("\n=== Summary ===")
     for (m, f) in sorted(results):

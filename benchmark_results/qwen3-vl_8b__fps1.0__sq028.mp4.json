@@ -1,15 +1,15 @@
 {
   "meta": {
     "model": "qwen3-vl:8b",
-    "fps": 3.0,
-    "video": "sq004.mov",
+    "fps": 1.0,
+    "video": "sq028.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 11,
+    "n_frames": 3,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "173ca86113e7",
+    "video_hash": "9fffc326f2ba",
     "status": "ok",
-    "seconds": 10.5
+    "seconds": 21.4
   },
   "result": {
     "exercise": {
@@ -18,11 +18,11 @@
       "confidence": 1.0
     },
     "errors": {
-      "sq_ipf_depth": "absent",
+      "sq_ipf_depth": "not_visible",
       "sq_ipf_downward_movement": "absent",
-      "sq_ipf_no_lockout": "absent",
-      "sq_tech_knee_valgus": "absent",
-      "sq_tech_hip_shoot": "absent",
+      "sq_ipf_no_lockout": "not_visible",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
       "sq_tech_uneven_bar": "absent",
       "bp_ipf_no_pause": "not_applicable",
       "bp_ipf_butt_lift": "not_applicable",
@@ -39,9 +39,10 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle provides clear view of bar path and body position throughout the lift."
+      "Camera angle does not show hip crease vs knee for depth assessment",
+      "Knees and torso angles are obscured, preventing judgment of lockout and hip shoot"
     ],
-    "summary": "The lifter performs a deep squat with proper lockout and no visible IPF violations or technique faults in the sampled frames. Adherence to technical standards is evident.",
-    "feedback": ""
+    "summary": "The lifter performs a squat repetition with visible descent and ascent. Depth (hip crease below knee) and lockout are not clearly visible due to camera angle, but no downward bar movement during ascent occurs.",
+    "feedback": "Focus on ensuring proper depth by visualizing hip crease below knee at the bottom; also check full knee extension at lockout for a valid lift."
   }
 }

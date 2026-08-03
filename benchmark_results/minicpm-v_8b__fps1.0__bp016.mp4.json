@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "bp016.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 2,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "829ad4e93e03",
+    "status": "ok",
+    "seconds": 3.7
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench_press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "the bar is visibly uneven, asymmetric extension of the arms; the bar tilts to one side"
+    ],
+    "summary": "The lifter performs a bench press with an unevenly extended bar. The lift includes a downward movement during the ascent and hitching on the thighs.",
+    "feedback": "Ensure that the bar remains stable throughout the entire motion by keeping it straight, avoid any bounces or excessive movements."
+  }
+}

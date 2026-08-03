@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 1.0,
+    "video": "dl018.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 5,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4135b5b3fedb",
+    "status": "ok",
+    "seconds": 8.1
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle limits full view of knee tracking and bar path relative to the body's center line."
+    ],
+    "summary": "The lifter performs a controlled squat, demonstrating proper depth and maintaining an upright torso throughout the ascent. The movement appears technically sound across all visible phases.",
+    "feedback": "Maintain this excellent control through the entire range of motion; focus on keeping tension in the core to prevent any slight rounding at the bottom or top."
+  }
+}
