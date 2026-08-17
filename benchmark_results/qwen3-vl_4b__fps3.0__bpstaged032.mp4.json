@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:4b",
+    "fps": 3.0,
+    "video": "bpstaged032.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 13,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "f14ae15f6ba7",
+    "status": "ok",
+    "seconds": 37.6
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle provides clear view of bar path and body position; no significant occlusion"
+    ],
+    "summary": "The lifter performs a bench press with no visible pause on the chest before pressing up, violating IPF rules. Elbows are locked at the top, and there is no downward movement or bounce.",
+    "feedback": "Add a brief pause with the bar on the chest to ensure proper form and avoid IPF violations."
+  }
+}

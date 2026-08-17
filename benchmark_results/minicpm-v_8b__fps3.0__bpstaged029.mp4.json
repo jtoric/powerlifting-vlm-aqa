@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bpstaged029.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 16,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "9917e5213002",
+    "status": "ok",
+    "seconds": 5.1
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "not_visible",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess their facial expressions or technique."
+    ],
+    "summary": "In this bench press repetition, there are several errors present. The bar has moved downward during the lift (downward movement), and both elbows were not fully extended at the completion of the press (no lockout). Additionally, the lifter's arms appear to be unevenly extended with a visible tilt towards one side (uneven bar).",
+    "feedback": "To improve this bench press repetition, ensure that you maintain an upright torso throughout the lift and avoid any downward movement. Focus on keeping your elbows fully extended at all times during the press phase. Additionally, work on achieving even extension of both arms to prevent unevenness in arm position."
+  }
+}

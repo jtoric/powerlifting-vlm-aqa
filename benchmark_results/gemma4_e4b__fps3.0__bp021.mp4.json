@@ -7,15 +7,15 @@
     "host": "http://localhost:11434",
     "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "8b6f7f7053b4",
+    "video_hash": "cbe0adcd4f88",
     "status": "ok",
-    "seconds": 9.0
+    "seconds": 9.9
   },
   "result": {
     "exercise": {
       "label": "bench_press",
       "other_name": null,
-      "confidence": 0.95
+      "confidence": 0.98
     },
     "errors": {
       "sq_ipf_depth": "not_applicable",
@@ -24,7 +24,7 @@
       "sq_tech_knee_valgus": "not_applicable",
       "sq_tech_hip_shoot": "not_applicable",
       "sq_tech_uneven_bar": "not_applicable",
-      "bp_ipf_no_pause": "present",
+      "bp_ipf_no_pause": "not_visible",
       "bp_ipf_butt_lift": "absent",
       "bp_ipf_downward_movement": "absent",
       "bp_ipf_no_lockout": "absent",
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Frames are sparse samples, making judgment of instantaneous movements difficult."
+      "Camera angle slightly obscures full view of the lifter's lower back and neck alignment."
     ],
-    "summary": "The lifter successfully executes a controlled bench press, demonstrating stable bar path and achieving full lockout at the top. The primary technical fault observed is the lack of a pause upon touching the chest.",
-    "feedback": "Focus on implementing a deliberate, motionless pause (pause strength) when the bar contacts your chest before initiating the upward drive to improve control and adherence to competition rules."
+    "summary": "The clip shows multiple repetitions of the bench press. The lifter maintains stable form throughout the movement, achieving full lockout on every rep without visible signs of excessive arching or bar instability.",
+    "feedback": "Focus on maintaining consistent scapular retraction and tightness through the entire range of motion, especially during the initial descent phase."
   }
 }

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "sqstaged025.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 4,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b3e7773ae8e",
+    "status": "ok",
+    "seconds": 3.1
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames.",
+      "The camera angle does not allow a clear view of the barbell during certain phases."
+    ],
+    "summary": "This clip shows an individual performing a deadlift with significant errors. The depth reached was insufficient, as evidenced by the hip crease failing to descend below the knee at the lowest point in the lift (sq_ipf_depth). Additionally, there is evidence of downward movement of the bar during the ascent and descent phases (sq_ipf_downward_movement), indicating a lack of proper lockout. The lifter also exhibits rounded back posture under load (dl_tech_rounded_back) which could lead to injury.",
+    "feedback": "To improve this deadlift, focus on achieving full hip extension at the lowest point during the descent and ensure that there is no downward movement throughout both phases of the lift. Additionally, work on maintaining a neutral spine position by engaging core muscles and keeping shoulders back."
+  }
+}

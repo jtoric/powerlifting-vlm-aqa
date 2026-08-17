@@ -4,18 +4,18 @@
     "fps": 3.0,
     "video": "bp021.mp4",
     "expected": "bench_press",
-    "host": "http://localhost:11435",
+    "host": "http://localhost:11434",
     "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "8b6f7f7053b4",
+    "video_hash": "cbe0adcd4f88",
     "status": "ok",
-    "seconds": 18.2
+    "seconds": 17.8
   },
   "result": {
     "exercise": {
       "label": "bench_press",
       "other_name": null,
-      "confidence": 1.0
+      "confidence": 0.95
     },
     "errors": {
       "sq_ipf_depth": "not_applicable",
@@ -38,8 +38,10 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "visibility_limitations": [],
-    "summary": "The lifter performs a bench press with no visible pause at the chest position before pressing up, violating IPF rules. The movement appears smooth without significant errors in other areas.",
-    "feedback": "Add a brief pause at the chest position to ensure proper form and meet competition standards."
+    "visibility_limitations": [
+      "Camera angle provides clear view of lifter's body and bar position across frames."
+    ],
+    "summary": "The clip shows a single bench press repetition with no visible pause on the chest before pressing, violating IPF rules. The lift has proper lockout and no other errors.",
+    "feedback": "Add a brief touch-and-go pause at the bottom of the press to meet IPF standards."
   }
 }

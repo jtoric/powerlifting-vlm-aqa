@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "sqstaged031.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 10,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "9fffc326f2ba",
+    "status": "ok",
+    "seconds": 8.4
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The camera angle is fixed and does not provide a clear view of the lifter's lower back/lumbar spine during the deepest part of the squat, which could affect judgment on spinal rounding."
+    ],
+    "summary": "The clip shows a lifter performing multiple repetitions of the squat. He maintains good form throughout, achieving adequate depth and finishing with full lockout without visible technical faults or rule violations.",
+    "feedback": "Focus on maintaining core tension and bracing throughout the entire descent to ensure maximum stability at the bottom. This will help prevent any potential lumbar rounding under load."
+  }
+}

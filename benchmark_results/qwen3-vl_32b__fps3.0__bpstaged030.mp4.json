@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bpstaged030.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 8,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "d480aeb4687f",
+    "status": "ok",
+    "seconds": 858.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "No frame shows the bar stationary on the chest, so 'no pause' is judged as present; all other bench press errors are visible in frames"
+    ],
+    "summary": "The clip depicts a single bench press repetition where the lifter descends to the chest without a visible pause before pressing up. The bar path remains smooth with no wobble or bounce, and the lifter maintains contact with the bench throughout.",
+    "feedback": "To improve, focus on adding a deliberate 1-2 second pause at the bottom of each rep to build strength in the sticking point and ensure proper form for competition standards."
+  }
+}

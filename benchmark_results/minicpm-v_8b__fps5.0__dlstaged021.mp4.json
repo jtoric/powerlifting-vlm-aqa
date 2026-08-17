@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 5.0,
+    "video": "dlstaged021.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 20,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b98176132bc4",
+    "status": "ok",
+    "seconds": 5.9
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "sq_ipf_depth",
+      "sq_ipf_downward_movement",
+      "sq_ipf_no_lockout",
+      "sq_tech_knee_valgus",
+      "sq_tech_hip_shoot",
+      "bp_ipf_butt_lift",
+      "bp_ipf_downward_movement",
+      "bp_ipf_no_lockout",
+      "bp_tech_bar_instability",
+      "bp_tech_uneven_bar",
+      "bp_tech_bounce",
+      "dl_ipf_hitching",
+      "dl_ipf_downward_movement",
+      "dl_ipf_soft_lockout",
+      "dl_tech_rounded_back"
+    ],
+    "summary": "The lifter performed a deadlift with noticeable errors including insufficient depth, hitching during the ascent, and early hip elevation. The bar was visibly tilted to one side throughout the lift.",
+    "feedback": "Focus on maintaining proper form by ensuring hips descend below knees at the lowest point of the squat, avoiding hitches in the movement, and keeping a straight back with shoulders squared over the bar."
+  }
+}

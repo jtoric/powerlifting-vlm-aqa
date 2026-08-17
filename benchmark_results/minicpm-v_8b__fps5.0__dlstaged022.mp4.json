@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 5.0,
+    "video": "dlstaged022.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 20,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4135b5b3fedb",
+    "status": "ok",
+    "seconds": 5.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "The video shows a person performing deadlifts with red weight plates. The bar does not descend below the knee level during the lift (sq_ipf_depth), and there appears to be some downward movement of the bar before reaching an upright standing position, indicating possible technique faults such as hip shoot or rounded back.",
+    "feedback": "To improve form in future lifts, focus on maintaining a straight spine throughout the deadlift. Ensure that the hips rise at the same rate as the chest during the ascent (avoiding hip shoot). Additionally, work on keeping the bar close to the body and avoid drifting forward."
+  }
+}

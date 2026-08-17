@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 1.0,
+    "video": "dlstaged031.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 4,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "1b510b7c79cd",
+    "status": "ok",
+    "seconds": 3.6
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "present",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's upper body is not visible in the first and third frames, making it difficult to assess their technique."
+    ],
+    "summary": "This video shows a deadlift performed by an individual. The barbell has red plates on each side with white stickers indicating weight increments of 15 kg. Throughout the lift, there are noticeable errors such as insufficient depth during descent (sq_ipf_depth), downward movement during ascent (sq_ipf_downward_movement and bp_ipf_downward_movement), lack of a complete lockout at the top position (sq_ipf_no_lockout and bp_ipf_no_lockout), knee valgus, hip shoot, uneven bar positioning, chest pause during bench press (bp_ipf_no_pause), butt lift, downward movement before reaching final erect position (dl_ipf_downward_movement), failure to finish erect with shoulders back or knees locked at completion (dl_ipf_soft_lockout and dl_tech_hip_shoot). The lifter's technique could benefit from improvements in depth during the descent, maintaining a stable bar path during the press, ensuring proper lockout positions, avoiding chest pauses on bench presses, preventing butt lift, minimizing downward movement before reaching final erect position, finishing with shoulders back or knees locked at completion.",
+    "feedback": "To improve this deadlift technique, focus on achieving full depth in the squat phase to ensure hips descend below knee level. During the press, maintain a stable bar path and avoid chest pauses by pressing through fully without bouncing off the chest. Ensure proper lockout positions with shoulders back or knees locked at completion."
+  }
+}

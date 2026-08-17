@@ -5,11 +5,11 @@
     "video": "sq019.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 12,
+    "n_frames": 15,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7b222ecfe54a",
+    "video_hash": "ae237986d89f",
     "status": "ok",
-    "seconds": 7.7
+    "seconds": 9.0
   },
   "result": {
     "exercise": {
@@ -34,14 +34,14 @@
       "dl_ipf_hitching": "not_applicable",
       "dl_ipf_downward_movement": "not_applicable",
       "dl_ipf_soft_lockout": "not_applicable",
-      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_rounded_back": "absent",
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "The camera angle provides a clear view of the bar path and knee tracking throughout the movement."
+      "The camera angle provides a clear view of the front and lateral movement, allowing for good assessment of depth and knee tracking."
     ],
-    "summary": "The lifter successfully completes a squat repetition, demonstrating proper depth and achieving full lockout. The technique appears solid with no visible rule violations or major technical faults observed across the sampled frames.",
-    "feedback": "Focus on maintaining tension through the entire ascent, especially as you approach the top, to ensure maximum core bracing until lockout."
+    "summary": "The clip shows a controlled squat repetition. The lifter maintains proper form throughout the descent and ascent, achieving adequate depth and full lockout without visible technical faults or rule violations.",
+    "feedback": "Maintain this consistent control through the entire range of motion, especially focusing on keeping the chest up as you drive out of the bottom position."
   }
 }

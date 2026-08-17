@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "sqstaged025.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b3e7773ae8e",
+    "status": "ok",
+    "seconds": 4.7
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "This clip shows a deadlift performed with significant errors. The bar does not descend below the knee crease at any point during the lift (sq_ipf_depth), and there are multiple instances of downward movement before reaching an upright standing position (sq_ipf_downward_movement, bp_ipf_downward_movement). Additionally, the lifter's technique includes a rounded back under load (dl_tech_rounded_back) which is not ideal. The bar also drifts forward away from the body during the pull (dl_tech_bar_drift), and there are instances of hip shooting up early off the floor before reaching an upright position.",
+    "feedback": "To improve, focus on maintaining a flat back throughout the lift to avoid rounding under load. Work on keeping the bar close to your legs by engaging your core muscles during the descent phase. Practice proper hip drive at the bottom and ensure that you lock out both knees fully upon standing up."
+  }
+}

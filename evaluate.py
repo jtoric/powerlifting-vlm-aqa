@@ -113,6 +113,9 @@ def evaluate_group(runs: list[dict], gt: dict[str, dict]) -> dict:
     counts: dict[str, Counter] = defaultdict(Counter)
     pred_value_counts = Counter()      # over own-lift error slots
     cross_lift_values = Counter()      # over other-lift error slots
+    # Recall on positive GT pairs, split by whether the video's faults were
+    # deliberately demonstrated ("staged") or occurred spontaneously.
+    staged_pos: dict[str, Counter] = {"staged": Counter(), "spontaneous": Counter()}
     for r in ok_runs:
         row = gt[r["video"]]
         errors = r["result"].get("errors") or {}
@@ -133,6 +136,9 @@ def evaluate_group(runs: list[dict], gt: dict[str, dict]) -> dict:
             counts[eid][key] += 1
             if pred != NOT_VISIBLE:
                 counts[eid][key + "_abst"] += 1
+            if truth == PRESENT:
+                subset = "staged" if row.get("staged") == "yes" else "spontaneous"
+                staged_pos[subset]["tp" if pred_pos else "fn"] += 1
 
     per_error = {}
     for eid in ERROR_IDS:
@@ -203,6 +209,15 @@ def evaluate_group(runs: list[dict], gt: dict[str, dict]) -> dict:
         ),
     }
 
+    staged_recall = {
+        subset: {
+            "n_pos": c["tp"] + c["fn"],
+            "tp": c["tp"],
+            "recall": c["tp"] / (c["tp"] + c["fn"]) if c["tp"] + c["fn"] else 0.0,
+        }
+        for subset, c in staged_pos.items()
+    }
+
     return {
         "n_ok": n_ok,
         "accuracy": n_correct / n_ok if n_ok else 0.0,
@@ -211,6 +226,7 @@ def evaluate_group(runs: list[dict], gt: dict[str, dict]) -> dict:
         "macros": macros,
         "diagnostics": diagnostics,
         "verdict": verdict,
+        "staged_recall": staged_recall,
     }
 
 
@@ -287,6 +303,17 @@ def write_outputs(
           **{k: (round(v, 3) if isinstance(v, float) else v)
              for k, v in results[(m, f)]["diagnostics"].items()}}
          for (m, f) in groups],
+    )
+
+    _write_csv(
+        EVAL_DIR / "staged_recall.csv",
+        ["model", "fps", "subset", "n_pos", "tp", "recall"],
+        [{
+            "model": m, "fps": f, "subset": subset,
+            "n_pos": sr["n_pos"], "tp": sr["tp"],
+            "recall": round(sr["recall"], 3),
+        } for (m, f) in groups
+          for subset, sr in results[(m, f)]["staged_recall"].items()],
     )
 
     _write_csv(
@@ -374,19 +401,22 @@ def latex_tables(results: dict[tuple[str, float], dict],
                        + " & ".join(cells) + " \\\\\n")
     per.append("\\hline\n\\end{tabular}\n")
 
-    # --- table_dataset.tex: per-error annotation counts ---
-    ds = [_GEN, "\\begin{tabular}{lrrr}\n\\hline\n"
-          "Error & present & absent & not visible \\\\\n\\hline\n"]
+    # --- table_taxonomy.tex: taxonomy (IDs, level, description) merged with
+    # the ground-truth label distribution - one table instead of two.
+    from taxonomy import TAXONOMY
+    ds = [_GEN, "\\begin{tabular}{lp{3.9cm}rrr}\n\\hline\n"
+          "Item & Description & pres. & abs. & n/v \\\\\n\\hline\n"]
     for lift in LIFTS:
         rows = [r for r in gt.values() if r["label"] == lift]
-        ds.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{_LIFT_TITLES[lift]}}}"
+        ds.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{_LIFT_TITLES[lift]}}}"
                   f" ({len(rows)} videos)}} \\\\\n")
-        for eid in ERROR_IDS:
-            if LIFT_OF[eid] != lift:
-                continue
+        for eid, track, desc in TAXONOMY[lift]:
             counts = Counter(r[eid] for r in rows)
-            ds.append(f"\\quad {_short(eid)} & {counts[PRESENT]}"
-                      f" & {counts[ABSENT]} & {counts[NOT_VISIBLE]} \\\\\n")
+            tag = "IPF" if track == "ipf" else "tech"
+            short_desc = desc.split(":", 1)[-1].strip() if ":" in desc else desc
+            ds.append(f"\\quad {_short(eid)} & \\textit{{{tag}:}} {_esc(short_desc)}"
+                      f" & {counts[PRESENT]} & {counts[ABSENT]}"
+                      f" & {counts[NOT_VISIBLE]} \\\\\n")
     ds.append("\\hline\n\\end{tabular}\n")
 
     # --- stats.tex: numeric macros usable in running text ---
@@ -398,9 +428,17 @@ def latex_tables(results: dict[tuple[str, float], dict],
         1 for r in gt.values()
         if derive_ipf_verdict(r, r["label"]) == "invalid"
     )
+    n_staged = sum(1 for r in gt.values() if r.get("staged") == "yes")
+    n_staged_pos = sum(
+        1 for r in gt.values() if r.get("staged") == "yes"
+        for eid in ERROR_IDS if r[eid] == PRESENT
+    )
     stats = [
         _GEN,
         f"\\newcommand{{\\StatNVideos}}{{{len(gt)}}}\n",
+        f"\\newcommand{{\\StatNStagedVideos}}{{{n_staged}}}\n",
+        f"\\newcommand{{\\StatNStagedPos}}{{{n_staged_pos}}}\n",
+        f"\\newcommand{{\\StatNSpontPos}}{{{n_pos - n_staged_pos}}}\n",
         f"\\newcommand{{\\StatNSquat}}{{{per_lift['squat']}}}\n",
         f"\\newcommand{{\\StatNBench}}{{{per_lift['bench_press']}}}\n",
         f"\\newcommand{{\\StatNDeadlift}}{{{per_lift['deadlift']}}}\n",
@@ -413,7 +451,7 @@ def latex_tables(results: dict[tuple[str, float], dict],
     return {
         "table_main.tex": "".join(main),
         "table_per_error.tex": "".join(per),
-        "table_dataset.tex": "".join(ds),
+        "table_taxonomy.tex": "".join(ds),
         "stats.tex": "".join(stats),
     }
 
@@ -502,6 +540,101 @@ def write_heatmap(results: dict[tuple[str, float], dict]) -> None:
     print(f"wrote {out}", file=sys.stderr)
 
 
+def write_diagnostics_figure(results: dict[tuple[str, float], dict]) -> None:
+    """Answer-composition + cross-lift confusion figure for the paper.
+
+    Top panel: 100 percent stacked horizontal bars per model - share of
+    present / absent / not visible / not applicable answers on the items of
+    the clip's own lift. Bottom panel: cross-lift confusion rate. Colors
+    validated for CVD and grayscale (lightness-separated) with hatching as
+    secondary encoding; direct labels on all segments >= 5 percent.
+    """
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from matplotlib.patches import Patch
+    except ImportError:
+        print("matplotlib not installed - skipping diagnostics figure", file=sys.stderr)
+        return
+
+    order = ["qwen3-vl:4b", "qwen3-vl:8b", "qwen3-vl:32b",
+             "minicpm-v:8b", "gemma4:e4b"]
+    keys = [next(k for k in results if k[0] == m)
+            for m in order if any(k[0] == m for k in results)]
+    labels = [_MODEL_SHORT.get(m, m) for m, _ in keys]
+
+    # (category, color, hatch) - palette validated (see plan): distinct
+    # lightness for grayscale print, hatches carry identity without color.
+    cats = [
+        ("present", "#B2182B", None),
+        ("absent", "#5586CC", None),
+        ("not visible", "#E8930C", "///"),
+        ("wrong lift", "#2E8B57", "xxx"),
+    ]
+    rows = []
+    for m, f in keys:
+        d = results[(m, f)]["diagnostics"]
+        p, a, nv = d["present_rate"], d["absent_rate"], d["not_visible_rate"]
+        rows.append([p, a, nv, max(0.0, 1.0 - p - a - nv)])
+    cross = [results[k]["diagnostics"]["cross_lift_confusion_rate"] for k in keys]
+
+    plt.rcParams.update({"font.size": 7, "font.family": "serif"})
+    fig, (ax1, ax2) = plt.subplots(
+        2, 1, figsize=(3.45, 2.35), height_ratios=[1.55, 1.0],
+        constrained_layout=True,
+    )
+
+    y = range(len(keys))
+    for ax in (ax1, ax2):
+        ax.invert_yaxis()
+        ax.tick_params(length=0)
+        for spine in ("top", "right", "left"):
+            ax.spines[spine].set_visible(False)
+
+    left = [0.0] * len(keys)
+    for ci, (name, color, hatch) in enumerate(cats):
+        widths = [r[ci] for r in rows]
+        ax1.barh(y, widths, left=left, height=0.62, color=color,
+                 hatch=hatch, edgecolor="white", linewidth=0.8)
+        for yi, (w, l) in enumerate(zip(widths, left)):
+            if w >= 0.04:
+                dark = color in ("#B2182B", "#5586CC", "#2E8B57")
+                ax1.text(l + w / 2, yi, f"{w * 100:.0f}", ha="center",
+                         va="center", fontsize=6,
+                         color="white" if dark else "black")
+        left = [l + w for l, w in zip(left, widths)]
+    ax1.set_yticks(y, labels)
+    ax1.set_xlim(0, 1)
+    ax1.set_xticks([0, 0.25, 0.5, 0.75, 1.0],
+                   ["0", "25", "50", "75", "100"])
+    ax1.set_xlabel("share of answers on own-lift items (percent)", fontsize=7)
+    ax1.legend(
+        handles=[Patch(facecolor=c, hatch=h, edgecolor="white", label=n)
+                 for n, c, h in cats],
+        loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=4,
+        frameon=False, fontsize=6, handlelength=1.2, columnspacing=0.9,
+    )
+
+    ax2.barh(y, cross, height=0.62, color="#4A4A4A",
+             edgecolor="white", linewidth=0.8)
+    for yi, v in enumerate(cross):
+        ax2.text(v + 0.02, yi, f"{v:.2f}", va="center", fontsize=6,
+                 color="#333333")
+    ax2.set_yticks(y, labels)
+    ax2.set_xlim(0, 1.12)
+    ax2.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax2.set_xlabel("cross-lift confusion rate", fontsize=7)
+    ax2.xaxis.grid(True, color="#DDDDDD", linewidth=0.5)
+    ax2.set_axisbelow(True)
+
+    for ext in ("pdf", "png"):
+        out = EVAL_DIR / f"figure_diagnostics.{ext}"
+        fig.savefig(out, dpi=300)
+        print(f"wrote {out}", file=sys.stderr)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -552,6 +685,7 @@ def main() -> int:
 
     if args.figures:
         write_heatmap(latex_results)
+        write_diagnostics_figure(latex_results)
 
     print("\n=== Summary ===")
     for (m, f) in sorted(results):

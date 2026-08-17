@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bpstaged035.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 8,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "e0dd1d19c9e4",
+    "status": "ok",
+    "seconds": 7.1
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The frames are sparse samples, making definitive judgment on the pause at the bottom (bp_ipf_no_pause) difficult."
+    ],
+    "summary": "The lifter is performing bench press repetitions with a controlled and stable bar path. The movement appears technically sound across all visible phases of the lift, showing proper lockout and maintaining contact with the bench throughout the set.",
+    "feedback": "Focus on establishing a consistent, motionless pause (pause at chest) before initiating the upward drive to ensure adherence to competition rules."
+  }
+}

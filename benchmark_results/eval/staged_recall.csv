@@ -1,0 +1,11 @@
+model,fps,subset,n_pos,tp,recall
+gemma4:e4b,3.0,staged,47,3,0.064
+gemma4:e4b,3.0,spontaneous,31,4,0.129
+minicpm-v:8b,3.0,staged,47,20,0.426
+minicpm-v:8b,3.0,spontaneous,31,8,0.258
+qwen3-vl:32b,3.0,staged,47,3,0.064
+qwen3-vl:32b,3.0,spontaneous,31,4,0.129
+qwen3-vl:4b,3.0,staged,44,3,0.068
+qwen3-vl:4b,3.0,spontaneous,30,5,0.167
+qwen3-vl:8b,3.0,staged,46,3,0.065
+qwen3-vl:8b,3.0,spontaneous,31,5,0.161

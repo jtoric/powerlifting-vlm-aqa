@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "bpstaged026.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "2a8b19d0f82e",
+    "status": "ok",
+    "seconds": 8.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "The frames are sparse samples, making precise timing of the bar's contact with the chest difficult to judge for a pause violation."
+    ],
+    "summary": "The lifter successfully completes multiple repetitions of the bench press. The movement appears controlled throughout the descent and ascent phases, maintaining proper form and achieving full lockout at the top.",
+    "feedback": "Focus on maintaining tension through the entire range of motion, especially keeping the shoulder blades retracted to maximize stability."
+  }
+}

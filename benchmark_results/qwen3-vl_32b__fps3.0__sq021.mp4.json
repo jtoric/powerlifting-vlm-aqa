@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq021.mp4",
     "expected": "squat",
-    "host": "http://localhost:11435",
-    "n_frames": 13,
+    "host": "http://localhost:11434",
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "83a95d1c19ff",
+    "video_hash": "a0925024f22d",
     "status": "ok",
-    "seconds": 432.0
+    "seconds": 551.6
   },
   "result": {
     "exercise": {
@@ -38,11 +38,8 @@
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
-    "visibility_limitations": [
-      "knee valgus assessment limited by frame spacing and angle",
-      "hip crease depth visibility in lowest position is partial but sufficient for judgment"
-    ],
-    "summary": "The clip shows a single squat repetition with the lifter descending to sufficient depth, maintaining an upright torso throughout, and achieving full lockout at the top. No IPF rule violations or significant technique faults are evident from the provided frames.",
-    "feedback": "Focus on keeping the bar path as vertical as possible during both descent and ascent to maximize efficiency and reduce shear forces on the knees."
+    "visibility_limitations": [],
+    "summary": "The clip shows a single squat repetition where the lifter descends to sufficient depth, maintains proper knee alignment throughout, and achieves full lockout at the top. No IPF rule violations or technique faults were observed in the provided frames.",
+    "feedback": ""
   }
 }

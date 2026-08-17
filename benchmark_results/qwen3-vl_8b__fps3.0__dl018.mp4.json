@@ -5,11 +5,11 @@
     "video": "dl018.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
-    "n_frames": 17,
+    "n_frames": 9,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "4135b5b3fedb",
+    "video_hash": "6e213416eea3",
     "status": "ok",
-    "seconds": 16.4
+    "seconds": 10.9
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Side view camera angle provides clear visibility of bar path and back position"
+      "Camera angle shows the lifter's back and bar path clearly, allowing assessment of all deadlift errors."
     ],
-    "summary": "The lifter performs a deadlift with proper form—no visible errors in the sampled frames. The repetition shows a clean lift from floor to lockout without downward movements or rounding.",
+    "summary": "The lifter performs a deadlift with proper form; no IPF violations or technique faults visible in the frames. Overall assessment: Clean execution of the deadlift with no errors detected.",
     "feedback": ""
   }
 }

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:8b",
+    "fps": 3.0,
+    "video": "bpstaged027.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "b94e7b4572a2",
+    "status": "ok",
+    "seconds": 12.4
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle captures full bench press movement without obstruction; frames show descent and ascent clearly."
+    ],
+    "summary": "Lifter performs a bench press with no visible pause on the chest before pressing, violating IPF rule. Overall assessment: Violation of bp_ipf_no_pause due to continuous movement without a motionless pause.",
+    "feedback": "Add a deliberate pause at the bottom (chest position) before initiating the press to comply with IPF rules."
+  }
+}

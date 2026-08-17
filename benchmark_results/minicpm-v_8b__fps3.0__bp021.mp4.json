@@ -7,14 +7,14 @@
     "host": "http://localhost:11435",
     "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "8b6f7f7053b4",
+    "video_hash": "cbe0adcd4f88",
     "status": "ok",
-    "seconds": 4.9
+    "seconds": 4.4
   },
   "result": {
     "exercise": {
       "label": "bench_press",
-      "other_name": "bench_press",
+      "other_name": null,
       "confidence": 1.0
     },
     "errors": {
@@ -34,15 +34,15 @@
       "dl_ipf_hitching": "absent",
       "dl_ipf_downward_movement": "present",
       "dl_ipf_soft_lockout": "present",
-      "dl_tech_rounded_back": "present",
+      "dl_tech_rounded_back": "not_visible",
       "dl_tech_bar_drift": "present",
-      "dl_tech_hip_shoot": "not_visible"
+      "dl_tech_hip_shoot": "present"
     },
     "visibility_limitations": [
-      "The lifter's face is not visible in the video frames, making it difficult to assess head position and facial expressions.",
-      "Only a portion of the bench press movement is captured within each frame. The full range of motion from chest pause to bar extension cannot be determined."
+      "The lifter's face is not visible in the video frames.",
+      "Only partial views of some body parts are shown."
     ],
-    "summary": "This clip shows an individual performing a bench press exercise with significant errors in technique, including insufficient depth during descent (sq_ipf_depth), downward movements during ascent (bp_ipf_downward_movement and bp_tech_bar_instability), lack of full lockout at the end of the lift (bp_ipf_no_lockout), and early hip elevation leading to a stiff-legged press.",
-    "feedback": "To improve bench pressing technique, focus on maintaining proper form throughout the movement. Ensure that you lower your hips fully into the seat before pushing up with straight arms. Keep elbows close to your body during the press phase (bp_tech_bar_instability). Additionally, work on engaging core muscles and keeping a neutral spine position."
+    "summary": "In this bench press repetition, there appears to be a significant depth issue as evidenced by the barbell being too high relative to the chest. The lifter also exhibits downward movement during the ascent and fails to lock out their elbows at completion. Additionally, the camera angle prevents clear visibility of knee valgus or hip shoot issues.",
+    "feedback": "To improve this bench press repetition, ensure that the bar is lowered until it touches the chest without bouncing off too high. Focus on keeping a stable position with no significant movement during the ascent and ensuring full elbow extension at completion."
   }
 }

@@ -5,11 +5,11 @@
     "video": "dl019.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
-    "n_frames": 17,
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7025d27419f9",
+    "video_hash": "8b2581e1be98",
     "status": "ok",
-    "seconds": 446.0
+    "seconds": 332.2
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Side view allows clear observation of bar path, back position, and hip movement."
+      "Side view camera angle, but no major obstructions to key body regions for deadlift assessment."
     ],
-    "summary": "The clip shows a single deadlift repetition where the lifter descends to grip the bar, lifts it through a controlled ascent to lockout, then lowers it back down. The form appears solid with no obvious IPF violations or major technique faults.",
-    "feedback": "Focus on ensuring consistent hip and shoulder alignment during the initial pull to maximize power transfer."
+    "summary": "The lifter performs a deadlift repetition with the barbell starting on the floor and ascending to full lockout. The back remains straight throughout, and there is no visible hitching or bar drift. No IPF rule violations or technique faults are evident in the provided frames.",
+    "feedback": ""
   }
 }

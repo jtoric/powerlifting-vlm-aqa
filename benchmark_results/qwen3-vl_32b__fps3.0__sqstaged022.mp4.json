@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "sqstaged022.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11435",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "7b222ecfe54a",
+    "status": "ok",
+    "seconds": 580.4
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "some frames partially obscure knee/hip position, but sufficient evidence for depth and lockout was visible in key frames"
+    ],
+    "summary": "The clip shows a single squat repetition where the lifter descends to adequate depth with controlled movement, maintains bar stability, and achieves full lockout at the top. No IPF rule violations or significant technique faults are evident from the provided frames.",
+    "feedback": ""
+  }
+}

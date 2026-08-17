@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq020.mp4",
     "expected": "squat",
-    "host": "http://localhost:11434",
-    "n_frames": 10,
+    "host": "http://localhost:11435",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "a99620816486",
+    "video_hash": "9df6c0b1b170",
     "status": "ok",
-    "seconds": 4.1
+    "seconds": 4.6
   },
   "result": {
     "exercise": {
@@ -39,9 +39,10 @@
       "dl_tech_hip_shoot": "present"
     },
     "visibility_limitations": [
-      "The lifter's face is not visible in the video frames, making it difficult to assess their facial expressions and technique."
+      "The lifter's face is not visible in the video frames.",
+      "The camera angle does not show the entire movement of the bar."
     ],
-    "summary": "In this clip of a deadlift repetition, there are several errors present. The lifter exhibits insufficient depth during the descent (sq_ipf_depth), any downward movement of the bar during the ascent (sq_ipf_downward_movement), and an uneven distribution of weight on their feet as indicated by the drift of the bar across frames.",
-    "feedback": "To improve, focus on maintaining a deeper squat position to ensure proper hip flexion. Additionally, work on keeping the bar stable throughout the lift without drifting or tilting it significantly (sq_tech_bar_instability). Lastly, pay attention to your grip and hand positioning during the pull to avoid any unnecessary movement that could lead to errors such as rounded back."
+    "summary": "In this clip, a powerlifter performs a deadlift. The lift demonstrates issues with depth and upward movement during the ascent phase (sq_ipf_downward_movement), as well as an uneven bar position (bp_tech_uneven_bar). Additionally, there is evidence that the lifter's back may be rounded under load (dl_tech_rounded_back) which could affect performance. The lift appears to lack a clear pause at chest level during the bench press phase.",
+    "feedback": "To improve this deadlift, focus on maintaining proper form by ensuring hips and knees are fully extended upon completion of the lift. Addressing bar stability with better grip positioning can also help in achieving an even pull."
   }
 }

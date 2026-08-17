@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bpstaged026.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11435",
+    "n_frames": 11,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "2a8b19d0f82e",
+    "status": "ok",
+    "seconds": 4.8
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": "bench_press",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the video frames, making it difficult to assess head position and facial expressions.",
+      "Only a portion of the bench press movement is captured within each frame. The full range of motion from chest pause to bar extension cannot be determined."
+    ],
+    "summary": "In this sequence of images depicting a bench press repetition, there are visible errors including insufficient depth during descent (sq_ipf_depth), downward movement during ascent (sq_ipf_downward_movement and bp_ipf_downward_movement), lack of full lockout at the end of the lift (sq_ipf_no_lockout and bp_ipf_no_lockout), bar instability or uneven extension (bp_tech_bar_instability, bp_tech_uneven_bar, dl_tech_bar_drift), and early hip elevation during ascent (dl_tech_hip_shoot). The lifter's face is not visible in the video frames. To improve technique, focus on maintaining a stable bar path with no wobbling or uneven extension, ensure full lockout at the end of each lift, avoid downward movement during press, and keep hips level throughout the motion.",
+    "feedback": "To enhance bench press form, concentrate on keeping the bar steady without excessive shaking. Ensure elbows are fully extended to complete a proper press. Maintain an upright torso with no rounding or tilting forward. Keep hips stable and do not lift them early in the ascent."
+  }
+}

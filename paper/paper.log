@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  3 AUG 2026 15:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  17 AUG 2026 16:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -507,6 +507,9 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 [1{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Z
 vijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
@@ -514,37 +517,47 @@ vijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 ]
 
+(../benchmark_results/eval/table_taxonomy.tex
+Underfull \hbox (badness 2435) in paragraph at lines 20--20
+[]|\T1/ptm/m/it/7 tech: \T1/ptm/m/n/7 the bar vis-i-bly bounces (re-
+ []
+
+)
 <figure_dataset.jpg, id=11, 2055.68pt x 1541.76pt>
 File: figure_dataset.jpg Graphic file (type jpg)
 <use figure_dataset.jpg>
-Package pdftex.def Info: figure_dataset.jpg  used on input line 127.
-(pdftex.def)             Requested size: 424.35776pt x 318.2507pt.
+Package pdftex.def Info: figure_dataset.jpg  used on input line 100.
+(pdftex.def)             Requested size: 305.9297pt x 229.44257pt.
 
 
-[2] (../benchmark_results/eval/table_dataset.tex)
-
-
-Underfull \vbox (badness 1270) has occurred while \output is active []
+[2]
 
 
 
-[3 <./figure_dataset.jpg>]
+[3 <./figure_dataset.jpg>] (../benchmark_results/eval/table_main.tex)
 
-(../benchmark_results/eval/table_main.tex)
 (../benchmark_results/eval/table_per_error.tex)
 
 [4]
+<../benchmark_results/eval/figure_diagnostics.pdf, id=21, 249.3315pt x 169.8345
+pt>
+File: ../benchmark_results/eval/figure_diagnostics.pdf Graphic file (type pdf)
+<use ../benchmark_results/eval/figure_diagnostics.pdf>
+Package pdftex.def Info: ../benchmark_results/eval/figure_diagnostics.pdf  used
+ on input line 156.
+(pdftex.def)             Requested size: 237.6857pt x 161.9016pt.
+
 
 (../benchmark_results/eval/table_fps.tex)
 
-[5]
-Underfull \hbox (badness 1412) in paragraph at lines 216--217
+[5 <../benchmark_results/eval/figure_diagnostics.pdf>]
+Underfull \hbox (badness 1412) in paragraph at lines 191--192
 []\T1/ptm/m/it/10 Indiscriminate ab-sten-tion or as-ser-tion. \T1/ptm/m/n/10 Mi
 niCPM-V
  []
 
 
-Underfull \hbox (badness 4492) in paragraph at lines 225--226
+Underfull \hbox (badness 4492) in paragraph at lines 200--201
 []\T1/ptm/m/n/10 We in-tro-duced a rule-grounded, closed-vocabulary
  []
 
@@ -563,7 +576,7 @@ odes / info /
  []
 
 
-Underfull \hbox (badness 2698) in paragraph at lines 83--85
+Underfull \hbox (badness 2698) in paragraph at lines 77--79
 []\T1/ptm/m/n/8 Gemma Team, ``Gemma 3 tech-ni-cal re-port,'' \T1/ptm/m/it/8 arX
 iv preprint
  []
@@ -582,18 +595,20 @@ Before submitting the final camera ready copy, remember to:
 
 
 
+[leftcolumn badness]: 1000000 on 7.0851pt
+[rightcolumn badness]: 1000000 on 7.0851pt
 - LAST -
 Extra skip:0.0pt
-Left:637.79987pt/2.16492pt
-Right:643.79987pt/0.0pt
-Split: 640.79987pt
-Output:640.79987pt
+Left:598.79987pt/2.16492pt
+Right:610.79987pt/0.0pt
+Split: 607.29987pt
+Output:607.29987pt
 Pageshrink: 5.49997pt
 Pagestretch: 30.99991pt
 @colht:700.50687pt
-FLUSHEND [output]: 640.79987pt
-FLUSHEND [leftcolumn badness]: 0
-FUSHEND [rightcolumn badness]: 30
+FLUSHEND [output]: 607.29987pt
+FLUSHEND [leftcolumn badness]: 5
+FUSHEND [rightcolumn badness]: 47
 [6] (paper.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
@@ -601,13 +616,13 @@ L3 programming layer <2025-09-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5526 strings out of 468130
- 87471 string characters out of 5430149
- 533304 words of memory out of 5000000
- 34050 multiletter control sequences out of 15000+600000
+ 5538 strings out of 468130
+ 87980 string characters out of 5430149
+ 539764 words of memory out of 5000000
+ 34062 multiletter control sequences out of 15000+600000
  747490 words of font info for 168 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,14n,79p,1259b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,14n,79p,1263b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmsy7.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
 sfonts/cm/cmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/
@@ -615,9 +630,9 @@ urw/times/utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1
 /urw/times/utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/typ
 e1/urw/times/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (6 pages, 695233 bytes).
+Output written on paper.pdf (6 pages, 713946 bytes).
 PDF statistics:
- 53 PDF objects out of 1000 (max. 8388607)
+ 102 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 6 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

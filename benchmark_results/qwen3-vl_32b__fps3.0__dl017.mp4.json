@@ -5,11 +5,11 @@
     "video": "dl017.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
-    "n_frames": 17,
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "b98176132bc4",
+    "video_hash": "25553549cb2c",
     "status": "ok",
-    "seconds": 1162.8
+    "seconds": 505.2
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Front-facing camera angle limits view of lower back curvature; bar path and hip movement are clearly visible."
+      "Back curvature in lower spine not fully visible in all frames"
     ],
-    "summary": "The clip shows a deadlift repetition where the lifter starts from the floor, lifts the bar to a standing position, and then lowers it back down. The form appears correct with no visible IPF rule violations or technique faults in the provided frames.",
-    "feedback": ""
+    "summary": "The lifter performs a deadlift repetition, starting from the floor with a straight back, lifting the bar to a standing position, then lowering it again. No IPF rule violations or major technique faults are evident in the provided frames.",
+    "feedback": "Focus on ensuring consistent bar path alignment and full hip extension at lockout for maximum power."
   }
 }

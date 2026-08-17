@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "bpstaged022.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 14,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "8b6f7f7053b4",
+    "status": "ok",
+    "seconds": 1032.3
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle and frame timing prevent clear observation of bar contact with chest for pause detection.",
+      "Exact moment of bar contact with chest not captured in any single frame."
+    ],
+    "summary": "The lifter performs a bench press repetition, lowering the bar from the top position toward the chest then pressing it back up. A visible motionless pause on the chest before the press is absent, which constitutes an IPF rule violation.",
+    "feedback": "Focus on adding a deliberate, motionless pause with the bar on the chest before initiating the press to meet competition standards."
+  }
+}

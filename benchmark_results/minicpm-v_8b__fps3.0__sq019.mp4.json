@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq019.mp4",
     "expected": "squat",
-    "host": "http://localhost:11435",
-    "n_frames": 12,
+    "host": "http://localhost:11434",
+    "n_frames": 15,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7b222ecfe54a",
+    "video_hash": "ae237986d89f",
     "status": "ok",
-    "seconds": 4.6
+    "seconds": 2.9
   },
   "result": {
     "exercise": {
@@ -24,24 +24,32 @@
       "sq_tech_knee_valgus": "not_visible",
       "sq_tech_hip_shoot": "not_visible",
       "sq_tech_uneven_bar": "not_visible",
-      "bp_ipf_no_pause": "present",
-      "bp_ipf_butt_lift": "absent",
-      "bp_ipf_downward_movement": "present",
-      "bp_ipf_no_lockout": "absent",
-      "bp_tech_bar_instability": "present",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
       "bp_tech_uneven_bar": "not_visible",
       "bp_tech_bounce": "not_visible",
       "dl_ipf_hitching": "not_visible",
-      "dl_ipf_downward_movement": "present",
-      "dl_ipf_soft_lockout": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
       "dl_tech_rounded_back": "not_visible",
       "dl_tech_bar_drift": "not_visible",
       "dl_tech_hip_shoot": "present"
     },
     "visibility_limitations": [
-      "The lifter's face is not visible in the video frames."
+      "sq_ipf_depth",
+      "sq_ipf_downward_movement",
+      "sq_ipf_no_lockout",
+      "bp_ipf_butt_lift",
+      "bp_ipf_downward_movement",
+      "bp_ipf_no_lockout",
+      "dl_ipf_hitching",
+      "dl_ipf_downward_movement",
+      "dl_ipf_soft_lockout"
     ],
-    "summary": "In this clip, a powerlifter performs a deadlift with significant errors. The bar does not reach an upright position at any point during the lift (present sq_tech_hip_shoot), and there are multiple instances of downward movement before reaching the final erect position (present dl_ipf_downward_movement). Additionally, evidence suggests that the lifter's technique includes a hitching motion with their thighs supporting or ratcheting the bar on the ascent phase. The video frames do not provide enough information to assess errors related to squatting and bench pressing techniques.",
-    "feedback": "To improve this deadlift performance, focus on maintaining an upright torso throughout the lift (avoid hip shooting), ensuring a full lockout at the top of the movement with knees straightened and shoulders back. Additionally, work on reducing or eliminating hitching motions by keeping the bar close to the body during ascent."
+    "summary": "The lifter performs a deadlift with significant upward movement of the bar during the ascent, indicating an error in technique. The hip crease does not descend below the knee at the lowest point (sq_ipf_depth), and there is noticeable downward movement before reaching the final erect position (dl_ipf_downward_movement).",
+    "feedback": "To improve this deadlift, focus on maintaining a straight back throughout the lift to avoid rounding of the spine. Ensure that the hips rise smoothly without shooting up early off the floor during the ascent."
   }
 }

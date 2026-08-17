@@ -5,17 +5,17 @@
     "video": "sq020.mp4",
     "expected": "squat",
     "host": "http://localhost:11435",
-    "n_frames": 10,
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "a99620816486",
+    "video_hash": "9df6c0b1b170",
     "status": "ok",
-    "seconds": 7.1
+    "seconds": 8.1
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 1.0
+      "confidence": 0.98
     },
     "errors": {
       "sq_ipf_depth": "absent",
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "The camera angle limits a full view of the lifter's lower back and hips at maximum depth."
+      "The camera angle is frontal, which limits a full assessment of spinal positioning and lateral bar drift."
     ],
-    "summary": "The lifter executes a controlled, deep squat with excellent bar path and achieves full lockout. The movement appears technically sound across all sampled frames.",
-    "feedback": "Maintain consistent core bracing throughout the entire range of motion to maximize intra-abdominal pressure and stability."
+    "summary": "The lifter performs multiple repetitions of the squat with controlled movement throughout. The depth achieved appears adequate, and lockout is successfully maintained on all visible reps.",
+    "feedback": "Maintain core tension and focus on driving through the mid-foot during the ascent to ensure maximal quad engagement until full lockout."
   }
 }

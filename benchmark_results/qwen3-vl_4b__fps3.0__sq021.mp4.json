@@ -5,11 +5,11 @@
     "video": "sq021.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 13,
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "83a95d1c19ff",
+    "video_hash": "a0925024f22d",
     "status": "ok",
-    "seconds": 6.2
+    "seconds": 5.5
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle provides clear view of body position and bar alignment throughout the movement sequence."
+      ""
     ],
-    "summary": "The clip demonstrates a clean squat repetition with sufficient depth, proper lockout, and no technical faults. The lifter maintains consistent knee tracking and hip drive without valgus or hip shoot.",
-    "feedback": "Focus on maintaining knee alignment through the descent to prevent valgus; keep hip drive consistent for better power transfer."
+    "summary": "The clip shows a clean squat repetition with sufficient depth, proper upward movement without downward shifts, and full lockout at start/end. Overall assessment: technically sound for the exercise.",
+    "feedback": "Maintain consistent depth in the bottom position to ensure hip crease is below knee; this helps prevent common injuries."
   }
 }

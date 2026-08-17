@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq019.mp4",
     "expected": "squat",
-    "host": "http://localhost:11435",
-    "n_frames": 12,
+    "host": "http://localhost:11434",
+    "n_frames": 15,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7b222ecfe54a",
+    "video_hash": "ae237986d89f",
     "status": "ok",
-    "seconds": 580.4
+    "seconds": 470.4
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "some frames partially obscure knee/hip position, but sufficient evidence for depth and lockout was visible in key frames"
+      "No significant obstructions; all relevant body parts and bar path visible in frames."
     ],
-    "summary": "The clip shows a single squat repetition where the lifter descends to adequate depth with controlled movement, maintains bar stability, and achieves full lockout at the top. No IPF rule violations or significant technique faults are evident from the provided frames.",
+    "summary": "The lifter performs a back squat with proper depth, controlled movement, and no visible IPF violations or technique faults. The repetition shows consistent form throughout the descent and ascent.",
     "feedback": ""
   }
 }

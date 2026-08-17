@@ -5,11 +5,11 @@
     "video": "sq020.mp4",
     "expected": "squat",
     "host": "http://localhost:11435",
-    "n_frames": 10,
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "a99620816486",
+    "video_hash": "9df6c0b1b170",
     "status": "ok",
-    "seconds": 7.1
+    "seconds": 7.0
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle provides clear view of bar position and body alignment throughout the movement."
+      "Camera angle provides clear view of body position and bar movement across frames."
     ],
-    "summary": "The lifter completes a clean squat repetition with sufficient depth, proper lockout, and no technical faults observed in the provided frames.",
-    "feedback": "Maintain consistent knee alignment through the descent to prevent valgus stress on knees."
+    "summary": "The lifter executes a clean squat with sufficient depth, proper lockout, and no technical faults or IPF violations observed in the provided frames.",
+    "feedback": "Maintain consistent knee tracking over toes during descent to prevent valgus; ensure full extension at top for optimal form."
   }
 }

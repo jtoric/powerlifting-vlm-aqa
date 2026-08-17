@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "dl019.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11434",
-    "n_frames": 17,
+    "host": "http://localhost:11435",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7025d27419f9",
+    "video_hash": "8b2581e1be98",
     "status": "ok",
-    "seconds": 7.7
+    "seconds": 8.3
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "No camera angle issues; frames capture full body and bar position clearly."
+      "Side-on camera angle provides clear view of body position and bar movement."
     ],
-    "summary": "The lifter executes a clean deadlift with adequate depth, proper lockout, and no visible bar drift or spinal rounding. The movement is controlled throughout the repetition.",
-    "feedback": "Focus on maintaining a consistent hip drive to avoid early hip elevation; ensure the bar stays close to the body during the pull phase."
+    "summary": "The clip shows a deadlift repetition where the lifter lifts the bar from the floor to an upright position without visible errors in depth, lockout, or movement. The form appears correct for a standard deadlift.",
+    "feedback": "Maintain consistent hip drive and avoid excessive forward lean during the lift; focus on keeping the spine neutral throughout."
   }
 }

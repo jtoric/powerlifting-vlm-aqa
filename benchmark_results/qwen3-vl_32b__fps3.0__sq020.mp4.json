@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq020.mp4",
     "expected": "squat",
-    "host": "http://localhost:11434",
-    "n_frames": 10,
+    "host": "http://localhost:11435",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "a99620816486",
+    "video_hash": "9df6c0b1b170",
     "status": "ok",
-    "seconds": 1014.2
+    "seconds": 347.7
   },
   "result": {
     "exercise": {
@@ -21,7 +21,7 @@
       "sq_ipf_depth": "absent",
       "sq_ipf_downward_movement": "absent",
       "sq_ipf_no_lockout": "absent",
-      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_knee_valgus": "absent",
       "sq_tech_hip_shoot": "absent",
       "sq_tech_uneven_bar": "absent",
       "bp_ipf_no_pause": "not_applicable",
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "knee valgus assessment limited by side camera angle; no front view of knees"
+      "Camera angle from front/side, but key body regions (knees, hips, bar) visible in most frames."
     ],
-    "summary": "The lifter performs a back squat with proper depth and lockout. No IPF rule violations or visible technique faults are evident in the provided frames.",
-    "feedback": "Focus on maintaining knee alignment over feet throughout the movement to prevent potential valgus."
+    "summary": "The clip shows a single squat repetition with the lifter descending to sufficient depth and ascending without visible errors. No IPF rule violations or major technique faults are evident across the frames.",
+    "feedback": "Maintain consistent bar path and ensure even knee tracking throughout the movement for optimal stability and power transfer."
   }
 }

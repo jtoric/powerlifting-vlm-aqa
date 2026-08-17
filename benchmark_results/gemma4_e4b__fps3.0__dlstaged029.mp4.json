@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "gemma4:e4b",
+    "fps": 3.0,
+    "video": "dlstaged029.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 15,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "653de95da0d2",
+    "status": "ok",
+    "seconds": 8.8
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 0.95
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "Camera angle limits full assessment of lumbar spine curvature."
+    ],
+    "summary": "The lifter executes a controlled squat repetition, achieving good depth and maintaining proper bar path throughout the ascent. The movement appears technically sound with no major rule violations observed.",
+    "feedback": "Focus on driving through the mid-foot at all times to maintain knee tracking and keep tension in the core as you ascend."
+  }
+}

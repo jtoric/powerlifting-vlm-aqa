@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dlstaged022.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11435",
+    "n_frames": 17,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "4135b5b3fedb",
+    "status": "ok",
+    "seconds": 5.1
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_visible",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "present",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frames provided.",
+      "the camera angle does not show the entire lift from start to finish."
+    ],
+    "summary": "The video shows a powerlifter performing deadlifts. The errors include insufficient depth, hitching during ascent, and downward movement before reaching an upright position at the end of each rep.",
+    "feedback": "To improve technique in this exercise, focus on maintaining proper form throughout the lift: ensure hips rise evenly with knees to avoid shooting up early; keep back straight without rounding. Additionally, work on a smooth transition from squatting under the bar to standing fully erect."
+  }
+}

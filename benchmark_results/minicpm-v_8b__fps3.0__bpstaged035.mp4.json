@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "bpstaged035.mp4",
+    "expected": "bench_press",
+    "host": "http://localhost:11434",
+    "n_frames": 8,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "e0dd1d19c9e4",
+    "status": "ok",
+    "seconds": 3.9
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_visible"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible, making it difficult to assess their facial expressions or body language.",
+      "Some frames show the barbell and weight plates from a side angle which may obscure details of technique."
+    ],
+    "summary": "This video captures an individual performing a bench press exercise. The lifter appears to be in the middle stages of pressing the barbell upward, with evidence suggesting that they are not fully extending their elbows at the top position (present for bp_ipf_no_lockout). Additionally, there is visible downward movement during the lift which indicates potential errors such as bp_ipf_downward_movement. The lifter's technique could benefit from ensuring a full extension of the arms and avoiding any unnecessary movements or bounces.",
+    "feedback": "To improve bench press form, focus on achieving a complete elbow lockout at the top position to ensure proper leverage and strength transfer. Additionally, work on maintaining stability in your hands by keeping them close together during the lift."
+  }
+}

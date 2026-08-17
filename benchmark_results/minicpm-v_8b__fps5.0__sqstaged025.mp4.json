@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 5.0,
+    "video": "sqstaged025.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 20,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "5b3e7773ae8e",
+    "status": "ok",
+    "seconds": 5.4
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "present",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "present",
+      "bp_tech_bar_instability": "not_visible",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "not_visible",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "the lifter's face is not visible in the frame, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "The video captures a deadlift repetition where the barbell descends and ascends with significant movement. The lifter exhibits downward movement during the ascent phase of the lift (present sq_ipf_downward_movement), which is an error according to IPF rules for squat lifts.",
+    "feedback": "To improve, focus on maintaining proper form by ensuring a full lockout at both hip extension and knee extension points throughout the deadlift. Additionally, work on keeping the barbell close to your body during the lift."
+  }
+}

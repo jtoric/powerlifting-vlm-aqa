@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "dl019.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11434",
-    "n_frames": 17,
+    "host": "http://localhost:11435",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7025d27419f9",
+    "video_hash": "8b2581e1be98",
     "status": "ok",
-    "seconds": 10.1
+    "seconds": 7.8
   },
   "result": {
     "exercise": {
@@ -34,14 +34,14 @@
       "dl_ipf_hitching": "not_applicable",
       "dl_ipf_downward_movement": "not_applicable",
       "dl_ipf_soft_lockout": "not_applicable",
-      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_rounded_back": "absent",
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "The camera angle is slightly lateral, which limits a perfect assessment of knee tracking."
+      "Side view limits full assessment of knee tracking and bar path."
     ],
-    "summary": "The lifter executes a controlled and deep squat with excellent overall form. The descent is smooth, reaching adequate depth, and the ascent is powerful, achieving full lockout at the top.",
-    "feedback": "Maintain this consistent bar path and core bracing throughout the lift to maximize stability under load."
+    "summary": "The clip captures a controlled squat repetition. The lifter demonstrates good technique, achieving adequate depth and maintaining a stable torso throughout the ascent without visible technical faults or rule violations.",
+    "feedback": "Focus on driving through the heels and keeping the chest proud to maintain an upright posture through the sticking point of the lift."
   }
 }

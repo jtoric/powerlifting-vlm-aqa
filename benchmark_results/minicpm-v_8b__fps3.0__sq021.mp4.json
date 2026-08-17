@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq021.mp4",
     "expected": "squat",
-    "host": "http://localhost:11435",
-    "n_frames": 13,
+    "host": "http://localhost:11434",
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "83a95d1c19ff",
+    "video_hash": "a0925024f22d",
     "status": "ok",
-    "seconds": 4.4
+    "seconds": 3.8
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_visible"
     },
     "visibility_limitations": [
-      "The lifter's face is not visible in the video frames, making it difficult to assess facial expressions or head position."
+      "The lifter's upper body is not visible in the frames, making it difficult to assess their technique."
     ],
-    "summary": "This clip shows a powerlifter performing a deadlift with significant depth and an upward movement of the bar during the ascent. The lifter appears to have engaged their core muscles but may need to work on maintaining proper form throughout the lift, particularly in terms of keeping shoulders back and hips squared.",
-    "feedback": "Focus on maintaining a neutral spine position by engaging your lower back muscles as you descend into the squat phase. Additionally, ensure that the bar remains straight through the pull without drifting forward or tilting unevenly."
+    "summary": "In this video clip of a deadlift repetition, there are several errors present. The lifter does not achieve sufficient depth during the descent (sq_ipf_depth), and they exhibit downward movement of the bar during the ascent (sq_ipf_downward_movement). Additionally, it appears that their technique may be flawed with knee valgus or hip shoot issues.",
+    "feedback": "To improve this deadlift repetition, focus on achieving a deeper squat position to ensure your hips descend below your knees. Work on maintaining an upright torso throughout the lift and avoid any downward movement of the bar during the ascent."
   }
 }

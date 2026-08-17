@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq020.mp4",
     "expected": "squat",
-    "host": "http://localhost:11435",
-    "n_frames": 10,
+    "host": "http://localhost:11434",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "a99620816486",
+    "video_hash": "9df6c0b1b170",
     "status": "ok",
-    "seconds": 10.6
+    "seconds": 35.3
   },
   "result": {
     "exercise": {
@@ -39,7 +39,7 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [],
-    "summary": "The lifter executes a squat with sufficient depth and proper lockout; no IPF violations or technique faults are evident in the provided frames.",
+    "summary": "The lifter completes a clean squat with sufficient depth, no downward bar movement during ascent, full lockout, and proper form—no IPF violations or technique faults visible.",
     "feedback": ""
   }
 }

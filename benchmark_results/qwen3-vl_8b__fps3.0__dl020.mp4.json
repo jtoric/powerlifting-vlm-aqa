@@ -4,18 +4,18 @@
     "fps": 3.0,
     "video": "dl020.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11435",
-    "n_frames": 20,
+    "host": "http://localhost:11434",
+    "n_frames": 9,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "e92fcc6a8477",
+    "video_hash": "c896b5f8a0b7",
     "status": "ok",
-    "seconds": 38.0
+    "seconds": 16.1
   },
   "result": {
     "exercise": {
       "label": "deadlift",
       "other_name": null,
-      "confidence": 1.0
+      "confidence": 0.95
     },
     "errors": {
       "sq_ipf_depth": "not_applicable",
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Camera angle shows full body, but frames are sparse; no evidence of downward movement or hitching"
+      "Camera angle focuses on lifter's upper body and bar, but frames capture full movement sequence without obstruction."
     ],
-    "summary": "The lifter completes a deadlift repetition with proper form—bar lifted from floor to standing without downward movement, no hitching, and upright lockout. No technical faults observed.",
+    "summary": "Lifter performs a deadlift with proper form—bar moves upward without downward movement, no rounding of back, bar stays centered. No IPF violations or technique faults visible in the sampled frames.",
     "feedback": ""
   }
 }

@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "sq021.mp4",
     "expected": "squat",
-    "host": "http://localhost:11434",
-    "n_frames": 13,
+    "host": "http://localhost:11435",
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "83a95d1c19ff",
+    "video_hash": "a0925024f22d",
     "status": "ok",
-    "seconds": 10.5
+    "seconds": 11.7
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle shows full squat motion without obstruction"
+      "Camera angle provides clear view of bar position and body mechanics throughout the movement."
     ],
-    "summary": "Lifter performs a squat with sufficient depth, no downward movement during ascent, and proper lockout. All IPF rules and technique faults are satisfied based on visible frames.",
+    "summary": "The lifter performs a squat with sufficient depth, no downward movement during ascent, full lockout, and proper form. No technical faults or IPF violations observed in the frames.",
     "feedback": ""
   }
 }

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "sqstaged026.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 10,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "d1c815384d53",
+    "status": "ok",
+    "seconds": 368.8
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "No major obstructions; side view allows clear observation of depth, bar position, and knee alignment."
+    ],
+    "summary": "The clip shows a single squat repetition with the lifter achieving sufficient depth (hip crease below knee), maintaining an upright torso throughout, and no visible bar instability or technique faults. All IPF rule violations and common technique issues are absent.",
+    "feedback": ""
+  }
+}

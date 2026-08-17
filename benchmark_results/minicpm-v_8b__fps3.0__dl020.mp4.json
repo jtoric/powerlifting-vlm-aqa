@@ -5,11 +5,11 @@
     "video": "dl020.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11435",
-    "n_frames": 20,
+    "n_frames": 9,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "e92fcc6a8477",
+    "video_hash": "c896b5f8a0b7",
     "status": "ok",
-    "seconds": 6.2
+    "seconds": 3.6
   },
   "result": {
     "exercise": {
@@ -18,20 +18,20 @@
       "confidence": 1.0
     },
     "errors": {
-      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_depth": "not_visible",
       "sq_ipf_downward_movement": "present",
       "sq_ipf_no_lockout": "absent",
       "sq_tech_knee_valgus": "not_visible",
       "sq_tech_hip_shoot": "not_visible",
       "sq_tech_uneven_bar": "not_visible",
-      "bp_ipf_no_pause": "not_applicable",
-      "bp_ipf_butt_lift": "present",
-      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
       "bp_ipf_no_lockout": "absent",
       "bp_tech_bar_instability": "not_visible",
       "bp_tech_uneven_bar": "not_visible",
-      "bp_tech_bounce": "not_applicable",
-      "dl_ipf_hitching": "present",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
       "dl_ipf_downward_movement": "present",
       "dl_ipf_soft_lockout": "absent",
       "dl_tech_rounded_back": "not_visible",
@@ -39,13 +39,9 @@
       "dl_tech_hip_shoot": "present"
     },
     "visibility_limitations": [
-      "sq_ipf_downward_movement",
-      "bp_ipf_butt_lift",
-      "dl_ipf_hitching",
-      "dl_ipf_downward_movement",
-      "dl_tech_hip_shoot"
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess certain errors."
     ],
-    "summary": "The lifter performs a deadlift with noticeable errors in depth, upward movement during the descent and ascent, hitching at the top of the lift, downward movements before reaching an upright position, soft lockout without finishing erect, rounded back under load, bar drifting forward away from the body, and hips shooting up early off the floor. The lifter could improve by ensuring a full squat depth with proper hip hinge angle, maintaining stability during upward movement to avoid hitching at the top of the lift, avoiding downward movements before reaching an upright position, finishing erect without rounding back under load, keeping the bar close to the body and hips level throughout the pull, and not allowing hips to shoot up early off the floor.",
-    "feedback": "To improve this deadlift performance, focus on achieving a full squat depth with proper hip hinge angle. Maintain stability during upward movement by avoiding hitching at the top of the lift. Ensure no downward movements before reaching an upright position. Finish erect without rounding back under load and keep the bar close to the body while maintaining hips level throughout the pull."
+    "summary": "This video shows a deadlift performed by an individual. The barbell descends and ascends with noticeable downward movements during the ascent phase of the lift (error present). There are no evident issues related to depth or lockout in this clip; however, there is evidence of hip shoot early off the floor which could be improved upon.",
+    "feedback": "To improve your deadlift technique, focus on maintaining a straight back and ensuring that you do not allow the hips to rise too quickly during the ascent. This will help prevent the 'good-morning' pattern error."
   }
 }

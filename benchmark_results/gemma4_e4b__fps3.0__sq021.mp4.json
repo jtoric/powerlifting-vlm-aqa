@@ -5,17 +5,17 @@
     "video": "sq021.mp4",
     "expected": "squat",
     "host": "http://localhost:11434",
-    "n_frames": 13,
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "83a95d1c19ff",
+    "video_hash": "a0925024f22d",
     "status": "ok",
-    "seconds": 8.9
+    "seconds": 7.5
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 1.0
+      "confidence": 0.98
     },
     "errors": {
       "sq_ipf_depth": "absent",
@@ -34,14 +34,14 @@
       "dl_ipf_hitching": "not_applicable",
       "dl_ipf_downward_movement": "not_applicable",
       "dl_ipf_soft_lockout": "not_applicable",
-      "dl_tech_rounded_back": "absent",
+      "dl_tech_rounded_back": "not_applicable",
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "The camera angle does not provide a full view of the lifter's lumbar spine, making definitive judgment on spinal rounding difficult."
+      "The camera angle limits a definitive judgment of lumbar spine curvature (rounding) at the bottom."
     ],
-    "summary": "The lifter executes a deep squat with excellent control throughout the entire movement. The depth achieved is significant, and the ascent appears smooth and powerful, demonstrating solid foundational technique across all sampled frames.",
-    "feedback": "Focus on maintaining maximal core tension and bracing through the bottom of the squat to ensure stability and maximize power output."
+    "summary": "The lifter executes a controlled squat, achieving adequate depth and maintaining a stable bar path throughout the ascent. The overall movement appears technically sound with no visible rule violations or major technique faults.",
+    "feedback": "Focus on driving through the mid-foot and keeping tension in the core to maintain an upright torso as you ascend."
   }
 }

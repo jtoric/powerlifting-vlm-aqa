@@ -4,18 +4,18 @@
     "fps": 3.0,
     "video": "dl018.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11435",
-    "n_frames": 17,
+    "host": "http://localhost:11434",
+    "n_frames": 9,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "4135b5b3fedb",
+    "video_hash": "6e213416eea3",
     "status": "ok",
-    "seconds": 8.9
+    "seconds": 7.9
   },
   "result": {
     "exercise": {
       "label": "squat",
       "other_name": null,
-      "confidence": 0.95
+      "confidence": 0.98
     },
     "errors": {
       "sq_ipf_depth": "absent",
@@ -34,14 +34,14 @@
       "dl_ipf_hitching": "not_applicable",
       "dl_ipf_downward_movement": "not_applicable",
       "dl_ipf_soft_lockout": "not_applicable",
-      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_rounded_back": "absent",
       "dl_tech_bar_drift": "not_applicable",
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Camera angle limits a perfect view of the lifter's lower back curvature."
+      "The camera angle is slightly lateral, but the bar path and depth are clearly visible throughout the movement."
     ],
-    "summary": "The clip captures a controlled squat repetition. The lifter demonstrates excellent technique, maintaining a stable torso and achieving adequate depth throughout the movement. The ascent is smooth and powerful.",
-    "feedback": "Focus on driving through the heels and actively squeezing the glutes at the top of the lift to ensure maximum lockout stability."
+    "summary": "The lifter executes a controlled squat repetition, achieving proper depth while maintaining a stable bar path. The ascent is smooth, and lockout is achieved with good knee extension and torso uprightness.",
+    "feedback": "The technique appears solid across all major points; focus on maintaining core tension through the entire range of motion to maximize stability."
   }
 }

@@ -7,9 +7,9 @@
     "host": "http://localhost:11434",
     "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "8b6f7f7053b4",
+    "video_hash": "cbe0adcd4f88",
     "status": "ok",
-    "seconds": 10.6
+    "seconds": 12.9
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "not_applicable"
     },
     "visibility_limitations": [
-      "Side view angle allows observation of bar path and body position, but does not capture full chest contact details for pause confirmation."
+      "Camera angle shows upper body and bar path, but lower body (butt lift) is visible"
     ],
-    "summary": "The lifter performs a bench press with no visible motionless pause on the chest before pressing (IPF violation). Overall assessment: The lift is technically sound except for the missing mandatory pause.",
-    "feedback": "Add a deliberate 1-2 second pause at the bottom of the press to meet IPF requirements; this will also improve control and strength development."
+    "summary": "The lifter performs a bench press with no motionless pause on the chest before pressing (touch-and-go), violating IPF rule bp_ipf_no_pause. Other errors are absent.",
+    "feedback": "Add a brief pause at the bottom of the press to ensure compliance with IPF rules; this will also improve control and reduce injury risk."
   }
 }

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "model": "qwen3-vl:32b",
+    "fps": 3.0,
+    "video": "sqstaged032.mp4",
+    "expected": "squat",
+    "host": "http://localhost:11434",
+    "n_frames": 12,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "9f9b0662819a",
+    "status": "ok",
+    "seconds": 893.0
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "not_visible",
+      "sq_ipf_no_lockout": "not_visible",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "visibility_limitations": [
+      "camera angle does not clearly show hip crease vs knee top for depth assessment",
+      "knee extension at lockout is obscured by bar position",
+      "knee alignment during descent is not visible from this angle",
+      "bar path between frames cannot be confirmed due to sparse sampling"
+    ],
+    "summary": "The lifter performs a barbell back squat with the bar on the upper back/shoulders. The descent and ascent phases are visible across the frames; depth at the bottom appears sufficient but cannot be confirmed due to camera angle. No obvious technique faults like uneven bar or knee valgus are evident.",
+    "feedback": "Focus on maintaining consistent bar path alignment and ensuring full hip extension at the top of the squat for optimal lockout."
+  }
+}

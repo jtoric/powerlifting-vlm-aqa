@@ -5,11 +5,11 @@
     "video": "dl017.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11434",
-    "n_frames": 17,
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "b98176132bc4",
+    "video_hash": "25553549cb2c",
     "status": "ok",
-    "seconds": 5.2
+    "seconds": 4.0
   },
   "result": {
     "exercise": {
@@ -27,22 +27,22 @@
       "bp_ipf_no_pause": "present",
       "bp_ipf_butt_lift": "absent",
       "bp_ipf_downward_movement": "present",
-      "bp_ipf_no_lockout": "absent",
+      "bp_ipf_no_lockout": "present",
       "bp_tech_bar_instability": "present",
       "bp_tech_uneven_bar": "not_visible",
       "bp_tech_bounce": "not_visible",
-      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_hitching": "absent",
       "dl_ipf_downward_movement": "present",
-      "dl_ipf_soft_lockout": "absent",
+      "dl_ipf_soft_lockout": "present",
       "dl_tech_rounded_back": "present",
       "dl_tech_bar_drift": "present",
-      "dl_tech_hip_shoot": "present"
+      "dl_tech_hip_shoot": "not_visible"
     },
     "visibility_limitations": [
-      "The lifter's face is not visible in the frames, making it difficult to assess facial expressions or head position.",
-      "Some of the barbell plates are partially obscured by other equipment, which may affect visibility."
+      "The lifter's upper body is not visible across the entire movement, making it difficult to assess certain errors.",
+      "The camera angle does not provide a clear view of the barbell during the ascent phase."
     ],
-    "summary": "This video shows a deadlift repetition where multiple errors were present. The lifter did not achieve an adequate depth during the descent and there was noticeable downward movement on the ascent. Additionally, they failed to lock out their knees at completion of the lift.",
-    "feedback": "To improve this performance, focus on achieving deeper hip flexion without compromising form in the lower back (avoid rounding). Work on maintaining a straight torso throughout the lift by keeping shoulders back and hips squared under load. Addressing bar stability during the ascent will also help prevent wobbling or drifting."
+    "summary": "This video shows an individual performing deadlifts in what appears to be a gym setting. The lifter exhibits several technique faults including insufficient depth (sq_ipf_depth), downward movement during the ascent, and soft lockout at the top position.",
+    "feedback": "To improve this lift, focus on maintaining proper form throughout the entire motion: ensure hips descend below knees before lifting, maintain an upright torso with a neutral spine to avoid rounding back, keep elbows close to body during the press phase (bp_tech_bar_instability), and aim for full extension at both hip and knee joints."
   }
 }

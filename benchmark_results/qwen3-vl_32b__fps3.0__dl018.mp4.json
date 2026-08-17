@@ -5,11 +5,11 @@
     "video": "dl018.mp4",
     "expected": "deadlift",
     "host": "http://localhost:11434",
-    "n_frames": 17,
+    "n_frames": 9,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "4135b5b3fedb",
+    "video_hash": "6e213416eea3",
     "status": "ok",
-    "seconds": 1261.8
+    "seconds": 561.1
   },
   "result": {
     "exercise": {
@@ -38,8 +38,10 @@
       "dl_tech_bar_drift": "absent",
       "dl_tech_hip_shoot": "absent"
     },
-    "visibility_limitations": [],
-    "summary": "The clip shows a single deadlift repetition from start to finish. The lifter maintains proper form with no visible IPF violations or major technique faults in the sampled frames.",
+    "visibility_limitations": [
+      "No significant camera obstruction; side view allows clear observation of bar path and back position."
+    ],
+    "summary": "The clip shows a single deadlift repetition where the lifter descends to the floor, pulls the barbell up in a controlled manner, and achieves full lockout at the top. No IPF rule violations or major technique faults are evident from the provided frames.",
     "feedback": ""
   }
 }

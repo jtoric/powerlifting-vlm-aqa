@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "dl019.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11434",
-    "n_frames": 17,
+    "host": "http://localhost:11435",
+    "n_frames": 14,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "7025d27419f9",
+    "video_hash": "8b2581e1be98",
     "status": "ok",
-    "seconds": 23.1
+    "seconds": 14.2
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Camera angle shows the lifter's back and bar path clearly, allowing assessment of movement without obstruction."
+      "Camera angle shows side view, but all relevant body/bar regions are visible across frames."
     ],
-    "summary": "The clip shows a deadlift repetition where the lifter ascends from the floor to a fully erect position without downward movement of the bar or other technical faults. All IPF rule violations and technique faults are absent based on visible frames.",
+    "summary": "The clip shows a deadlift repetition where the lifter starts from the floor, lifts the bar to full extension with upright posture, and returns to the floor. No IPF violations or technique faults are visible in the provided frames.",
     "feedback": ""
   }
 }

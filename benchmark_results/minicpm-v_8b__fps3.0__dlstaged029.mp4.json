@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "minicpm-v:8b",
+    "fps": 3.0,
+    "video": "dlstaged029.mp4",
+    "expected": "deadlift",
+    "host": "http://localhost:11434",
+    "n_frames": 15,
+    "config_hash": "0df3fc6f7197",
+    "video_hash": "653de95da0d2",
+    "status": "ok",
+    "seconds": 5.3
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "other_name": null,
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_visible",
+      "sq_ipf_downward_movement": "present",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "not_visible",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "present",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "present",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "not_visible",
+      "bp_tech_bounce": "not_visible",
+      "dl_ipf_hitching": "not_visible",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "present",
+      "dl_tech_hip_shoot": "present"
+    },
+    "visibility_limitations": [
+      "The lifter's face is not visible in the frames, making it difficult to assess facial expressions or head position."
+    ],
+    "summary": "This video shows a powerlifter performing a deadlift. The barbell descends and ascends with noticeable movement during both phases of the lift. There are errors present such as insufficient depth (sq_ipf_depth), downward movement during ascent (sq_ipf_downward_movement, bp_ipf_downward_movement), soft lockout at completion (dl_ipf_soft_lockout), rounded back under load (dl_tech_rounded_back), and bar drift away from the body (dl_tech_bar_drift). The lifter's technique could benefit from a more controlled descent with proper depth to avoid hitches, maintaining an upright torso during ascent without excessive movement of the hips or chest, ensuring full extension at lockout, avoiding rounded back posture, and keeping the bar close to the body.",
+    "feedback": "To improve this deadlift performance, focus on achieving deeper hip flexion by lowering lower down into the hole. Maintain a straight torso with shoulders pulled back during ascent without excessive movement of hips or chest. Ensure full extension at lockout while keeping the bar close and stable."
+  }
+}

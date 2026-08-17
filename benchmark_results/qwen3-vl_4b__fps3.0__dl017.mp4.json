@@ -4,12 +4,12 @@
     "fps": 3.0,
     "video": "dl017.mp4",
     "expected": "deadlift",
-    "host": "http://localhost:11435",
-    "n_frames": 17,
+    "host": "http://localhost:11434",
+    "n_frames": 10,
     "config_hash": "0df3fc6f7197",
-    "video_hash": "b98176132bc4",
+    "video_hash": "25553549cb2c",
     "status": "ok",
-    "seconds": 6.5
+    "seconds": 22.2
   },
   "result": {
     "exercise": {
@@ -39,9 +39,9 @@
       "dl_tech_hip_shoot": "absent"
     },
     "visibility_limitations": [
-      "Side view camera angle allows clear observation of bar path and body alignment."
+      "Camera angle does not show the lumbar spine clearly, but lifter's posture indicates no rounding."
     ],
-    "summary": "The lifter executes a deadlift with proper form, maintaining a straight spine and locked knees throughout the lift. No IPF rule violations or technique faults are evident in the provided frames.",
-    "feedback": "Focus on driving through the heels to maintain a smooth ascent and ensure the bar stays aligned along the body path to prevent drift."
+    "summary": "The lifter performs a deadlift with proper lockout and no downward bar movement. The movement is controlled without hip shoot or rounded back.",
+    "feedback": ""
   }
 }
