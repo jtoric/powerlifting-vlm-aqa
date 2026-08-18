@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  18 AUG 2026 14:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  19 AUG 2026 01:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -526,7 +526,7 @@ Underfull \hbox (badness 2435) in paragraph at lines 20--20
 <figure_dataset.jpg, id=11, 2055.68pt x 1541.76pt>
 File: figure_dataset.jpg Graphic file (type jpg)
 <use figure_dataset.jpg>
-Package pdftex.def Info: figure_dataset.jpg  used on input line 100.
+Package pdftex.def Info: figure_dataset.jpg  used on input line 99.
 (pdftex.def)             Requested size: 305.9297pt x 229.44257pt.
 
 
@@ -544,20 +544,20 @@ pt>
 File: ../benchmark_results/eval/figure_diagnostics.pdf Graphic file (type pdf)
 <use ../benchmark_results/eval/figure_diagnostics.pdf>
 Package pdftex.def Info: ../benchmark_results/eval/figure_diagnostics.pdf  used
- on input line 156.
+ on input line 155.
 (pdftex.def)             Requested size: 237.6857pt x 161.9016pt.
 
 
 (../benchmark_results/eval/table_fps.tex)
 
 [5 <../benchmark_results/eval/figure_diagnostics.pdf>]
-Underfull \hbox (badness 1412) in paragraph at lines 191--192
+Underfull \hbox (badness 1412) in paragraph at lines 190--191
 []\T1/ptm/m/it/10 Indiscriminate ab-sten-tion or as-ser-tion. \T1/ptm/m/n/10 Mi
 niCPM-V
  []
 
 
-Underfull \hbox (badness 4492) in paragraph at lines 200--201
+Underfull \hbox (badness 4492) in paragraph at lines 199--200
 []\T1/ptm/m/n/10 We in-tro-duced a rule-grounded, closed-vocabulary
  []
 
@@ -630,7 +630,7 @@ urw/times/utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1
 /urw/times/utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/typ
 e1/urw/times/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (6 pages, 713957 bytes).
+Output written on paper.pdf (6 pages, 713987 bytes).
 PDF statistics:
  102 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

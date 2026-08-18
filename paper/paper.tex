@@ -58,10 +58,9 @@ This paper answers that question empirically, as a pilot study in the strictest 
 
 Our contributions are:
 \begin{itemize}
-  \item a real-world dataset of \StatNVideos{} single-repetition gym videos of the three powerlifts, recorded from twenty lifters and balanced across the lifts, together with a lightweight collection and annotation protocol and tooling;
-  \item the observable, per-lift error taxonomy the dataset is annotated against (nineteen binary items on two levels: IPF rule violations and coaching-level technique faults), designed so that a competition validity verdict can be \emph{derived} from the item marks rather than asked of the model or the annotator;
-  \item a zero-shot benchmark of five open-source VLMs, spanning 4B to 32B parameters, covering lift recognition, per-error detection, derived competition verdicts, and runtime on consumer hardware;
-  \item an analysis of characteristic failure modes, including a systematic ``clean by default'' bias of the strongest models, which perfect lift recognition conceals.
+  \item an observable, per-lift error taxonomy for the three powerlifts (nineteen binary items on two levels: IPF rule violations and coaching-level technique faults), designed so that a competition validity verdict can be \emph{derived} from the item marks rather than asked of the model or the annotator;
+  \item a zero-shot benchmark of five open-source VLMs, spanning 4B to 32B parameters, on a manually annotated real-world dataset of deliberately limited size (\StatNVideos{} single-repetition gym videos from twenty lifters, balanced across the lifts, with the collection and annotation protocol and tooling), covering lift recognition, per-error detection, derived competition verdicts, and runtime on consumer hardware;
+  \item a qualitative analysis of characteristic failure modes, including a systematic ``clean by default'' bias of the strongest models, meant to inform the methodology and design of a future full-scale study.
 \end{itemize}
 
 Our headline result is a sharp dissociation: models that identify the performed lift with perfect or near-perfect accuracy detect almost none of the annotated technique errors in the very same clips. The gap between recognizing \emph{what} is being done and judging \emph{how well} it is being done remains wide; that gap, not exercise recognition, is the target worth attacking.
