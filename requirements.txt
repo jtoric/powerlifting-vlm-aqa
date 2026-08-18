@@ -1,2 +1,7 @@
+# Pipeline (frame extraction + Ollama client)
 ollama
 opencv-python
+
+# Optional: figures from `python evaluate.py --figures`
+# (evaluation itself and annotate.py need only the standard library)
+matplotlib

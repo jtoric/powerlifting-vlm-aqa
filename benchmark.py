@@ -12,7 +12,11 @@ JSONs afterwards. Goal is measurement, not tuning.
 
 Resume: a (model, fps, video) combination whose per-run JSON already exists is
 skipped and its summary row is rebuilt from the saved file, so a crashed or
-interrupted run can simply be restarted. Use --force to re-run everything.
+interrupted run can simply be restarted. A saved run is re-executed when its
+inputs changed: the prompt/schema fingerprint (CONFIG_HASH) or the video file
+content hash stored in its meta no longer match. Results for videos that are
+no longer in labels.csv are deleted at startup (purge_stale_results). Use
+--force to re-run everything unconditionally.
 
 Prerequisites:
     - Ollama running with all models pulled (see README / `ollama pull <model>`).

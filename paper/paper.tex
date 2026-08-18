@@ -19,7 +19,7 @@
 
 \begin{document}
 
-\title{A Real-World Powerlifting Video Benchmark for Action Quality Assessment with Vision-Language Models}
+\title{A Pilot Study of Action Quality Assessment with Vision-Language Models on Powerlifting Video Data}
 
 \author{
 \IEEEauthorblockN{
@@ -54,7 +54,7 @@ Strength training with barbells is among the most widely practiced forms of exer
 
 Automated action quality assessment (AQA) promises to close part of this gap. Most existing AQA systems for exercise rely on explicit pose estimation pipelines or on instrumented, laboratory-style recording setups. Both assumptions break down in an ordinary gym, where occlusion by racks and plates, unpredictable camera angles and poor lighting are the norm. At the same time, large vision-language models (VLMs) have demonstrated increasingly strong general video understanding without task-specific training, and open-weight variants can now run on a single consumer GPU. This raises a practical question: \emph{is the general visual competence of current open-source VLMs already sufficient to judge barbell technique from an ordinary phone video?}
 
-This paper answers that question empirically, in the strictest practical setting: no fine-tuning, no pose estimation front end, no prompt-engineering search, and models small enough to run locally, keeping sensitive training footage on the lifter's own hardware. We make the evaluation target concrete by replacing free-form quality commentary, which is difficult to score, with a closed set of nineteen observable, binary error items derived from the International Powerlifting Federation (IPF) technical rules \cite{ipf2026rulebook} and from common coaching practice. Every model answer is forced into this closed vocabulary by schema-constrained decoding, which makes standard detection metrics directly applicable.
+This paper answers that question empirically, as a pilot study in the strictest practical setting: no fine-tuning, no pose estimation front end, no prompt-engineering search, and models small enough to run locally, keeping sensitive training footage on the lifter's own hardware. We make the evaluation target concrete by replacing free-form quality commentary, which is difficult to score, with a closed set of nineteen observable, binary error items derived from the International Powerlifting Federation (IPF) technical rules \cite{ipf2026rulebook} and from common coaching practice. Every model answer is forced into this closed vocabulary by schema-constrained decoding, which makes standard detection metrics directly applicable.
 
 Our contributions are:
 \begin{itemize}

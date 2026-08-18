@@ -172,10 +172,10 @@ class Handler(BaseHTTPRequestHandler):
 # ---------------------------------------------------------------------------
 
 PAGE = r"""<!doctype html>
-<html lang="hr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>MIPRO anotator</title>
+<title>Lift annotator</title>
 <style>
 :root {
   --bg: #0e1012; --panel: #16191c; --panel2: #1c2024; --line: #2a2f34;
@@ -313,9 +313,9 @@ select, input[type=text] {
       <button id="prev">&#8592;</button>
       <button id="next">&#8594;</button>
     </span>
-    <button id="confirm">Potvrdi &#9166;</button>
-    <span id="toast">spremljeno &#10003;</span>
-    <span id="hint">Q/W/E dizanje &middot; 1-7 greska &middot; Enter potvrdi &middot; &#8592;&#8594; video &middot; S brzina</span>
+    <button id="confirm">Confirm &#9166;</button>
+    <span id="toast">saved &#10003;</span>
+    <span id="hint">Q/W/E lift &middot; 1-7 error &middot; Enter confirm &middot; &#8592;&#8594; video &middot; S speed</span>
   </div>
 </div>
 <script>
@@ -327,7 +327,7 @@ let lift = null;
 const $ = id => document.getElementById(id);
 const CYCLE = {"": "present", "present": "not_visible", "not_visible": ""};
 const LIFT_KEYS = {q: 0, w: 1, e: 2};
-const LIFT_HR = {squat: "&#268;u&#269;anj", bench_press: "Ben&#269;", deadlift: "Deadlift"};
+const LIFT_LABEL = {squat: "Squat", bench_press: "Bench", deadlift: "Deadlift"};
 const LIFT_TAG = {squat: "SQ", bench_press: "BP", deadlift: "DL"};
 
 function isDone(row) {
@@ -352,11 +352,11 @@ function render() {
   const row = S.videos[idx];
   $("liftBtns").innerHTML = S.lifts.map((l, i) =>
     `<button class="lift ${l === lift ? "on" : ""}" data-l="${l}">` +
-    `${LIFT_HR[l]}<span class="key">${"QWE"[i]}</span></button>`).join("");
+    `${LIFT_LABEL[l]}<span class="key">${"QWE"[i]}</span></button>`).join("");
   for (const b of document.querySelectorAll(".lift"))
     b.onclick = () => { if (lift !== b.dataset.l) { lift = b.dataset.l; cur = {}; render(); } };
 
-  $("errors").innerHTML = !lift ? '<span style="color:var(--dim)">Odaberi dizanje (Q/W/E)</span>'
+  $("errors").innerHTML = !lift ? '<span style="color:var(--dim)">Pick the lift (Q/W/E)</span>'
     : S.taxonomy[lift].map((e, i) => {
       const v = cur[e.id] || "";
       const cls = v === "present" ? "present" : v === "not_visible" ? "nv" : "";
@@ -370,7 +370,7 @@ function render() {
     b.onclick = () => cycle(b.dataset.e);
 
   const done = S.videos.filter(isDone).length;
-  $("progress").innerHTML = `<b>${done}</b>/${S.videos.length} anotirano`;
+  $("progress").innerHTML = `<b>${done}</b>/${S.videos.length} annotated`;
   $("filmstrip").innerHTML = S.videos.map((r, i) => {
     const done = isDone(r);
     const tag = LIFT_TAG[r.label] || "?";
@@ -443,7 +443,7 @@ $("next").onclick = () => load(idx + 1);
 fetch("/api/state").then(r => r.json()).then(state => {
   S = state;
   $("angle").innerHTML = S.angles.map(a =>
-    `<option value="${a}">${a || "kut?"}</option>`).join("");
+    `<option value="${a}">${a || "angle?"}</option>`).join("");
   const first = S.videos.findIndex(r => !isDone(r));
   load(first !== -1 ? first : 0);
 });
@@ -462,18 +462,18 @@ def main() -> int:
     init_labels_csv()  # pick up any new videos dropped into data/
     Handler.rows = read_rows()
     if not Handler.rows:
-        print("Nema videa u data/ - ubaci klipove pa pokreni ponovno.", file=sys.stderr)
+        print("No videos in data/ - add clips and run again.", file=sys.stderr)
         return 1
 
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     url = f"http://localhost:{args.port}"
-    print(f"Anotator: {url}  (Ctrl+C za kraj)", file=sys.stderr)
+    print(f"Annotator: {url}  (Ctrl+C to stop)", file=sys.stderr)
     if not args.no_browser:
         webbrowser.open(url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nKraj.", file=sys.stderr)
+        print("\nDone.", file=sys.stderr)
     return 0
 
 

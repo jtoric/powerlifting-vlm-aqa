@@ -22,11 +22,16 @@ and data/labels.csv, and computes per (model, fps):
 
 Outputs (benchmark_results/eval/):
     classification.csv, confusion.csv, per_error_metrics.csv,
-    macro_summary.csv, diagnostics.csv, verdict_agreement.csv;
+    macro_summary.csv, diagnostics.csv, verdict_agreement.csv,
+    staged_recall.csv (recall on staged vs. spontaneous positives);
     LaTeX for the paper (\input-ready, regenerated on every run so the paper
     always shows current numbers): table_main.tex, table_per_error.tex,
-    table_dataset.tex, stats.tex; and, with --figures, f1_heatmap.png
-    (needs matplotlib).
+    table_taxonomy.tex (taxonomy merged with label distribution),
+    table_fps.tex (only when runs at several fps values are loaded),
+    stats.tex (\Stat... macros for numbers used in running text);
+    with --figures (needs matplotlib): figure_diagnostics.pdf/.png
+    (answer composition + cross-lift confusion, Fig. 2 in the paper)
+    and f1_heatmap.png (working figure, not used in the paper).
 
 Usage:
     python evaluate.py

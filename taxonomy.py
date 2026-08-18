@@ -15,10 +15,20 @@ Annotation values (ground truth, per video):
 Model predictions additionally use not_applicable for errors belonging to a
 lift other than the one identified in the clip.
 
+data/labels.csv layout (wide format, one row per single-repetition video):
+    video,label,angle,staged,<19 error columns>
+Columns of the two lifts not shown in a video stay empty (structurally not
+applicable, distinct from not_visible). `staged` is "yes" for repetitions
+whose faults were deliberately demonstrated for the dataset. A competition
+validity verdict is never annotated or asked of a model - it is derived from
+the item marks by derive_ipf_verdict(), identically for ground truth and
+predictions.
+
 CLI:
     python taxonomy.py init   - create/update data/labels.csv with one blank
                                 row per video found in data/, keeping existing
-                                annotations
+                                annotations (lift label guessed from the
+                                sq/bp/dl filename prefix)
 """
 
 import csv

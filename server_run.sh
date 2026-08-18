@@ -2,7 +2,7 @@
 # Runs on the remote server. Called by run_on_server.ps1 over SSH.
 #
 # Two modes, picked automatically:
-#   apptainer - original flow: Ollama + benchmark inside Apptainer images.
+#   apptainer - Ollama + benchmark run inside Apptainer images.
 #   native    - no containers needed: official Ollama tarball in ~/ollama
 #               (GPU works directly through the NVIDIA driver) + user-level
 #               pip for python deps. Used when apptainer is not installed.
@@ -14,23 +14,24 @@ err() { echo -e "\033[31m[$(date '+%H:%M:%S')] ✗ $*\033[0m" >&2; }
 
 REMOTE_DIR="${1:-$HOME/mipropaper}"
 shift || true
-BENCH_ARGS=("$@")   # proslijeđeno u benchmark.py (npr. --force, --models ...)
+BENCH_ARGS=("$@")   # forwarded to benchmark.py (e.g. --force, --models ...)
 
 cd "$REMOTE_DIR"
 
 # ---------------------------------------------------------------------------
-# Cleanup od prethodnog runa
+# Cleanup from a previous run
 # ---------------------------------------------------------------------------
 
-log "Čišćenje starih Ollama procesa (portovi 11434, 11435)..."
+log "Stopping stale Ollama processes (ports 11434, 11435)..."
 pkill -u "$(whoami)" -f "ollama serve" 2>/dev/null || true
 sleep 3
 
-# benchmark_results se NE briše: benchmark.py ima resume (preskače spremljene
-# runove) pa prekinuti run nastavlja gdje je stao. Za svjež run: --force.
+# benchmark_results is deliberately NOT deleted: benchmark.py resumes (skips
+# saved runs), so an interrupted run continues where it stopped. For a fresh
+# run pass --force.
 
 # ---------------------------------------------------------------------------
-# Priprema po modu
+# Per-mode setup
 # ---------------------------------------------------------------------------
 
 if command -v apptainer >/dev/null 2>&1; then
@@ -38,21 +39,21 @@ if command -v apptainer >/dev/null 2>&1; then
 else
     MODE=native
 fi
-log "Mod: $MODE"
+log "Mode: $MODE"
 
 if [ "$MODE" = apptainer ]; then
     OLLAMA_SIF="$HOME/ollama.sif"
     BENCHMARK_SIF="$HOME/benchmark.sif"
 
     if [ ! -f "$OLLAMA_SIF" ]; then
-        log "Pulling ollama image (jednom, može potrajati)..."
+        log "Pulling the ollama image (one-time, may take a while)..."
         apptainer pull "$OLLAMA_SIF" docker://ollama/ollama:latest
-        ok "Ollama image spreman."
+        ok "Ollama image ready."
     fi
     if [ ! -f "$BENCHMARK_SIF" ]; then
-        log "Building benchmark.sif (jednom, ~2 min)..."
+        log "Building benchmark.sif (one-time, ~2 min)..."
         apptainer build --fakeroot "$BENCHMARK_SIF" "$REMOTE_DIR/benchmark.def"
-        ok "benchmark.sif spreman."
+        ok "benchmark.sif ready."
     fi
     mkdir -p "$HOME/.ollama/models"
 
@@ -73,18 +74,18 @@ if [ "$MODE" = apptainer ]; then
 else
     OLLAMA_BIN="$HOME/ollama/bin/ollama"
     if [ ! -x "$OLLAMA_BIN" ]; then
-        log "Preuzimanje Ollama tarballa (jednom, ~1.4 GB)..."
+        log "Downloading the Ollama tarball (one-time, ~1.4 GB)..."
         mkdir -p "$HOME/ollama"
         curl -fL https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64.tar.zst \
             | tar --zstd -x -C "$HOME/ollama"
-        ok "Ollama instaliran u ~/ollama."
+        ok "Ollama installed in ~/ollama."
     fi
 
-    # opencv-python-headless umjesto opencv-python: server nema libGL/X.
+    # opencv-python-headless instead of opencv-python: servers have no libGL/X.
     if ! python3 -c "import ollama, cv2" >/dev/null 2>&1; then
-        log "pip install --user ollama opencv-python-headless (jednom)..."
+        log "pip install --user ollama opencv-python-headless (one-time)..."
         python3 -m pip install --user --quiet ollama opencv-python-headless
-        ok "Python paketi instalirani."
+        ok "Python packages installed."
     fi
 
     start_ollama() {  # $1 = GPU index, $2 = port
@@ -98,29 +99,29 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Ollama serveri — po jedan GPU
+# Ollama servers - one per GPU
 # ---------------------------------------------------------------------------
 
-log "Pokretanje Ollama na GPU 0 (port 11434)..."
+log "Starting Ollama on GPU 0 (port 11434)..."
 start_ollama 0 11434
 PID0=$!
 
-log "Pokretanje Ollama na GPU 1 (port 11435)..."
+log "Starting Ollama on GPU 1 (port 11435)..."
 start_ollama 1 11435
 PID1=$!
 
 trap "kill $PID0 $PID1 2>/dev/null; wait $PID0 $PID1 2>/dev/null" EXIT
 
-log "Čekam oba Ollama servera..."
+log "Waiting for both Ollama servers..."
 until curl -s http://localhost:11434 > /dev/null 2>&1; do sleep 2; done
 until curl -s http://localhost:11435 > /dev/null 2>&1; do sleep 2; done
-ok "Oba Ollama servera su spremna."
+ok "Both Ollama servers are ready."
 
 # ---------------------------------------------------------------------------
 # Benchmark
 # ---------------------------------------------------------------------------
 
-log "Pokretanje benchmarka (2 GPU-a paralelno)..."
+log "Starting the benchmark (2 GPUs in parallel)..."
 run_benchmark
 
-ok "Benchmark završen."
+ok "Benchmark finished."

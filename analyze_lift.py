@@ -12,12 +12,12 @@ Pipeline (one model call):
     format_result()   -> render that JSON as human-readable text
 
 Prerequisites:
-    1. Ollama installed and running, model pulled:  ollama pull gemma4:e4b
+    1. Ollama installed and running, model pulled (e.g. ollama pull qwen3-vl:8b)
     2. pip install ollama opencv-python
 
 Examples:
-    python analyze_lift.py squat.mp4
-    python analyze_lift.py deadlift.mp4 --fps 2 --json
+    python analyze_lift.py data/sq001.mp4 --model qwen3-vl:8b
+    python analyze_lift.py data/dl001.mp4 --fps 3 --json
 """
 
 import argparse
@@ -419,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis.
     """
     parser = argparse.ArgumentParser(
-        description="Analyze powerlifting videos with Gemma 4 (Ollama)."
+        description="Analyze a powerlifting video with a vision-language model (Ollama)."
     )
     parser.add_argument("video", help="Path to the video file")
     parser.add_argument(

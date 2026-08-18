@@ -1,10 +1,10 @@
-﻿# prep_videos.ps1 - normalizira videe u data/ na 1080p/30 H.264 mp4.
+﻿# prep_videos.ps1 - normalize videos in data/ to 1080p/30fps H.264 mp4.
 #
-# Za svaki video u data/ koji NIJE (mp4 + h264 + visina <= 1080 + fps <= 30):
-#   ffmpeg: downscale na max 1080 visine (nikad upscale), -r 30,
-#   libx264 crf 23, bez zvuka (-an)
-#   original se premjesti u raw_videos/ (gitignoreano).
-# Nakon toga pokrenuti: python taxonomy.py init  (počisti stare retke, doda nove).
+# For every video in data/ that is NOT (mp4 + h264 + height <= 1080 + fps <= 30):
+#   ffmpeg: downscale to max 1080 height (never upscale), -r 30,
+#   libx264 crf 23, no audio (-an)
+#   the original is moved to raw_videos/ (gitignored).
+# Afterwards run: python taxonomy.py init  (adds label rows for new videos).
 #
 # Usage: .\prep_videos.ps1 [-DryRun]
 
@@ -23,7 +23,7 @@ function Find-Tool([string]$Name) {
         -Filter "$Name.exe" -Recurse -ErrorAction SilentlyContinue |
         Select-Object -First 1
     if ($hit) { return $hit.FullName }
-    throw "$Name nije pronadjen - instaliraj: winget install -e --id Gyan.FFmpeg"
+    throw "$Name not found - install with: winget install -e --id Gyan.FFmpeg"
 }
 
 $ffmpeg = Find-Tool "ffmpeg"
@@ -48,7 +48,7 @@ foreach ($v in $videos) {
         -of json $v.FullName | ConvertFrom-Json
     $s = $json.streams[0]
     if (-not $s) {
-        Write-Warning "$($v.Name): ffprobe ne vidi video stream, preskacem"
+        Write-Warning "$($v.Name): ffprobe sees no video stream, skipping"
         $failed++
         continue
     }
@@ -67,7 +67,7 @@ foreach ($v in $videos) {
     $outName = [IO.Path]::GetFileNameWithoutExtension($v.Name) + ".mp4"
     $outPath = Join-Path $DataDir $outName
     if (($outName -ne $v.Name) -and (Test-Path $outPath)) {
-        Write-Warning "$($v.Name): cilj $outName vec postoji, preskacem"
+        Write-Warning "$($v.Name): target $outName already exists, skipping"
         $failed++
         continue
     }
@@ -85,7 +85,7 @@ foreach ($v in $videos) {
         -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart `
         -an $tmp
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $tmp)) {
-        Write-Warning "$($v.Name): ffmpeg pukao (exit $LASTEXITCODE)"
+        Write-Warning "$($v.Name): ffmpeg failed (exit $LASTEXITCODE)"
         if (Test-Path $tmp) { Remove-Item $tmp }
         $failed++
         continue
@@ -95,9 +95,9 @@ foreach ($v in $videos) {
     $converted++
 }
 
-$verb = if ($DryRun) { "za konverziju" } else { "konvertirano" }
+$verb = if ($DryRun) { "to convert" } else { "converted" }
 Write-Host ""
-Write-Host "$verb $converted, vec ok $skipped, preskoceno/greske $failed"
+Write-Host "$verb $converted, already ok $skipped, skipped/errors $failed"
 if (-not $DryRun -and $converted -gt 0) {
-    Write-Host "Sada: python taxonomy.py init"
+    Write-Host "Now run: python taxonomy.py init"
 }

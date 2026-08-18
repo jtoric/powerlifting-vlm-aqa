@@ -1,31 +1,40 @@
 ﻿<#
 .SYNOPSIS
-    Deploy the benchmark to a remote GPU server, run it via Apptainer, fetch results.
+    Deploy the benchmark to a remote GPU server, run it, fetch the results.
 
 .DESCRIPTION
-    Windows/PowerShell version using Apptainer instead of Docker (no root required
-    on the server). Uses scp (ships with Windows OpenSSH; no rsync needed).
+    Windows/PowerShell deploy script. Uses scp (ships with Windows OpenSSH;
+    no rsync needed). The server side (server_run.sh) picks Apptainer or a
+    native Ollama install automatically.
 
-    1. Copies code files to the server (always — they are small).
-    2. Copies data/ only if the file count differs from the server.
-    3. Runs server_run.sh on the server (builds images on first run,
-       starts two Ollama instances (one per GPU), runs benchmark.py).
+    1. Copies the code files to the server (always - they are small).
+    2. Copies data/ only if the file count differs from the server;
+       data/labels.csv (annotations) is copied on every run regardless.
+    3. Runs server_run.sh on the server (first run: builds images / installs
+       Ollama, pulls models; then starts one Ollama instance per GPU and runs
+       benchmark.py).
     4. Copies benchmark_results/ back to this machine.
 
-    Server prereqs: Apptainer with fakeroot configured, NVIDIA driver.
+    Server prerequisites: NVIDIA driver, plus either Apptainer (with fakeroot)
+    or plain user-level disk space for a native Ollama install.
 
 .PARAMETER Remote
-    SSH target, e.g. user@host.
+    SSH target, e.g. user@host. Passwordless key auth is required
+    (one-time setup: .\setup_ssh_key.ps1 user@host).
 
 .PARAMETER RemoteDir
     Directory on the server to deploy into. Defaults to ~/mipropaper.
 
+.PARAMETER BenchArgs
+    Extra arguments passed to benchmark.py, e.g. "--force" or
+    "--models qwen3-vl:32b" or "--fps 1 5 --videos sq0*.mp4".
+
 .EXAMPLE
-    .\run_on_server.ps1 korisnik@server.example.com
-    .\run_on_server.ps1 korisnik@gpu-box -RemoteDir /home/korisnik/mipropaper
-    .\run_on_server.ps1 korisnik@gpu-box -Detach     # run u pozadini, laptop se gasi
-    .\run_on_server.ps1 korisnik@gpu-box -Status     # kako napreduje?
-    .\run_on_server.ps1 korisnik@gpu-box -Fetch      # preuzmi rezultate kad je gotovo
+    .\run_on_server.ps1 user@gpu-box
+    .\run_on_server.ps1 user@gpu-box -Detach       # run in background, laptop may sleep
+    .\run_on_server.ps1 user@gpu-box -Status       # progress of a detached run
+    .\run_on_server.ps1 user@gpu-box -Fetch        # download results afterwards
+    .\run_on_server.ps1 user@gpu-box -CleanRemote  # wipe remote data/ + results first
 #>
 
 param(
@@ -34,40 +43,42 @@ param(
 
     [string]$RemoteDir = "~/mipropaper",
 
-    # Dodatni argumenti za benchmark.py, npr. "--force" ili "--models qwen3-vl:8b"
+    # Extra arguments for benchmark.py, e.g. "--force" or "--models qwen3-vl:8b"
     [string]$BenchArgs = "",
 
-    # Deploy + pokreni benchmark pod nohup na serveru pa odmah izađi.
+    # Deploy + start the benchmark under nohup on the server, then exit.
     [switch]$Detach,
 
-    # Samo provjeri stanje pozadinskog runa (pid, broj rezultata, rep loga).
+    # Only report the state of a detached run (process, result count, log tail).
     [switch]$Status,
 
-    # Samo preuzmi benchmark_results/ (bez deploya i bez pokretanja).
+    # Only download benchmark_results/ (no deploy, no run).
     [switch]$Fetch,
 
-    # Prije sinkronizacije obriši remote data/ i benchmark_results/
-    # (potrebno jednom nakon preimenovanja/brisanja videa - scp inače merga).
+    # Delete remote data/ and benchmark_results/ before syncing. REQUIRED once
+    # after renaming or deleting videos: scp merges directories, and the
+    # file-count check below cannot see renames, so stale files would survive
+    # and reappear in the next fetch.
     [switch]$CleanRemote
 )
 
 $ErrorActionPreference = "Stop"
 $StartTime = Get-Date
 
-# Helper functions — opcije su inlinane da rade u svim verzijama PowerShella.
-#   StrictHostKeyChecking=accept-new  — auto-prihvaća novi host key, bez interaktivnog prompta
-#   BatchMode=yes                     — gasi sve interaktivne upite (zahtijeva key auth)
+# Helper functions - ssh options are inlined so they work on every PowerShell.
+#   StrictHostKeyChecking=accept-new  - accept a new host key without prompting
+#   BatchMode=yes                     - no interactive prompts (requires key auth)
 function Invoke-SSH { param([string]$Cmd)
     $out = ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes $Remote $Cmd
     if ($LASTEXITCODE -ne 0) {
-        throw "SSH neuspješan (exit $LASTEXITCODE). Ako je 'Permission denied', pokreni: .\setup_ssh_key.ps1 $Remote"
+        throw "SSH failed (exit $LASTEXITCODE). If 'Permission denied', run: .\setup_ssh_key.ps1 $Remote"
     }
     $out }
 function Invoke-SCP { param([string[]]$Src, [string]$Dest, [switch]$Recurse)
     if ($Recurse) { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q -r $Src $Dest }
     else          { scp -o StrictHostKeyChecking=accept-new -o BatchMode=yes -q    $Src $Dest }
     if ($LASTEXITCODE -ne 0) {
-        throw "SCP neuspješan (exit $LASTEXITCODE): $($Src -join ', ') -> $Dest"
+        throw "SCP failed (exit $LASTEXITCODE): $($Src -join ', ') -> $Dest"
     } }
 
 function Write-Step { param([int]$n, [int]$total, [string]$msg)
@@ -79,44 +90,44 @@ function Write-Skip { param([string]$msg)
 
 function Get-Results {
     Write-Host ""
-    Write-Host "Preuzimanje rezultata..." -ForegroundColor Cyan
+    Write-Host "Downloading results..." -ForegroundColor Cyan
     $remoteResultsExist = (Invoke-SSH "test -d $RemoteDir/benchmark_results && echo yes || echo no").Trim()
     if ($remoteResultsExist -ne "yes") {
-        Write-Host "    GREŠKA: benchmark_results ne postoji na serveru — benchmark nije uspio." -ForegroundColor Red
+        Write-Host "    ERROR: benchmark_results does not exist on the server - the benchmark did not run." -ForegroundColor Red
         exit 1
     }
     New-Item -ItemType Directory -Force -Path "benchmark_results" | Out-Null
     Invoke-SCP @("${Remote}:${RemoteDir}/benchmark_results") "." -Recurse
-    Write-Ok "Rezultati u .\benchmark_results\ (summary.csv)."
+    Write-Ok "Results in .\benchmark_results\ (summary.csv)."
 }
 
-# VAŽNO: Windows ssh.exe + PowerShell 5.1 GUTAJU ugniježđene dvostruke
-# navodnike u argumentima — remote bash naredbe zato NE SMIJU sadržavati
-# dvostruke navodnike ni zagrade izvan $(...). Drži ih quote-free.
-# [s] trik: regex ne matcha vlastitu naredbu koja sadrži taj string.
+# IMPORTANT: Windows ssh.exe + PowerShell 5.1 SWALLOW nested double quotes in
+# arguments - remote bash commands must therefore contain NO double quotes and
+# no parentheses outside $(...). Keep them quote-free.
+# The [s] trick: the regex does not match the probe's own command line.
 $probeRunning = 'if pgrep -f [s]erver_run.sh >/dev/null 2>&1; then echo yes; else echo no; fi'
 
 # ---------------------------------------------------------------------------
-# -Status / -Fetch: bez deploya, samo pogled/preuzimanje
+# -Status / -Fetch: no deploy, just inspect / download
 # ---------------------------------------------------------------------------
 if ($Status) {
     $cmd = "cd $RemoteDir 2>/dev/null || exit 0; " +
-        'echo === STANJE ===; pgrep -af [s]erver_run.sh || echo nije aktivan; ' +
-        'echo === Gotovih JSON rezultata ===; ls benchmark_results/*.json 2>/dev/null | wc -l; ' +
-        'echo === bench.log, zadnjih 10 linija ===; tail -n 10 bench.log 2>/dev/null || echo nema bench.log'
+        'echo === STATE ===; pgrep -af [s]erver_run.sh || echo not running; ' +
+        'echo === Finished JSON results ===; ls benchmark_results/*.json 2>/dev/null | wc -l; ' +
+        'echo === bench.log, last 10 lines ===; tail -n 10 bench.log 2>/dev/null || echo no bench.log'
     Invoke-SSH $cmd | Write-Host
     exit 0
 }
 if ($Fetch) {
     $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
     if ($running -eq "yes") {
-        Write-Skip "Run još traje — preuzimam djelomične rezultate (resume ih kasnije dovrši)."
+        Write-Skip "Run still in progress - downloading partial results (resume finishes them later)."
     }
     Get-Results
     exit 0
 }
 
-# Code files — always copy (tiny, <100 KB total)
+# Code files - always copied (tiny, <100 KB total)
 $codeFiles = @(
     "analyze_lift.py",
     "benchmark.py",
@@ -128,62 +139,62 @@ $codeFiles = @(
 )
 
 # ---------------------------------------------------------------------------
-Write-Step 1 4 "Priprema remote direktorija"
+Write-Step 1 4 "Preparing remote directory"
 Invoke-SSH "mkdir -p $RemoteDir"
-Write-Ok "Direktorij spreman: $RemoteDir"
+Write-Ok "Directory ready: $RemoteDir"
 
 if ($CleanRemote) {
     $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
     if ($running -eq "yes") {
-        Write-Host "    GREŠKA: benchmark trenutno radi na serveru — ne brišem. (-Status za detalje)" -ForegroundColor Red
+        Write-Host "    ERROR: a benchmark is currently running on the server - not deleting. (-Status for details)" -ForegroundColor Red
         exit 1
     }
     Invoke-SSH "rm -rf $RemoteDir/data $RemoteDir/benchmark_results"
-    Write-Ok "Remote data/ i benchmark_results/ obrisani."
+    Write-Ok "Remote data/ and benchmark_results/ deleted."
 }
 
 # ---------------------------------------------------------------------------
-Write-Step 2 4 "Kopiranje koda ($($codeFiles.Count) fajlova)"
+Write-Step 2 4 "Copying code ($($codeFiles.Count) files)"
 Invoke-SCP $codeFiles "${Remote}:${RemoteDir}/"
-Write-Ok "Kod kopiran."
+Write-Ok "Code copied."
 
 # ---------------------------------------------------------------------------
-Write-Step 3 4 "Provjera data/"
+Write-Step 3 4 "Checking data/"
 $localCount = (Get-ChildItem "data" -File -Recurse -ErrorAction SilentlyContinue).Count
 $remoteCount = [int](Invoke-SSH "find $RemoteDir/data -type f 2>/dev/null | wc -l")
 
 if ($localCount -ne $remoteCount) {
-    Write-Host "    Kopiranje data/ (lokalno: $localCount, server: $remoteCount)..." -ForegroundColor Cyan
+    Write-Host "    Copying data/ (local: $localCount, server: $remoteCount)..." -ForegroundColor Cyan
     Invoke-SCP @("data") "${Remote}:${RemoteDir}/" -Recurse
-    Write-Ok "data/ sinkroniziran ($localCount fajlova)."
+    Write-Ok "data/ synced ($localCount files)."
 } else {
-    Write-Skip "data/ preskočen — $localCount fajlova nepromijenjeno."
-    # Broj fajlova ne hvata izmjene sadržaja — labels.csv (anotacije) se zato
-    # kopira uvijek, sitan je.
+    Write-Skip "data/ skipped - $localCount files unchanged."
+    # A file count cannot see content changes - labels.csv (the annotations)
+    # is therefore always copied; it is tiny.
     if (Test-Path "data/labels.csv") {
         Invoke-SCP @("data/labels.csv") "${Remote}:${RemoteDir}/data/"
-        Write-Ok "data/labels.csv osvježen."
+        Write-Ok "data/labels.csv refreshed."
     }
 }
 
 # ---------------------------------------------------------------------------
-Write-Step 4 4 "Pokretanje benchmarka na serveru"
+Write-Step 4 4 "Starting the benchmark on the server"
 if ($Detach) {
     $running = (Invoke-SSH "cd $RemoteDir 2>/dev/null; $probeRunning").Trim()
     if ($running -eq "yes") {
-        Write-Host "    GREŠKA: benchmark već radi na serveru. (-Status za detalje)" -ForegroundColor Red
+        Write-Host "    ERROR: a benchmark is already running on the server. (-Status for details)" -ForegroundColor Red
         exit 1
     }
     $cmd = "cd $RemoteDir && nohup bash server_run.sh $RemoteDir $BenchArgs > bench.log 2>&1 < /dev/null " +
         '& echo $! > bench.pid; sleep 1; echo pid:; cat bench.pid'
     Invoke-SSH $cmd | Write-Host
-    Write-Ok "Benchmark radi u pozadini na serveru — laptop se smije ugasiti."
+    Write-Ok "Benchmark running in the background on the server - this machine may shut down."
     Write-Host ""
-    Write-Host "Provjera:    .\run_on_server.ps1 $Remote -Status" -ForegroundColor Cyan
-    Write-Host "Preuzimanje: .\run_on_server.ps1 $Remote -Fetch" -ForegroundColor Cyan
+    Write-Host "Progress:  .\run_on_server.ps1 $Remote -Status" -ForegroundColor Cyan
+    Write-Host "Download:  .\run_on_server.ps1 $Remote -Fetch" -ForegroundColor Cyan
     exit 0
 }
-Write-Host "    (prvi put: build benchmark.sif + pull modeli — može trajati dulje)" -ForegroundColor Yellow
+Write-Host "    (first run: image build / Ollama install + model pulls - may take a while)" -ForegroundColor Yellow
 Invoke-SSH "bash $RemoteDir/server_run.sh $RemoteDir $BenchArgs"
 
 # ---------------------------------------------------------------------------
@@ -191,4 +202,4 @@ Get-Results
 
 $elapsed = [int]((Get-Date) - $StartTime).TotalSeconds
 Write-Host ""
-Write-Host "Gotovo za ${elapsed}s." -ForegroundColor Green
+Write-Host "Done in ${elapsed}s." -ForegroundColor Green
