@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5",
+    "fps": 3.0,
+    "video": "bp021.mp4",
+    "n_frames": 14,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "confidence": 0.99
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "present",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Maximal bench press attempt with a hovering spotter. The bar pauses on the chest for several frames, but the ascent then stalls into a very slow grind and the spotter visibly places both hands on the bar and assists it through the mid-range up to the finish. No downward bar movement or bounce is visible, but the press is clearly unstable and not completed unaided.",
+    "feedback": "The weight was above what could be pressed cleanly; reduce the load until the mid-range sticking point can be passed without spotter assistance."
+  }
+}

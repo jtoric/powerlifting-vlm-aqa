@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "sq004.mp4",
+    "n_frames": 12,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "absent",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Front-angled view of a heavy squat with knee sleeves and belt. The bottom (frames 6-7) is clearly below parallel, the ascent is continuous and the lifter finishes standing tall with knees locked. The bar stays level and the knees stay pushed out over the feet.",
+    "feedback": ""
+  }
+}

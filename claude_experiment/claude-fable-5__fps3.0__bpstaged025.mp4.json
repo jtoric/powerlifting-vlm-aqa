@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5",
+    "fps": 3.0,
+    "video": "bpstaged025.mp4",
+    "n_frames": 12,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "confidence": 0.99
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Bench press filmed from the hip end. The bar is lowered and rests on the chest across roughly three frames, but during the ascent one side of the bar rises well ahead of the other, leaving the bar clearly tilted through the middle of the press before it levels out at lockout. Hips stay down and the press finishes with elbows extended.",
+    "feedback": "The bar tilts markedly during the ascent; drill an even, simultaneous drive with both arms, possibly with a lighter load or a controlled tempo press."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "dlstaged027.mp4",
+    "n_frames": 19,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "present",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "summary": "Side-view deadlift with a rounded upper back off the floor. Above the knees the lift stalls for several frames with the torso still hinged; the bar visibly sinks back down a few centimetres on the thighs before the lifter grinds it up to a full erect lockout. Bar stays close to the body and the finish is complete.",
+    "feedback": "Once the bar passes the knees keep driving the hips forward without letting the bar settle back down; any downward movement invalidates the attempt."
+  }
+}

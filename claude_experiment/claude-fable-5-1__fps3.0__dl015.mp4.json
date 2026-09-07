@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "dl015.mp4",
+    "n_frames": 11,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 0.99
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "summary": "Sumo-stance deadlift viewed from a front-side angle. The bar rises smoothly from the floor to a full standing lockout with knees locked and shoulders back, is held for several frames, then lowered. The back stays neutral and the bar tracks close to the body.",
+    "feedback": "Clean rep; keep the same tight bar path and full hip extension at the top."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "bp021.mp4",
+    "n_frames": 14,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "confidence": 0.99
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "not_visible",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "absent",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "absent",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Heavy bench press with Eleiko plates and a spotter. The bar pauses on the chest in frames 6-7, then stalls just above it while the spotter puts both hands on the bar (from frame 8 on) and helps guide it through a slow ascent to full extension in frame 14. No downward movement or tilt is visible, but the press is clearly spotter-assisted, which would not count in competition; the lifter's hips are largely hidden by the viewing angle.",
+    "feedback": "The load was above what could be pressed unassisted; reduce the weight to keep reps clean and pause-legal without spotter contact."
+  }
+}

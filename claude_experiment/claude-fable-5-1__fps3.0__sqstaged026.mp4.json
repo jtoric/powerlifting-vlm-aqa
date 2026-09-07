@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "sqstaged026.mp4",
+    "n_frames": 10,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "absent",
+      "sq_tech_uneven_bar": "absent",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Side-view back squat with a fast descent to a deep bottom position (frames 4-5, hips near the level of the rack safeties) and a continuous ascent to an upright, locked finish. The forward torso lean on the way up mirrors the descent rather than exceeding it, and the bar tracks upward without any dip. Knee valgus cannot be judged from this angle.",
+    "feedback": ""
+  }
+}

@@ -1,0 +1,25 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Item (positives) & Claude & Qwen-32B & Qwen-8B & Qwen-4B & MiniCPM & Gemma \\
+\midrule
+\multicolumn{7}{l}{\textit{Squat}} \\
+\quad depth [IPF] (12) & \textbf{0.42} & -- & -- & -- & -- & -- \\
+\quad downward movement [IPF] (2) & \textbf{0.67} & -- & -- & -- & 0.12 & -- \\
+\quad knee valgus [tech] (7) & -- & -- & -- & -- & -- & 0.40 \\
+\quad hip shoot [tech] (3) & \textbf{0.55} & -- & -- & -- & -- & -- \\
+\multicolumn{7}{l}{\textit{Bench press}} \\
+\quad no pause [IPF] (8) & \textbf{0.46} & 0.40 & 0.41 & 0.42 & 0.26 & 0.40 \\
+\quad downward movement [IPF] (4) & \textbf{0.67} & -- & -- & -- & 0.24 & -- \\
+\quad no lockout [IPF] (2) & -- & -- & -- & -- & 0.11 & -- \\
+\quad bar instability [tech] (2) & -- & -- & -- & -- & 0.06 & -- \\
+\quad uneven bar [tech] (3) & \textbf{0.50} & -- & -- & -- & 0.15 & -- \\
+\multicolumn{7}{l}{\textit{Deadlift}} \\
+\quad hitching [IPF] (3) & \textbf{0.67} & -- & -- & -- & 0.40 & -- \\
+\quad downward movement [IPF] (2) & \textbf{0.50} & -- & -- & -- & 0.13 & -- \\
+\quad soft lockout [IPF] (6) & \textbf{0.25} & -- & -- & -- & 0.24 & -- \\
+\quad rounded back [tech] (3) & \textbf{0.40} & -- & -- & -- & 0.27 & -- \\
+\quad hip shoot [tech] (7) & \textbf{0.43} & -- & -- & -- & 0.36 & -- \\
+\midrule
+items with F1 $>$ 0 (of 19) & 11 & 1 & 1 & 1 & 11 & 2 \\
+\bottomrule
+\end{tabular}

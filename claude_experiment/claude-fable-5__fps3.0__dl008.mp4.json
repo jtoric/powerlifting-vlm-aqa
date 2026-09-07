@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5",
+    "fps": 3.0,
+    "video": "dl008.mp4",
+    "n_frames": 11,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "absent",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "summary": "A female lifter performs a conventional deadlift viewed from a front-side angle. The bar rises smoothly from the floor past the knees to a fully erect lockout with knees straight and shoulders back, then is lowered under control. The back stays fairly neutral and the bar remains close to the legs throughout.",
+    "feedback": "Solid, controlled repetition; keep the bar tight to the shins off the floor as you already do."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5",
+    "fps": 3.0,
+    "video": "bpstaged031.mp4",
+    "n_frames": 10,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "bench_press",
+      "confidence": 0.97
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "absent",
+      "bp_ipf_butt_lift": "absent",
+      "bp_ipf_downward_movement": "absent",
+      "bp_ipf_no_lockout": "not_visible",
+      "bp_tech_bar_instability": "absent",
+      "bp_tech_uneven_bar": "present",
+      "bp_tech_bounce": "absent",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Bench press with a visible pause on the chest of several frames, followed by an asymmetric press: the far arm reaches full extension while the near arm lags with the elbow still bent, and the bar tilts progressively toward the camera side in the last frames. The clip ends before both elbows are seen locked, so completion of the lockout cannot be judged.",
+    "feedback": "Press both arms at the same rate and keep the bar level; the lagging near-side arm lets the bar tilt at the top."
+  }
+}

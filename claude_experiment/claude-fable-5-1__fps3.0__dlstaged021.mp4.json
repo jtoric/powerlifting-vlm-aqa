@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "dlstaged021.mp4",
+    "n_frames": 17,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "present",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "present"
+    },
+    "summary": "Light conventional deadlift viewed from a front-side angle. The lifter starts with hips high and the knees straighten almost completely before the bar leaves the floor, with the head down and the upper back visibly rounded through the first pull. At the top the shoulders stay slumped forward and the torso never fully opens up, so the finish is not an erect lockout, though the bar rises without hitch or reversal.",
+    "feedback": "Set the hips lower, lift the chest and brace the back before pulling, then finish by driving the hips through and pulling the shoulders back."
+  }
+}

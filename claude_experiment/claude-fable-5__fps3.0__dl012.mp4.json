@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5",
+    "fps": 3.0,
+    "video": "dl012.mp4",
+    "n_frames": 18,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 0.96
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "present",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "absent"
+    },
+    "summary": "A male lifter performs a deadlift in a small gym, viewed from the side. During the pull the upper back is visibly rounded, with the shoulders slumped forward over the bar, although he still reaches a full erect lockout that he holds for several frames before lowering. The ascent itself is continuous with no hitching.",
+    "feedback": "Set your lats and chest before the pull to keep the thoracic spine flatter; think 'proud chest' off the floor."
+  }
+}

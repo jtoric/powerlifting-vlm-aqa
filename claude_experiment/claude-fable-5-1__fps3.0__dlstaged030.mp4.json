@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "dlstaged030.mp4",
+    "n_frames": 14,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "deadlift",
+      "confidence": 1.0
+    },
+    "errors": {
+      "sq_ipf_depth": "not_applicable",
+      "sq_ipf_downward_movement": "not_applicable",
+      "sq_ipf_no_lockout": "not_applicable",
+      "sq_tech_knee_valgus": "not_applicable",
+      "sq_tech_hip_shoot": "not_applicable",
+      "sq_tech_uneven_bar": "not_applicable",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "absent",
+      "dl_ipf_downward_movement": "absent",
+      "dl_ipf_soft_lockout": "absent",
+      "dl_tech_rounded_back": "not_visible",
+      "dl_tech_bar_drift": "absent",
+      "dl_tech_hip_shoot": "present"
+    },
+    "summary": "Front-oblique view of a conventional deadlift. As the bar leaves the floor the knees straighten almost completely while the bar is still just above the floor and the torso stays near horizontal, so the hips shoot up early and the pull becomes a stiff-legged hinge. The bar then rises continuously to a fully erect finish with shoulders back and knees locked, and is lowered under control.",
+    "feedback": "Keep the hips down and push the floor away with the legs so the chest and hips rise together off the floor."
+  }
+}

@@ -129,6 +129,15 @@ own Ollama hosts; per-clip latency and the occasional unterminated-reasoning
 failure of the smaller Qwen models will vary with hardware, but the metrics
 are deterministic given the saved answers.
 
+## Side experiment: a frontier model on the same protocol
+
+`claude_experiment/` holds an exploratory run **not included in the paper**:
+Claude (Anthropic) judged all 100 clips through the identical frame-sampling
+protocol and checklist, via blind fresh-context sessions. Per-video answers
+are stored in the benchmark's JSON format; `claude_experiment/protocol.md`
+documents parity, blindness, caveats and the results (macro-F1 0.29 vs.
+0.02–0.12 for the open models; the gap narrows but does not close).
+
 ## License
 
 Code is released under the MIT License (see `LICENSE`). The video clips in

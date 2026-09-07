@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "claude-fable-5-1",
+    "fps": 3.0,
+    "video": "sq017.mp4",
+    "n_frames": 11,
+    "seconds": "",
+    "status": "ok",
+    "note": "judged by fresh-context subagents from the same frame-sampling protocol; see protocol.md"
+  },
+  "result": {
+    "exercise": {
+      "label": "squat",
+      "confidence": 0.98
+    },
+    "errors": {
+      "sq_ipf_depth": "absent",
+      "sq_ipf_downward_movement": "absent",
+      "sq_ipf_no_lockout": "absent",
+      "sq_tech_knee_valgus": "not_visible",
+      "sq_tech_hip_shoot": "present",
+      "sq_tech_uneven_bar": "not_visible",
+      "bp_ipf_no_pause": "not_applicable",
+      "bp_ipf_butt_lift": "not_applicable",
+      "bp_ipf_downward_movement": "not_applicable",
+      "bp_ipf_no_lockout": "not_applicable",
+      "bp_tech_bar_instability": "not_applicable",
+      "bp_tech_uneven_bar": "not_applicable",
+      "bp_tech_bounce": "not_applicable",
+      "dl_ipf_hitching": "not_applicable",
+      "dl_ipf_downward_movement": "not_applicable",
+      "dl_ipf_soft_lockout": "not_applicable",
+      "dl_tech_rounded_back": "not_applicable",
+      "dl_tech_bar_drift": "not_applicable",
+      "dl_tech_hip_shoot": "not_applicable"
+    },
+    "summary": "Rear-oblique side view of a back squat in a rack. The lifter starts upright, sinks well below parallel (frames 6-7), then on the ascent the hips rise first and the torso folds forward markedly (frames 8-9) before she stands up to a locked finish (frame 11). The bar rises continuously; the oblique angle prevents a reliable judgement of knee tracking and bar tilt.",
+    "feedback": "Keep the chest up and drive the bar straight up out of the bottom instead of letting the hips lead; a slightly slower, more controlled bottom position will help."
+  }
+}
