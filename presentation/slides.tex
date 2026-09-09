@@ -15,7 +15,12 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning}
 \usepackage{pgfpages}
-% \setbeameroption{show notes on second screen=right}   % presenter view
+% Notes build (slides_notes.pdf, slide left + notes right): make notes
+\ifdefined\SHOWNOTES
+  \setbeameroption{show notes on second screen=right}
+  \setbeamertemplate{note page}[plain]
+  \setbeamerfont{note page}{size=\large}
+\fi
 
 % --- one accent colour (the "present" red of the diagnostics figure) ---
 \definecolor{accent}{HTML}{B2182B}
