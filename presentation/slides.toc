@@ -1,6 +1,6 @@
 \beamer@sectionintoc {1}{Why}{2}{0}{1}
-\beamer@sectionintoc {2}{Dataset and taxonomy}{6}{0}{2}
-\beamer@sectionintoc {3}{Method}{9}{0}{3}
-\beamer@sectionintoc {4}{Results}{12}{0}{4}
-\beamer@sectionintoc {5}{Bonus: a frontier model on the same protocol}{19}{0}{5}
-\beamer@sectionintoc {6}{Wrap-up}{23}{0}{6}
+\beamer@sectionintoc {2}{Dataset and taxonomy}{4}{0}{2}
+\beamer@sectionintoc {3}{Method}{7}{0}{3}
+\beamer@sectionintoc {4}{Results}{8}{0}{4}
+\beamer@sectionintoc {5}{Bonus: a frontier model on the same protocol}{12}{0}{5}
+\beamer@sectionintoc {6}{Wrap-up}{15}{0}{6}

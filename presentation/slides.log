@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  7 SEP 2026 04:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  9 SEP 2026 02:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -902,9 +902,49 @@ Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 Package beamerthememetropolis Warning: You need to compile with XeLaTeX or LuaL
 aTeX to use the Fira fonts on input line 95.
 
-)) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
-Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
+)) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
 )
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
+16.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
+File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+))
 (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks50
@@ -955,6 +995,8 @@ Package: pgfpages 2011/01/05 ver 0.02
 \pgfphysicalwidth=\dimen335
 \pgfpages@shipoutbox=\box83
 )
+Package hyperref Info: Option `colorlinks' set `false' on input line 32.
+
 (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
@@ -962,24 +1004,24 @@ File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
 ) (slides.aux)
 \openout1 = `slides.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1041,68 +1083,57 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 38.
+Package hyperref Info: Link coloring OFF on input line 48.
  (slides.out) (slides.out)
 \@outlinefile=\write5
 \openout5 = `slides.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 38.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 48.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 38.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 48.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 48.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 48.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 38.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 38.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 48.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 38.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 38.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 38.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 48.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 38.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 38.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 38.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 48.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 38.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 38.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 38.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 48.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 38.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 38.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 48.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 38.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 48.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 38.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 38.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 38.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 38.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 38.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 38.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 38.
-LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 38
-.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  T1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 38
-.
-LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `bold' on input line 38.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 38
-.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
-ut line 38.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 48.
 
 (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-
 basic-dictionary-English.dict
@@ -1128,80 +1159,192 @@ Dictionary: translator-numbers-dictionary, Language: English
 theorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 ) (slides.nav)
-LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
+50.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
+File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
+0.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+50.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+50.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 50.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 50.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 50.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
 
 
 (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
 
 
 (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
-ut line 40.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 50.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 50.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 50.
+LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 
+50.
 
-(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/sansmathaccent\ot1math
-kerncmss.fd
-File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
-thkerncmss.
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmss.fd
+File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \vbox (15.63992pt too high) detected at line 40
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 50.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 50.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 50.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 50.
+
+Overfull \vbox (15.63992pt too high) detected at line 50
  []
 
 
 
 [1
 
-{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Zvi
+jer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/Zvijer
+/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
 
 [2
 
 ]
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <14.4> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 105.
+
 
 [3
 
 ]
-
-[4
-
-]
-
-[5
-
-]
-
-[6
-
-]
-<figure_dataset.jpg, id=80, 2055.68pt x 1541.76pt>
+<figure_dataset.jpg, id=57, 2055.68pt x 1541.76pt>
 File: figure_dataset.jpg Graphic file (type jpg)
 <use figure_dataset.jpg>
 Package pdftex.def Info: figure_dataset.jpg  used on input line 125.
 (pdftex.def)             Requested size: 199.1693pt x 149.36234pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 125.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 125.
 
+
+[4
+
+{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc
+}{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc} <
+./figure_dataset.jpg>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+53.
+
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+[5
+
+]
+<stills/sqstaged032.jpg, id=73, 1216.545pt x 401.5pt>
+File: stills/sqstaged032.jpg Graphic file (type jpg)
+<use stills/sqstaged032.jpg>
+Package pdftex.def Info: stills/sqstaged032.jpg  used on input line 167.
+(pdftex.def)             Requested size: 191.20082pt x 63.10179pt.
+<stills/bpstaged030.jpg, id=75, 1216.545pt x 401.5pt>
+File: stills/bpstaged030.jpg Graphic file (type jpg)
+<use stills/bpstaged030.jpg>
+Package pdftex.def Info: stills/bpstaged030.jpg  used on input line 167.
+(pdftex.def)             Requested size: 191.20082pt x 63.10179pt.
+<stills/sqstaged023.jpg, id=77, 1216.545pt x 401.5pt>
+File: stills/sqstaged023.jpg Graphic file (type jpg)
+<use stills/sqstaged023.jpg>
+Package pdftex.def Info: stills/sqstaged023.jpg  used on input line 167.
+(pdftex.def)             Requested size: 191.20082pt x 63.10179pt.
+<stills/dlstaged024.jpg, id=79, 1216.545pt x 401.5pt>
+File: stills/dlstaged024.jpg Graphic file (type jpg)
+<use stills/dlstaged024.jpg>
+Package pdftex.def Info: stills/dlstaged024.jpg  used on input line 167.
+(pdftex.def)             Requested size: 191.20082pt x 63.10179pt.
+
+
+[6
+
+{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc
+} <./stills/sqstaged032.jpg> <./stills/bpstaged030.jpg> <./stills/sqstaged023.j
+pg> <./stills/dlstaged024.jpg>]
 
 [7
 
- <./figure_dataset.jpg>]
+] (tables/table_main.tex
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 2.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 2.
+)
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 233.
+
+
 
 [8
 
 ]
+<figure_diagnostics.pdf, id=100, 249.3315pt x 169.8345pt>
+File: figure_diagnostics.pdf Graphic file (type pdf)
+<use figure_diagnostics.pdf>
+Package pdftex.def Info: figure_diagnostics.pdf  used on input line 253.
+(pdftex.def)             Requested size: 199.1693pt x 135.66563pt.
 
-[9
-
-]
-Overfull \vbox (7.87668pt too high) detected at line 179
+Overfull \vbox (5.28188pt too high) detected at line 253
  []
 
 
 
+[9
+
+ <./figure_diagnostics.pdf>]
+
 [10
 
 ]
+LaTeX Font Info:    Calculating math sizes for size <22> on input line 306.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <22> on input line 306.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <15.39993> on input line 306.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <11> on input line 306.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <22> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 306.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15.39993> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 306.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 306.
+
 
 [11
 
@@ -1209,96 +1352,36 @@ Overfull \vbox (7.87668pt too high) detected at line 179
 
 [12
 
-]
+] (tables/claude_summary.tex)
+Overfull \vbox (2.01584pt too high) detected at line 342
+ []
 
-LaTeX Font Warning: Font shape `T1/cmss/m/n' in size <34> not available
-(Font)              size <35.83> substituted on input line 228.
 
-
-LaTeX Font Warning: Font shape `T1/cmss/bx/n' in size <34> not available
-(Font)              size <35.83> substituted on input line 228.
-
-(tables/table_main.tex)
 
 [13
 
-]
-<figure_diagnostics.pdf, id=130, 249.3315pt x 169.8345pt>
-File: figure_diagnostics.pdf Graphic file (type pdf)
-<use figure_diagnostics.pdf>
-Package pdftex.def Info: figure_diagnostics.pdf  used on input line 246.
-(pdftex.def)             Requested size: 199.1693pt x 135.66563pt.
+] (tables/claude_per_error.tex)
+Overfull \vbox (23.14674pt too high) detected at line 350
+ []
+
 
 
 [14
 
- <./figure_diagnostics.pdf>]
+]
 
 [15
 
-] (tables/table_fps.tex)
-Overfull \hbox (1.75386pt too wide) in paragraph at lines 3--291
- [] 
- []
-
-
+]
 
 [16
 
 ]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 405.
+
 
 [17
-
-]
-
-[18
-
-]
-
-[19
-
-]
-
-[20
-
-] (tables/claude_summary.tex)
-Overfull \vbox (16.02486pt too high) detected at line 364
- []
-
-
-
-[21
-
-] (tables/claude_per_error.tex)
-Overfull \vbox (23.0416pt too high) detected at line 372
- []
-
-
-
-[22
-
-]
-
-[23
-
-]
-
-[24
-
-]
-Overfull \vbox (8.06367pt too high) detected at line 399
- []
-
-
-
-[25
-
-]
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 407.
-
-
-[26
 
 ]
 \tf@nav=\write6
@@ -1315,55 +1398,38 @@ LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
  ***********
-
-
-LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 1.83pt have occurred.
-
 Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: 7CEF365CE45741C6552DF51288AC8794;720.
  ) 
 Here is how much of TeX's memory you used:
- 26274 strings out of 468130
- 535418 string characters out of 5430149
- 908221 words of memory out of 5000000
- 54270 multiletter control sequences out of 15000+600000
- 657879 words of font info for 111 fonts, out of 8000000 for 9000
+ 26406 strings out of 468130
+ 537438 string characters out of 5430149
+ 910252 words of memory out of 5000000
+ 54400 multiletter control sequences out of 15000+600000
+ 760017 words of font info for 133 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,14n,123p,1931b,895s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
-t1440.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
-600\ecsx0800.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
-/ec/dpi600\ecsi0800.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/j
-knappen/ec/dpi600\ecsi1095.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/l
-jfour/jknappen/ec/dpi600\ecsi1000.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/jknappen/ec/dpi600\tcss0900.pk> <C:\Users\Zvijer\AppData\Local\MiK
-TeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0900.pk> <C:\Users\Zvijer\AppData\Lo
-cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx3583.pk> <C:\Users\Zvijer\App
-Data\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecso1200.pk> <C:\Users\Zvi
-jer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Us
-ers\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk>
- <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1
-000.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\ecsi1440.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/e
-c/dpi600\ecsx1095.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jkn
-appen/ec/dpi600\ecss1095.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljf
-our/jknappen/ec/dpi600\tcss1095.pk> <C:\Users\Zvijer\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\Zvijer\AppData\Local\MiKTe
-X\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\Users\Zvijer\AppData\Loca
-l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0600.pk> <C:\Users\Zvijer\AppDa
-ta\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcss1000.pk> <C:\Users\Zvije
-r\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0700.pk> <C:\User
-s\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1000.pk> <
-C:\Users\Zvijer\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx144
-0.pk><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmmi8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmss10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on slides.pdf (26 pages, 887480 bytes).
+ 128i,14n,123p,1949b,895s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.p
+fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.
+pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.
+pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10
+.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8
+.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss9
+.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssb
+o10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+ssbx10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm
+/lmsso10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmsso12.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/lm/lmsso8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmsso9.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmsy10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/lm/lmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/lm/lmtk10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/lm/lmtt10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/lm/lmtt9.pfb>
+Output written on slides.pdf (17 pages, 1403871 bytes).
 PDF statistics:
- 961 PDF objects out of 1000 (max. 8388607)
- 59 named destinations out of 1000 (max. 500000)
- 101 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 298 PDF objects out of 1000 (max. 8388607)
+ 41 named destinations out of 1000 (max. 500000)
+ 121 words of extra memory for PDF output out of 10000 (max. 10000000)
 
