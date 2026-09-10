@@ -1,9 +1,11 @@
 % MIPRO Robotics 2026, Zadar - Friday 11 Sept 2026, 09:40-10:00
 % Session: AI and Machine Learning in Robotics (2), Room 01
-% Build: pdflatex slides.tex (x2)   |   notes: uncomment \setbeameroption below
-% Videos: slide "What the faults look like" links to videos/*.mp4 (relative to the
-%         PDF; keep the folder next to slides.pdf). Have the four clips open in a
-%         player as a fallback if the viewer blocks "run:" links.
+% Build: pdflatex slides.tex (x2)   |   notes: make notes (slides_notes.pdf)
+% Videos: slide "What a fault looks like" links to videos/sqstaged032.mp4 (relative
+%         to the PDF; keep the folder next to slides.pdf). Have the clip open in a
+%         player as a fallback if the viewer blocks "run:" links. The other three
+%         clips in videos/ (sqstaged023 valgus, bpstaged030 no pause, dlstaged024
+%         hitching) are backup material for questions.
 \documentclass[aspectratio=169, 11pt]{beamer}
 \usetheme[progressbar=frametitle, numbering=fraction, block=fill, sectionpage=none]{metropolis}
 \usepackage{lmodern}
@@ -40,10 +42,7 @@
 \newcommand{\midnum}[1]{\mbox{\fontsize{22}{26}\selectfont\textbf{\textcolor{accent}{#1}}}}
 \newcommand{\dimtext}[1]{\textcolor{dim}{#1}}
 \newcommand{\bonus}{\textcolor{accent}{\textbf{Not in the paper}}}
-% clip tile: #1 = video id, #2 = caption
-\newcommand{\cliptile}[2]{%
-  \href{run:videos/#1.mp4}{\includegraphics[width=\textwidth]{stills/#1.jpg}}\\[-0.1em]
-  {\small #2 \hfill \dimtext{$\triangleright$ play}}}
+\newcommand{\refline}[1]{{\scriptsize\dimtext{#1}}}
 
 \title{A Pilot Study of Action Quality Assessment with Vision-Language Models on Powerlifting Video Data}
 \author{Josip Tori\'{c}\inst{1} \and Marko \v{S}arlija\inst{1} \and Luka Petrovi\'{c}\inst{2}}
@@ -56,35 +55,20 @@
 \note{Good morning. A pilot study on whether current open-source vision-language models can judge barbell technique from an ordinary phone video. Short version: they know what you are lifting, but not how well.}
 
 % ---------------------------------------------------------------------------
-\section{Why}
+\section{Motivation}
 
-\begin{frame}{Why a form checker, and why it is hard}
-  \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-      \textbf{Technique matters twice}
-      \begin{itemize}
-        \item in training: injury risk, effective load
-        \item in competition: whether the attempt counts at all (IPF rules)
-        \item coaching is scarce; lifters already film their sets
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \textbf{Existing automation does not transfer}
-      \begin{itemize}
-        \item AQA: Olympic diving and gymnastics, broadcast footage, scalar scores
-        \item exercise work: pose-estimation pipelines or lab setups
-        \item a real gym breaks both: occlusion by racks and plates, arbitrary angle and lighting
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{0.3em}
-  \begin{block}{Meanwhile}
-    Open-weight \textbf{vision-language models (VLMs)} understand video well with no task-specific training, and run on one consumer GPU.
-  \end{block}
-  \note{Technique is both a safety and a validity question, and coaching is unevenly available. Prior AQA is Olympic-scoring style or pose-based, and both suffer in a real gym. VLMs promise general visual competence out of the box, so we ask whether that competence already covers barbell technique.}
+\begin{frame}{Motivation and background}
+  \begin{enumerate}
+    \item \textbf{Action quality assessment so far}: Olympic diving and gymnastics, broadcast footage, a scalar judge score to regress\\
+      \refline{Pirsiavash et al., ECCV 2014 \,\textperiodcentered\, Parmar \& Morris, CVPR 2019 \,\textperiodcentered\, Xu et al., FineDiving, CVPR 2022}
+    \item \textbf{Exercise form so far}: pose-estimation pipelines, or pose-informed models trained on amateur gym footage; racks, plates and phone angles break the pose step\\
+      \refline{Chen \& Yang, Pose Trainer, 2020 \,\textperiodcentered\, Parmar et al., Fitness-AQA, ECCV 2022}
+    \item \textbf{What we do differently, and why}: trained powerlifters under competition loads, judged against the \alert{IPF rulebook} rather than ``does it look right''; a \alert{VLM directly on the pixels}, zero-shot, no pose front end. VLMs promise general visual competence on one local GPU, and nobody has tested that on rule-level technique judgement
+  \end{enumerate}
+  \note{Three points. AQA as a field grew up on Olympic sports with judge scores. Exercise-form work goes through pose estimation, which is exactly what fails in a real gym with a loaded barbell. We do two things nobody has done: real powerlifters under heavy loads judged by the actual competition rules, and a vision-language model reading the pixels directly with no task-specific component. Why: if VLMs really have general visual competence, this is where it should show, and it runs locally.}
 \end{frame}
 
-\begin{frame}{The question, in the strictest practical setting}
+\begin{frame}{Research question}
   \begin{center}
     \Large\emph{Is the general visual competence of current open-source VLMs already sufficient to judge barbell technique from an ordinary phone video?}
   \end{center}
@@ -93,7 +77,7 @@
     \begin{column}{0.48\textwidth}
       \textbf{Deliberately no help}
       \begin{itemize}
-        \item no fine-tuning, no pose front end
+        \item no fine-tuning, no pose-estimation preprocessing
         \item no prompt-engineering search
         \item models that run locally
       \end{itemize}
@@ -129,7 +113,7 @@
   \note{One hundred clips, balanced across lifts, from twenty lifters in seventeen gyms. One repetition per clip, so a label is unambiguous. To guarantee positives for every item, 38 reps were staged; they are flagged, and we check later whether staging makes the task easier.}
 \end{frame}
 
-\begin{frame}{The error taxonomy: 19 observable, binary items}
+\begin{frame}{Contribution 1: an error taxonomy that makes this a VLM task}
   \small
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
@@ -148,33 +132,32 @@
       \dimtext{tech:} rounded back, bar drift, hip shoot
     \end{column}
   \end{columns}
-  \vspace{1em}
+  \vspace{0.8em}
   \begin{itemize}
-    \item \alert{IPF items}: observable causes for ``no lift''; \alert{technique items}: what a coach flags
-    \item Ground truth per item: \texttt{present} / \texttt{absent} / \texttt{not\_visible}
-    \item Competition verdict is \textbf{derived} from the items (any IPF item present $\Rightarrow$ invalid), identically for annotations and predictions
+    \item \alert{Ours}: distilled for this study from the IPF rulebook and coaching practice; no existing taxonomy was suitable for posing technique assessment as a closed, checkable task
+    \item 19 observable, binary items in two levels: \textbf{IPF} (causes for ``no lift'') and \textbf{technique} (what a coach flags); each marked \texttt{present} / \texttt{absent} / \texttt{not\_visible}
+    \item Competition verdict is \textbf{derived} from the items by one rule, identically for annotations and predictions
   \end{itemize}
-  \note{Nineteen items from the IPF rulebook and coaching practice, all judgeable from one phone camera. Verdicts are never asked of anyone; they are derived from the item marks by one rule, on both sides, so a model cannot claim a verdict its own marks contradict.}
+  \note{This is the first contribution and it is our own work, not an adopted list: nineteen items distilled from the IPF rulebook and coaching practice, each observable from one phone camera and answerable yes or no. Without such a closed vocabulary the question cannot be scored at all. Verdicts are never asked of anyone; they are derived from the item marks by one rule, on both sides.}
 \end{frame}
 
-\begin{frame}{What the faults look like}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \cliptile{sqstaged032}{Squat: insufficient depth \dimtext{(IPF)}}\\[0.5em]
-      \cliptile{bpstaged030}{Bench press: no pause \dimtext{(IPF)}}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \cliptile{sqstaged023}{Squat: knee valgus \dimtext{(technique)}}\\[0.5em]
-      \cliptile{dlstaged024}{Deadlift: hitching \dimtext{(IPF)}}
-    \end{column}
-  \end{columns}
-  \note{Four staged examples from the dataset, one per row of the taxonomy. Play one or two: depth is a position, valgus is a shape, no-pause and hitching are events in time. Keep this under a minute.}
+\begin{frame}{What a fault looks like}
+  \centering
+  \href{run:videos/sqstaged032.mp4}{\includegraphics[width=0.92\textwidth]{stills/sqstaged032_wide.jpg}}\\[-0.1em]
+  {\small\makebox[0.92\textwidth]{Squat, insufficient depth \dimtext{(IPF)} \hfill \dimtext{$\triangleright$ click to play}}}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item A referee sees this in one glance: hip crease above the top of the knee, \alert{no lift}
+    \item The model must answer the same way: one yes / no per rule, not a comment
+    \item That is the whole study: can a VLM be that referee?
+  \end{itemize}
+  \note{Play the clip once. This is the most consequential IPF criterion: depth. A referee decides it in one glance. We ask the model the same question, in the same yes-or-no form, for every rule. Keep this under a minute; the other three clips are backup for questions.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{Method}
+\section{Methodology}
 
-\begin{frame}{One clip, one call}
+\begin{frame}{Methodology}
   \begin{center}
   \resizebox{0.9\textwidth}{!}{%
   \begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}]
@@ -182,111 +165,79 @@
     \node[box] (a) {video clip\\ \dimtext{2--4 s, one rep}};
     \node[box, right=of a] (b) {uniform frames\\ \dimtext{3 fps, $\le$20, 896 px}};
     \node[box, right=of b] (c) {single VLM request\\ \dimtext{prompt + checklist}};
-    \node[box, right=of c, fill=accent!15] (d) {schema-constrained JSON\\ \dimtext{all 19 keys required}};
+    \node[box, right=of c, fill=accent!15] (d) {fixed answer form\\ \dimtext{all 19 items filled in}};
     \draw[-{Stealth}, thick, ink] (a) -- (b);
     \draw[-{Stealth}, thick, ink] (b) -- (c);
     \draw[-{Stealth}, thick, ink] (c) -- (d);
   \end{tikzpicture}}
   \end{center}
   \vspace{-0.3em}
-  \small
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \textbf{Five open-weight VLMs via Ollama}
-      \begin{itemize}
-        \item Qwen3-VL \textbf{4B / 8B / 32B}, MiniCPM-V 8B, Gemma 4 E4B
-        \item 2$\times$ RTX 5090 (32B: 2$\times$ RTX 6000 Ada)
-        \item greedy decoding; schema compiled into a grammar that masks tokens, so no item is ever omitted
-      \end{itemize}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{A. Exercise recognition}
+        3 classes: squat / bench press / deadlift. Metric: accuracy.
+      \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \textbf{Metrics}
-      \begin{itemize}
-        \item lift recognition accuracy
-        \item per-item precision / recall / F1, macro-F1
-        \item derived-verdict agreement vs.\ majority baseline
-        \item \alert{degeneracy diagnostics}: \texttt{present} share, abstention, cross-lift confusion
-      \end{itemize}
+      \begin{block}{B. Fault detection}
+        19 binary items, several may hold at once. Metrics: per-item precision / recall / F1, macro-F1.
+      \end{block}
     \end{column}
   \end{columns}
-  \note{The pipeline is intentionally minimal: sample frames, one chat call, grammar-constrained output; the taxonomy definition generates the checklist, the schema and the evaluation columns. Five models, all run identically. Besides F1 we report diagnostics, because macro-F1 alone can crown the wrong model.}
+  \vspace{0.2em}
+  \small
+  \begin{itemize}
+    \item The answer is a \textbf{fixed form}: one field per item, only four allowed values (\texttt{present}, \texttt{absent}, \texttt{not\_visible}, \texttt{not\_applicable}); the runtime cannot generate anything else, so no item is ever skipped
+    \item Five open-weight VLMs via Ollama: Qwen3-VL 4B / 8B / 32B, MiniCPM-V 8B, Gemma 4 E4B; greedy decoding; 2$\times$ RTX 5090 (32B: 2$\times$ RTX 6000 Ada)
+  \end{itemize}
+  \note{Minimal pipeline: sample frames, one chat call, and the answer comes back as a filled-in form. Technically the JSON schema is compiled into a grammar that masks tokens during decoding, but the point is simple: the model cannot write anything outside the form. Two separate problems: A, which lift is this, three classes; B, which of the nineteen faults are present, multi-label. Five models, all run identically.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
 \section{Results}
 
-\begin{frame}{Result 1: they know \emph{what}, not \emph{how well}}
+\begin{frame}{Result 1: exercise recognition}
   \begin{columns}[T]
     \begin{column}{0.4\textwidth}
       \centering
-      lift recognition\\ \bignum{1.00} \\[0.4em]
-      \dimtext{Qwen3-VL 4B and 32B, all 100 clips}\\[1.2em]
-      error detection, macro-F1\\ \bignum{0.02}\\[0.4em]
-      \dimtext{every Qwen size}
+      \vspace{0.3em}
+      \input{tables/table_recognition.tex}
     \end{column}
     \begin{column}{0.58\textwidth}
-      \footnotesize
-      \input{tables/table_main.tex}
-      \vspace{0.4em}
       \begin{itemize}
-        \item Gemma: all 32 deadlifts read as squats; MiniCPM: 28 of 33 squats read as deadlifts
-        \item 8 of 500 runs (small Qwens, bench clips) never finished reasoning
+        \item \textbf{Qwen recognises the lift essentially perfectly}, at every size, in 17--20 s per clip on a consumer GPU
+        \item \textbf{MiniCPM and Gemma do not}: Gemma reads all 32 deadlifts as squats, MiniCPM reads 28 of 33 squats as deadlifts
+        \item \alert{A model that misidentifies the lift cannot judge its faults}: MiniCPM and Gemma are dropped from here on
       \end{itemize}
     \end{column}
   \end{columns}
-  \note{The headline dissociation: perfect recognition, near-zero detection. Note the runtime column: 4 to 20 seconds per clip for everything but the 32B.}
+  \note{Problem A first. The Qwen family gets the lift right at every size; only the 32B is slow. MiniCPM and Gemma fail systematically, not randomly. Since fault items are lift-specific, a model that thinks a deadlift is a squat is answering the wrong checklist, so from here we only follow the Qwens.}
 \end{frame}
 
-\begin{frame}{Result 2: the failure has structure}
+\begin{frame}{Result 2: fault detection}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \includegraphics[width=\textwidth]{figure_diagnostics.pdf}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \footnotesize
-      \begin{itemize}
-        \item \alert{Clean by default}: the Qwens answer \texttt{absent} on 89--94\,\% of items
-        \item \alert{Fault spammer}: MiniCPM marks 42\,\% \texttt{present} regardless of the lift (cross-lift 0.998); its 0.12 macro-F1 ``wins'' for the wrong reason
-        \item \alert{Cascade}: Gemma judges the wrong lift's checklist; the true items end up \texttt{not\_applicable}
-      \end{itemize}
+    \begin{column}{0.44\textwidth}
+      \centering
+      macro-F1 over 19 items\\[0.1em]
+      \bignum{0.02}\\[0.1em]
+      \dimtext{Qwen 4B, 8B and 32B alike}\\[0.8em]
+      items marked \texttt{present}\\[0.1em]
+      \midnum{5\,\%} \dimtext{vs.\ 12\,\% true rate}\\[0.8em]
+      \small
       \begin{block}{Qwen3-VL 8B, squat clearly above depth}
         ``\emph{Sufficient depth and proper lockout; no IPF violations or technique faults are evident.}''
       \end{block}
     \end{column}
-  \end{columns}
-  \note{Three distinct degeneracies. The one that matters for practice is clean-by-default: it is invisible to any evaluation without annotated faults, and it produces fluent, confident, wrong feedback, like the quote.}
-\end{frame}
-
-\begin{frame}{Result 3: per item and per verdict}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.54\textwidth}
       \centering
-      squat depth, true positives\\[0.2em]
-      \bignum{0 / 60}\\[0.2em]
-      \dimtext{all five models, 12 positive clips each}\\[1em]
-      \small
-      \begin{itemize}
-        \item Qwens: \textbf{one} of 19 items ever flagged, bench \emph{no pause}, recall 1.0 at precision 0.26: a prior (``gym benching is touch-and-go''), not a judgement
-        \item everything else caught only by the spammer, at precision $<0.3$
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \centering
-      derived competition verdicts\\[0.2em]
-      \bignum{0.57}\\[0.2em]
-      \dimtext{agreement of the trivial ``always valid'' referee}\\[1em]
-      \small
-      \begin{itemize}
-        \item Qwens 0.56--0.60, Gemma 0.57 (abstains on half)
-        \item MiniCPM \emph{is} the ``always invalid'' referee: 0.43
-        \item \alert{no model referees above the majority baseline}
-      \end{itemize}
+      {\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{5pt}
+      \input{tables/qwen_per_error.tex}}
     \end{column}
   \end{columns}
-  \note{Per item: the Qwens have exactly one non-zero cell, and even that looks like a prior. Squat depth, the item a referee cares most about, is missed by everyone on every positive example. Because verdicts are derived from the marks, the detection failure shows up as near-chance refereeing.}
+  \note{Problem B. Macro-F1 is 0.02 for every Qwen size. The per-item table is the story: one non-zero row in nineteen. The models are extremely conservative and judge practically every video as fault-free, with confident prose like the quote. The one item they do flag, bench no-pause, they flag on four times as many clips as actually lack a pause: a prior that gym benching is touch-and-go, not perception.}
 \end{frame}
 
-\begin{frame}{Result 4: three checks that change nothing}
+\begin{frame}{Result 3: nothing moves it}
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
       \centering
@@ -303,71 +254,94 @@
     \begin{column}{0.32\textwidth}
       \centering
       \textbf{Staged faults}\\ \dimtext{recall, staged vs.\ spontaneous}\\[0.3em]
-      \midnum{0.06 $<$ 0.13}\\[0.1em] \dimtext{\small Qwen / Gemma}\\[0.3em]
+      \midnum{0.06 $<$ 0.13}\\[0.1em] \dimtext{\small Qwen}\\[0.3em]
       \small exaggerated demonstrations are caught \emph{less}, not more; staging does not make the benchmark easier
     \end{column}
   \end{columns}
-  \note{Three objections, pre-empted. Bigger model: same F1 at 45 times the cost. More frames: nothing moves. Staged faults: missed even more often than spontaneous ones. The gap is not about parameters, sampling density or our staging.}
+  \note{Three obvious objections, pre-empted. Bigger model: same F1 at 45 times the cost. More frames: nothing moves. Staged, exaggerated faults: missed even more often than spontaneous ones. The gap is not about parameters, sampling density or our staging.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{Bonus: a frontier model on the same protocol}
+\section{Bonus analysis}
 
-\begin{frame}{\bonus{}: what does a frontier model do here?}
+\begin{frame}{Bonus analysis: how does a new frontier model perform?}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
-      \textbf{Same protocol, different model}
+      \textbf{Same experiment, different model}
       \begin{itemize}
-        \item Claude (Anthropic, September 2026), an API model: \emph{not} open-weight, \emph{not} local
-        \item identical frames, identical 19-item checklist and rules
-        \item judged by fresh, blind sessions: frames and instructions only, no access to labels
-        \item all 100 clips; output validated to the same schema
+        \item Claude (Anthropic, September 2026): an API model, \alert{not locally deployable}, so outside the paper's own use case
+        \item same frames (3 fps, $\le$20, 896 px), same prompt: the 19-item checklist and rules, same answer form
+        \item judged by fresh, blind sessions: frames and instructions only, no access to labels; all 100 clips
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{alertblock}{Disclaimer}
-        This experiment is \textbf{not} in the peer-reviewed paper. It was run after acceptance as a first look at the paper's own future-work item (``frontier models as an upper-bound reference''). No grammar-constrained decoding; latency and cost are not comparable.
+      \begin{alertblock}{\bonus{}}
+        Run after acceptance as a first look at the paper's own future-work item (``frontier models as an upper-bound reference''). No grammar-constrained decoding, no temperature control; latency and cost are not comparable.
       \end{alertblock}
     \end{column}
   \end{columns}
-  \note{Before the conclusion, one thing the reviewers asked about: how big is the problem really? We ran a frontier API model through the identical protocol after acceptance. Clearly labelled as not part of the paper.}
+  \note{Before the conclusion, a bonus: how big is the problem really? We ran a frontier API model through the same experiment after acceptance. Clearly labelled as not in the paper, and not locally deployable, which is the paper's use case.
+  Expected question on temperature: No. Temperature was not controllable for the Claude judges, they ran with default sampling, and there was no grammar-constrained decoding; output validity was enforced by the instructions and post-hoc validation. Same frames, same checklist and rules, same answer form; decoding settings, latency and cost are not comparable. That is exactly why it is labelled a bonus and is not in the paper.}
 \end{frame}
 
-\begin{frame}{\bonus{}: selective, not silent}
+\begin{frame}{Bonus: Claude vs.\ the Qwens}
   \centering
   \small
   \input{tables/claude_summary.tex}
   \vspace{0.6em}
   \begin{itemize}
-    \item macro-F1 \textbf{0.29} vs.\ 0.02--0.12; the only verdicts clearly above the 0.57 baseline
-    \item flags only \textbf{9\,\%} of items, zero cross-lift confusion, abstains where the angle hides the item
-    \item catches staged faults \emph{more} often than spontaneous ones (0.43 vs.\ 0.16): the opposite of the open models, consistent with perception rather than a prior
+    \item macro-F1 \textbf{0.29} vs.\ 0.02; the only verdicts clearly above the 0.57 ``always valid'' baseline
+    \item selective, not silent: flags \textbf{9\,\%} of items (true rate 12\,\%), zero cross-lift confusion, abstains where the angle hides the item
+    \item catches staged faults \emph{more} often than spontaneous ones (0.43 vs.\ 0.16): the opposite of the Qwens, consistent with perception rather than a prior
   \end{itemize}
   \note{Same clips, same checklist. The frontier model is selective: few flags, no confusion about the lift, meaningful abstention, and the first verdict agreement above the trivial baseline. And it catches staged faults more often, which is what perception should do.}
 \end{frame}
 
-\begin{frame}{\bonus{}: per item, the gap narrows but does not close}
+\begin{frame}{Bonus: per item}
   \centering
-  {\scriptsize\renewcommand{\arraystretch}{0.82}\setlength{\tabcolsep}{5pt}
-  \input{tables/claude_per_error.tex}}\\[0.15em]
-  {\scriptsize \textbf{Sees}: squat depth 4/12 at P 0.57 (only model with any true positive); bench no-pause at P 0.60 vs.\ $\approx$0.26. \quad \textbf{Nobody sees} (omitted): squat lockout, squat uneven bar, butt lift, bounce, bar drift.}
-  \note{Per item: the frontier model sees depth, downward movement, hitching. It still misses the fast and subtle events. Macro-F1 0.29 is far from a usable form checker; the gap narrows but does not close, even off the consumer GPU.}
+  {\scriptsize\renewcommand{\arraystretch}{0.74}\setlength{\tabcolsep}{6pt}
+  \input{tables/claude_per_error.tex}}\\[0.3em]
+  \small\raggedright The Qwens cannot do much here. These pilot results suggest the newest frontier model \textbf{may be catching something meaningful}, but it is still \alert{nowhere near usable} in real-life powerlifting training practice.
+  \note{Per item: the frontier model sees depth, downward movement, hitching. It still misses the fast and subtle events: valgus, butt lift, bounce, lockouts are all omitted here because nobody detects them. Macro-F1 0.29 is far from a usable form checker. The gap narrows, it does not close, even off the consumer GPU.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
 \section{Wrap-up}
 
-\begin{frame}{Take-aways}
+\begin{frame}{Summary of main findings}
   \begin{enumerate}
-    \item Open-source VLMs recognise the lift perfectly and detect \textbf{almost none} of its faults; the dominant failure is a systematic \alert{``clean by default''} bias
-    \item Neither scale (4B$\to$32B) nor denser sampling changes that
-    \item A \textbf{rule-grounded closed vocabulary} with derived verdicts makes these failures measurable instead of hiding them behind fluent prose
-    \item Do not trust a local VLM as a form checker yet; its confident summaries are the failure to be wary of
-    \item A frontier model narrows the gap but does not close it: fine-grained, rule-grounded motion judgement is the open target
+    \item Open-source VLMs \textbf{recognise the lift} perfectly and \textbf{detect almost none of its faults}: two separate problems, one solved, one not
+    \item The dominant failure is a systematic \alert{``clean by default''} bias, delivered in confident prose
+    \item Neither scale (4B$\to$32B), denser sampling, nor exaggerated faults change that
+    \item A \textbf{rule-grounded closed vocabulary} with derived verdicts is what makes these failures measurable instead of hiding them behind fluent text
   \end{enumerate}
-  \vspace{0.4em}
-  \dimtext{A pilot (100 clips, single annotator) meant to fix the methodology of a full study: more lifters and gyms, more positives per item, light supervision on this taxonomy.}
-  \note{The message, then the future: this pilot fixes what to annotate, how to score and which diagnostics to report. Next: grow the dataset and test whether light supervision on this taxonomy does what scale alone does not. Limitations are deliberately not a slide; happy to discuss them in questions.}
+  \note{The message: recognition is solved, fault detection is not, and the failure is a confident clean-by-default bias that nothing we tried moves. The methodological contribution is the closed vocabulary that lets us measure this at all.}
+\end{frame}
+
+\begin{frame}{Limitations and future work}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}
+        \item a pilot: 100 clips, single annotator, 2--3 positives on some items
+        \item 38\,\% staged faults (shown not to make the task easier)
+        \item zero-shot, one prompt
+        \item open-weight models only in the paper; the frontier comparison is preliminary
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \textbf{\alert{Future work}} \dimtext{(what this pilot was for)}
+      \begin{enumerate}
+        \item \textbf{Full-scale dataset}: more lifters and gyms, more positives per item, a second annotator
+        \item \textbf{Light supervision on this taxonomy}: few-shot / fine-tuning; does supervision do what scale did not?
+        \item \textbf{Temporal input}: native video tokens, higher fps, for event-type items (no pause, hitching)
+        \item \textbf{Controlled frontier reference}: temperature and schema control, cost accounting
+        \item \textbf{Toward a lifter-facing tool}: quality of feedback, not only detection
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \note{This is a pilot, so future work is the point. The limitations tell us what the full study must fix: size, a second annotator, fewer staged clips. Then the real questions: does light supervision on this taxonomy buy what scale did not; do native video inputs help with the event-type items; and a controlled frontier reference with proper decoding control. The end goal is a tool a lifter can actually use.}
 \end{frame}
 
 \begin{frame}{Key references}
