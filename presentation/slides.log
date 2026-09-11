@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  10 SEP 2026 14:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  11 SEP 2026 02:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1278,9 +1278,8 @@ Package pdftex.def Info: stills/sqstaged032_wide.jpg  used on input line 155.
 
 [6
 
-{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc
-} <./stills/sqstaged032_wide.jpg>]
-Overfull \vbox (8.27553pt too high) detected at line 194
+ <./stills/sqstaged032_wide.jpg>]
+Overfull \vbox (5.63757pt too high) detected at line 194
  []
 
 
@@ -1291,8 +1290,11 @@ Overfull \vbox (8.27553pt too high) detected at line 194
 
 [8
 
-] (tables/qwen_per_error.tex)
-Overfull \vbox (8.83131pt too high) detected at line 238
+]
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 241.
+ (tables/qwen_per_error.tex)
+Overfull \vbox (8.83131pt too high) detected at line 241
  []
 
 
@@ -1300,20 +1302,6 @@ Overfull \vbox (8.83131pt too high) detected at line 238
 [9
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <22> on input line 262.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <22> on input line 262.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <15.39993> on input line 262.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <11> on input line 262.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <22> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 262.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15.39993> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 262.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 262.
-
 
 [10
 
@@ -1326,14 +1314,15 @@ LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <11> not available
 [12
 
 ] (tables/claude_per_error.tex)
-Overfull \vbox (1.20975pt too high) detected at line 306
+Overfull \vbox (6.89185pt too high) detected at line 310
  []
 
 
 
 [13
 
-]
+{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc
+}]
 
 [14
 
@@ -1347,7 +1336,7 @@ Overfull \vbox (1.20975pt too high) detected at line 306
 
 ]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 384.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 386.
 
 
 [17
@@ -1371,30 +1360,30 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: 2B37FC41FC83EE561A8A8965C6951976;612.
  ) 
 Here is how much of TeX's memory you used:
- 26364 strings out of 468130
- 536675 string characters out of 5430149
- 911843 words of memory out of 5000000
- 54363 multiletter control sequences out of 15000+600000
- 747456 words of font info for 124 fonts, out of 8000000 for 9000
+ 26340 strings out of 468130
+ 536291 string characters out of 5430149
+ 912047 words of memory out of 5000000
+ 54340 multiletter control sequences out of 15000+600000
+ 730452 words of font info for 107 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,13n,123p,1949b,895s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.p
-fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.
-pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.
-pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10
-.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8
-.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssb
-x10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
-sso10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
-lmsso12.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
-m/lmsso8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-lm/lmsy10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/lm/lmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/lm/lmtk10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/lm/lmtt10.pfb>
-Output written on slides.pdf (17 pages, 1079449 bytes).
+<C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pf
+b><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.p
+fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.p
+fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss9.p
+fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx1
+0.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss
+o10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+sso12.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmsso8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm
+/lmsso9.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmsy10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmtk10.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmtt10.pfb>
+Output written on slides.pdf (17 pages, 1116022 bytes).
 PDF statistics:
- 220 PDF objects out of 1000 (max. 8388607)
+ 223 PDF objects out of 1000 (max. 8388607)
  41 named destinations out of 1000 (max. 500000)
  101 words of extra memory for PDF output out of 10000 (max. 10000000)
 
