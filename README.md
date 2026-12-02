@@ -42,6 +42,17 @@ All lifters consented to the recording and publication of these clips for
 research. If you appear in a clip and want it removed, open an issue or
 contact the first author.
 
+**Faces are blurred.** In the public clips and figures the head of every
+person in view (lifters, spotters, people in the background, mirror
+reflections) is blurred with `anonymize.py`; the lifter's body, the bar and
+the bench stay untouched, so the error items remain visible (in a few bench
+press clips filmed from the lifter's feet the head lies right behind the chest,
+so the blur can reach the top of the chest). The results in
+`benchmark_results/` and in the paper were computed on the original,
+unblurred clips. `benchmark.py` checks each clip's content hash, so on the
+blurred clips it re-runs the models instead of reusing those saved answers;
+`evaluate.py` reproduces the paper's numbers from the saved answers either way.
+
 ## Repository layout
 
 | File | Purpose |
@@ -52,6 +63,7 @@ contact the first author.
 | `evaluate.py` | All metrics (per-error P/R/F1, macro-F1, degeneracy diagnostics, derived-verdict agreement, staged-vs-spontaneous recall) → CSVs + the LaTeX tables/macros the paper `\input`s + figures. |
 | `annotate.py` | Local web UI for annotation (`localhost:8765`, stdlib only): video on top, keyboard-driven error toggles below; writes labels.csv directly. |
 | `prep_videos.ps1` | Normalizes new clips in `data/` to 1080p/30 H.264 mp4; originals go to `raw_videos/` (gitignored). |
+| `anonymize.py` | Blurs the head of every person in the clips before release (head boxes from YOLO11 pose on every frame, held across neighbouring frames; on the bench press, where pose is unreliable, a manual head region and a protected torso region per clip from `anonymize_regions.csv`), rebuilds the figures from the blurred clips and makes contact sheets for the manual check. Needs `ultralytics` and YOLO11-pose weights, which are not part of `requirements.txt`. |
 | `run_on_server.ps1` / `server_run.sh` | Deploy + run the benchmark on a remote GPU server (Apptainer or native Ollama, auto-detected), with `-Detach` / `-Status` / `-Fetch` / `-CleanRemote`. |
 | `benchmark.def` | Apptainer definition for the benchmark container (used only in Apptainer mode). |
 | `tests/` | Synthetic metric checks and an annotation-server integration test (stdlib only). |

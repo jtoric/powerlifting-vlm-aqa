@@ -1,182 +1,182 @@
-This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.10.1)  21 AUG 2026 00:20
- restricted system commands enabled.
-**c:/Users/Zvijer/Desktop/faks/mipropaper/paper/paper
-(c:/Users/Zvijer/Desktop/faks/mipropaper/paper/paper.tex
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.9.30)  2 DEC 2026 20:59
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./paper.tex
+(paper.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
-Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
-Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
-Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
-collection.
-luaotfload | conf : Root cache directory is "C:/Users/Zvijer/AppData/Local/MiKTe
-X/luatex-cache/generic/names".
-luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
-olved path "C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/luatex/luaotfload/
-fontloader-2023-12-28.lua".
-Lua-only attribute luaotfload@noligature = 1
-luaotfload | init : Context OpenType loader version 3.134
-Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
-Inserting `luaotfload.node_processor' in `hpack_filter'.
-Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
-Inserting `luaotfload.define_font' in `define_font'.
-Lua-only attribute luaotfload_color_attribute = 2
-luaotfload | conf : Root cache directory is "C:/Users/Zvijer/AppData/Local/MiKTe
-X/luatex-cache/generic/names".
-Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
-Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
-Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
-Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
-Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
-Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
-Inserting `luaotfload.cleanup_files' in `wrapup_run'.
-Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
-Inserting `luaotfload.glyphinfo' in `glyph_info'.
-Lua-only attribute luaotfload.letterspace_done = 3
-Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
-Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
-Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
-Inserting `tracingstacklevels' in `input_level_string'. (./MIPRO.cls (./IEEEtra
-n.cls
+(MIPRO.cls (IEEEtran.cls
 Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 -- See the "IEEEtran_HOWTO" manual for usage information.
 -- http://www.michaelshell.org/tex/ieeetran/
-\@IEEEtrantmpdimenA=\dimen147
-\@IEEEtrantmpdimenB=\dimen148
-\@IEEEtrantmpdimenC=\dimen149
-\@IEEEtrantmpcountA=\count273
-\@IEEEtrantmpcountB=\count274
-\@IEEEtrantmpcountC=\count275
+\@IEEEtrantmpdimenA=\dimen148
+\@IEEEtrantmpdimenB=\dimen149
+\@IEEEtrantmpdimenC=\dimen150
+\@IEEEtrantmpcountA=\count275
+\@IEEEtrantmpcountB=\count276
+\@IEEEtrantmpcountC=\count277
 \@IEEEtrantmptoksA=\toks17
-LaTeX Font Info:    Trying to load font information for TU+ptm on input line 50
-3.
-LaTeX Font Info:    No file TUptm.fd. on input line 503.
-
-LaTeX Font Warning: Font shape `TU/ptm/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 503.
-
-luaotfload | db : Font names database loaded from C:/Users/Zvijer/AppData/Local/
-MiKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+03.
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
 -- Using 210mm x 297mm (a4) paper.
--- Using DVI output.
-\@IEEEnormalsizeunitybaselineskip=\dimen150
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen151
 -- This is a 10 point document.
 LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
 n input line 937.
-\CLASSINFOnormalsizebaselineskip=\dimen151
-\CLASSINFOnormalsizeunitybaselineskip=\dimen152
-\IEEEnormaljot=\dimen153
+\CLASSINFOnormalsizebaselineskip=\dimen152
+\CLASSINFOnormalsizeunitybaselineskip=\dimen153
+\IEEEnormaljot=\dimen154
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Warning: Font shape `TU/ptm/bx/n' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Warning: Font shape `TU/ptm/m/it' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-\IEEEquantizedlength=\dimen154
-\IEEEquantizedlengthdiff=\dimen155
-\IEEEquantizedtextheightdiff=\dimen156
-\IEEEilabelindentA=\dimen157
-\IEEEilabelindentB=\dimen158
-\IEEEilabelindent=\dimen159
-\IEEEelabelindent=\dimen160
-\IEEEdlabelindent=\dimen161
-\IEEElabelindent=\dimen162
-\IEEEiednormlabelsep=\dimen163
-\IEEEiedmathlabelsep=\dimen164
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+\IEEEquantizedlength=\dimen155
+\IEEEquantizedlengthdiff=\dimen156
+\IEEEquantizedtextheightdiff=\dimen157
+\IEEEilabelindentA=\dimen158
+\IEEEilabelindentB=\dimen159
+\IEEEilabelindent=\dimen160
+\IEEEelabelindent=\dimen161
+\IEEEdlabelindent=\dimen162
+\IEEElabelindent=\dimen163
+\IEEEiednormlabelsep=\dimen164
+\IEEEiedmathlabelsep=\dimen165
 \IEEEiedtopsep=\skip49
-\c@section=\count276
-\c@subsection=\count277
-\c@subsubsection=\count278
-\c@paragraph=\count279
-\c@IEEEsubequation=\count280
+\c@section=\count278
+\c@subsection=\count279
+\c@subsubsection=\count280
+\c@paragraph=\count281
+\c@IEEEsubequation=\count282
 \abovecaptionskip=\skip50
 \belowcaptionskip=\skip51
-\c@figure=\count281
-\c@table=\count282
-\@IEEEeqnnumcols=\count283
-\@IEEEeqncolcnt=\count284
-\@IEEEsubeqnnumrollback=\count285
-\@IEEEquantizeheightA=\dimen165
-\@IEEEquantizeheightB=\dimen166
-\@IEEEquantizeheightC=\dimen167
-\@IEEEquantizeprevdepth=\dimen168
-\@IEEEquantizemultiple=\count286
+\c@figure=\count283
+\c@table=\count284
+\@IEEEeqnnumcols=\count285
+\@IEEEeqncolcnt=\count286
+\@IEEEsubeqnnumrollback=\count287
+\@IEEEquantizeheightA=\dimen166
+\@IEEEquantizeheightB=\dimen167
+\@IEEEquantizeheightC=\dimen168
+\@IEEEquantizeprevdepth=\dimen169
+\@IEEEquantizemultiple=\count288
 \@IEEEquantizeboxA=\box53
-\@IEEEtmpitemindent=\dimen169
-\IEEEPARstartletwidth=\dimen170
-\c@IEEEbiography=\count287
+\@IEEEtmpitemindent=\dimen170
+\IEEEPARstartletwidth=\dimen171
+\c@IEEEbiography=\count289
 \@IEEEtranrubishbin=\box54
 )
 ** ATTENTION: Overriding command lockouts (line 2).
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics/keyval.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks18
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count288
-\Gm@cntv=\count289
-\c@Gm@tempcnt=\count290
-\Gm@bindingoffset=\dimen171
-\Gm@wd@mp=\dimen172
-\Gm@odd@mp=\dimen173
-\Gm@even@mp=\dimen174
-\Gm@layoutwidth=\dimen175
-\Gm@layoutheight=\dimen176
-\Gm@layouthoffset=\dimen177
-\Gm@layoutvoffset=\dimen178
+\Gm@cnth=\count290
+\Gm@cntv=\count291
+\c@Gm@tempcnt=\count292
+\Gm@bindingoffset=\dimen172
+\Gm@wd@mp=\dimen173
+\Gm@odd@mp=\dimen174
+\Gm@even@mp=\dimen175
+\Gm@layoutwidth=\dimen176
+\Gm@layoutheight=\dimen177
+\Gm@layouthoffset=\dimen178
+\Gm@layoutvoffset=\dimen179
 \Gm@dimlist=\toks19
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.cfg))
-) (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/cite/cite.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)
+)) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsmath.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/06/16 v2.17y AMS math features
 \@mathmargin=\skip52
 
 For additional information on amsmath, use the `?' option.
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amstext.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
-\ex@=\dimen179
+\ex@=\dimen180
 ))
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen180
+\pmbraise@=\dimen181
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count291
-LaTeX Info: Redefining \frac on input line 235.
-\uproot@=\count292
-\leftroot@=\count293
+\inf@bad=\count293
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count294
+\leftroot@=\count295
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count294
-\DOTSCASE@=\count295
+\classnum@=\count296
+\DOTSCASE@=\count297
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -186,30 +186,30 @@ LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen181
+\big@size=\dimen182
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count296
+\macc@depth=\count298
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count297
+\c@MaxMatrixCols=\count299
 \dotsspace@=\muskip17
-\c@parentequation=\count298
-\dspbrk@lvl=\count299
+\c@parentequation=\count300
+\dspbrk@lvl=\count301
 \tag@help=\toks21
-\row@=\count300
-\column@=\count301
-\maxfields@=\count302
+\row@=\count302
+\column@=\count303
+\maxfields@=\count304
 \andhelp@=\toks22
-\eqnshift@=\dimen182
-\alignsep@=\dimen183
-\tagshift@=\dimen184
-\tagwidth@=\dimen185
-\totwidth@=\dimen186
-\lineht@=\dimen187
+\eqnshift@=\dimen183
+\alignsep@=\dimen184
+\tagshift@=\dimen185
+\tagwidth@=\dimen186
+\totwidth@=\dimen187
+\lineht@=\dimen188
 \@envbody=\toks23
 \multlinegap=\skip53
 \multlinetaggap=\skip54
@@ -217,10 +217,10 @@ LaTeX Info: Redefining \Relbar on input line 970.
 LaTeX Info: Redefining \[ on input line 2949.
 LaTeX Info: Redefining \] on input line 2950.
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
@@ -228,38 +228,38 @@ LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphicx.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphics.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/graphics.
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.
 cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: luatex.def on input line 106.
+Package graphics Info: Driver file: pdftex.def on input line 106.
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics-def/luatex.de
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.de
 f
-File: luatex.def 2024/04/13 v1.2e Graphics/color driver for luatex
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen188
-\Gin@req@width=\dimen189
-) (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/base/textcomp.sty
+\Gin@req@height=\dimen189
+\Gin@req@width=\dimen190
+) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-) (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
+) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/color.cfg
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
-Package xcolor Info: Driver file: luatex.def on input line 274.
+Package xcolor Info: Driver file: pdftex.def on input line 274.
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx
 )
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
@@ -270,24 +270,24 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
+) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
 6.
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/psnfss/t1ptm.fd
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 ))
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/sttools/flushend.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/sttools\flushend.sty
 Package: flushend 2025/06/18 v4.3 Balancing columns in twocolumn mode (ST)
 \flushend@@lastskip@a=\skip55
 \flushend@@lastskip@b=\skip56
-\flushend@@lastnode=\count303
-\var@@loop@iter=\count304
-\var@@temp@spread=\dimen190
-\var@@temp@a=\dimen191
-\var@@temp@loop=\dimen192
-\flushend@@page@rule=\dimen193
+\flushend@@lastnode=\count305
+\var@@loop@iter=\count306
+\var@@temp@spread=\dimen191
+\var@@temp@a=\dimen192
+\var@@temp@loop=\dimen193
+\flushend@@page@rule=\dimen194
 \flushend@@varbox@lastpage=\box57
 \flushend@@varbox@a=\box58
 \flushend@@varbox@c=\box59
@@ -298,34 +298,34 @@ Package: flushend 2025/06/18 v4.3 Balancing columns in twocolumn mode (ST)
 \hold@viper=\box64
 \atColsBreak=\toks25
 \atColsEnd=\toks26
-\oldbreak@skip=\dimen194
+\oldbreak@skip=\dimen195
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/multirow/multirow.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip57
-\multirow@cntb=\count305
+\multirow@cntb=\count307
 \multirow@dima=\skip58
-\bigstrutjot=\dimen195
-) (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/tools/multicol.sty
+\bigstrutjot=\dimen196
+) (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
 Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
-\c@tracingmulticols=\count306
+\c@tracingmulticols=\count308
 \mult@box=\box65
-\multicol@leftmargin=\dimen196
-\c@unbalance=\count307
-\c@collectmore=\count308
-\doublecol@number=\count309
-\multicoltolerance=\count310
-\multicolpretolerance=\count311
-\full@width=\dimen197
-\page@free=\dimen198
-\premulticols=\dimen199
-\postmulticols=\dimen256
+\multicol@leftmargin=\dimen197
+\c@unbalance=\count309
+\c@collectmore=\count310
+\doublecol@number=\count311
+\multicoltolerance=\count312
+\multicolpretolerance=\count313
+\full@width=\dimen198
+\page@free=\dimen199
+\premulticols=\dimen256
+\postmulticols=\dimen257
 \multicolsep=\skip59
 \multicolbaselineskip=\skip60
 \partial@page=\box66
 \last@line=\box67
 \mc@boxedresult=\box68
-\maxbalancingoverflow=\dimen257
+\maxbalancingoverflow=\dimen258
 \mult@rightbox=\box69
 \mult@grightbox=\box70
 \mult@firstbox=\box71
@@ -366,57 +366,57 @@ Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
 \@tempa=\box106
 \@tempa=\box107
 \@tempa=\box108
-\c@minrows=\count312
-\c@columnbadness=\count313
-\c@finalcolumnbadness=\count314
-\last@try=\dimen258
-\multicolovershoot=\dimen259
-\multicolundershoot=\dimen260
+\c@minrows=\count314
+\c@columnbadness=\count315
+\c@finalcolumnbadness=\count316
+\last@try=\dimen259
+\multicolovershoot=\dimen260
+\multicolundershoot=\dimen261
 \mult@nat@firstbox=\box109
 \colbreak@box=\box110
-\mc@col@check@num=\count315
-\g__mc_curr_col_int=\count316
+\mc@col@check@num=\count317
+\g__mc_curr_col_int=\count318
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
-\col@sep=\dimen261
+\col@sep=\dimen262
 \ar@mcellbox=\box111
-\extrarowheight=\dimen262
+\extrarowheight=\dimen263
 \NC@list=\toks27
 \extratabsurround=\skip61
 \backup@length=\skip62
 \ar@cellbox=\box112
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen263
-\lightrulewidth=\dimen264
-\cmidrulewidth=\dimen265
-\belowrulesep=\dimen266
-\belowbottomsep=\dimen267
-\aboverulesep=\dimen268
-\abovetopsep=\dimen269
-\cmidrulesep=\dimen270
-\cmidrulekern=\dimen271
-\defaultaddspace=\dimen272
-\@cmidla=\count317
-\@cmidlb=\count318
-\@aboverulesep=\dimen273
-\@belowrulesep=\dimen274
-\@thisruleclass=\count319
-\@lastruleclass=\count320
-\@thisrulewidth=\dimen275
+\heavyrulewidth=\dimen264
+\lightrulewidth=\dimen265
+\cmidrulewidth=\dimen266
+\belowrulesep=\dimen267
+\belowbottomsep=\dimen268
+\aboverulesep=\dimen269
+\abovetopsep=\dimen270
+\cmidrulesep=\dimen271
+\cmidrulekern=\dimen272
+\defaultaddspace=\dimen273
+\@cmidla=\count319
+\@cmidlb=\count320
+\@aboverulesep=\dimen274
+\@belowrulesep=\dimen275
+\@thisruleclass=\count321
+\@lastruleclass=\count322
+\@thisrulewidth=\dimen276
 ) (../benchmark_results/eval/stats.tex)
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-lu
-atex.def
-File: l3backend-luatex.def 2025-06-09 L3 backend support: PDF output (LuaTeX)
-\l__color_backend_stack_int=\count321
-Inserting `l3color' in `luaotfload.parse_color'.) (./paper.aux)
-\openout1 = paper.aux
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
+ftex.def
+File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count323
+) (paper.aux)
+\openout1 = `paper.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
@@ -428,8 +428,6 @@ LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
 LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
 LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
@@ -437,9 +435,9 @@ LaTeX Font Info:    ... okay on input line 20.
 
 -- Lines per column: 58 (approximate, difference = 4.50687pt).
 *geometry* driver: auto-detecting
-*geometry* detected driver: luatex
+*geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
-* driver: luatex
+* driver: pdftex
 * paper: a4paper
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
@@ -452,11 +450,11 @@ LaTeX Font Info:    ... okay on input line 20.
 * \textheight=700.50687pt
 * \oddsidemargin=-20.2355pt
 * \evensidemargin=-20.2355pt
-* \topmargin=-30.62962pt
+* \topmargin=-30.56761pt
 * \headheight=12.0pt
-* \headsep=18.62962pt
+* \headsep=18.56761pt
 * \topskip=12.0pt
-* \footskip=65.5913pt
+* \footskip=65.62053pt
 * \marginparwidth=0.0pt
 * \marginparsep=0.0pt
 * \columnsep=18.06749pt
@@ -471,40 +469,40 @@ LaTeX Font Info:    ... okay on input line 20.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.m
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
 kii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count322
-\scratchdimen=\dimen276
+\scratchcounter=\count324
+\scratchdimen=\dimen277
 \scratchbox=\box113
-\nofMPsegments=\count323
-\nofMParguments=\count324
+\nofMPsegments=\count325
+\nofMParguments=\count326
 \everyMPshowfont=\toks28
-\MPscratchCnt=\count325
-\MPscratchDim=\dimen277
-\MPnumerator=\count326
-\makeMPintoPDFobject=\count327
+\MPscratchCnt=\count327
+\MPscratchDim=\dimen278
+\MPnumerator=\count328
+\makeMPintoPDFobject=\count329
 \everyMPtoPDFconversion=\toks29
 )
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
 base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/00miktex/epstopdf-sys.
+(C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.
 cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 40.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
 
- (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
+ (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 
- (C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
+ (C:\Users\Zvijer\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
@@ -513,9 +511,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[1
-Non-PDF special ignored!{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/p
-dftex.map}
+[1{C:/Users/Zvijer/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Z
+vijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
@@ -529,15 +526,15 @@ Underfull \hbox (badness 2435) in paragraph at lines 20--20
 <figure_dataset.jpg, id=11, 2055.68pt x 1541.76pt>
 File: figure_dataset.jpg Graphic file (type jpg)
 <use figure_dataset.jpg>
-Package luatex.def Info: figure_dataset.jpg  used on input line 99.
-(luatex.def)             Requested size: 305.9297pt x 229.44257pt.
+Package pdftex.def Info: figure_dataset.jpg  used on input line 99.
+(pdftex.def)             Requested size: 305.9297pt x 229.44257pt.
 
 
 [2]
 
 
 
-[3<./figure_dataset.jpg>] (../benchmark_results/eval/table_main.tex)
+[3 <./figure_dataset.jpg>] (../benchmark_results/eval/table_main.tex)
 
 (../benchmark_results/eval/table_per_error.tex)
 
@@ -546,17 +543,17 @@ Package luatex.def Info: figure_dataset.jpg  used on input line 99.
 pt>
 File: ../benchmark_results/eval/figure_diagnostics.pdf Graphic file (type pdf)
 <use ../benchmark_results/eval/figure_diagnostics.pdf>
-Package luatex.def Info: ../benchmark_results/eval/figure_diagnostics.pdf  used
+Package pdftex.def Info: ../benchmark_results/eval/figure_diagnostics.pdf  used
  on input line 155.
-(luatex.def)             Requested size: 237.6857pt x 161.9016pt.
+(pdftex.def)             Requested size: 237.6857pt x 161.9016pt.
 
 
 (../benchmark_results/eval/table_fps.tex)
 
-[5<../benchmark_results/eval/figure_diagnostics.pdf>]
+[5 <../benchmark_results/eval/figure_diagnostics.pdf>]
 Underfull \hbox (badness 1412) in paragraph at lines 190--191
-[]\T1/ptm/m/it/10 In-dis-crim-i-nate ab-sten-tion or as-ser-tion. \T1/ptm/m/n/1
-0 MiniCPM-V
+[]\T1/ptm/m/it/10 Indiscriminate ab-sten-tion or as-ser-tion. \T1/ptm/m/n/10 Mi
+niCPM-V
  []
 
 
@@ -566,21 +563,22 @@ Underfull \hbox (badness 4492) in paragraph at lines 199--200
 
 
 
-(./paper.bbl
+(paper.bbl
 Underfull \hbox (badness 3907) in paragraph at lines 25--28
-[]\T1/ptm/m/n/8 In-ter-na-tional Pow-er-lift-ing Fed-er-a-tion, ``Tech-ni-cal ru
-les book,
+[]\T1/ptm/m/n/8 International Pow-er-lift-ing Fed-er-a-tion, ``Tech-ni-cal rule
+s book,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 25--28
-\T1/ptm/m/n/8 ver-sion 3,'' $https://www.powerlifting.sport/rules/codes/info/
+\T1/ptm/m/n/8 ver-sion 3,'' $https : / / www . powerlifting . sport / rules / c
+odes / info /
  []
 
 
 Underfull \hbox (badness 2698) in paragraph at lines 77--79
-[]\T1/ptm/m/n/8 Gemma Team, ``Gemma 3 tech-ni-cal re-port,'' \T1/ptm/m/it/8 arXi
-v preprint
+[]\T1/ptm/m/n/8 Gemma Team, ``Gemma 3 tech-ni-cal re-port,'' \T1/ptm/m/it/8 arX
+iv preprint
  []
 
 )
@@ -611,39 +609,30 @@ Pagestretch: 30.99991pt
 FLUSHEND [output]: 607.29987pt
 FLUSHEND [leftcolumn badness]: 5
 FUSHEND [rightcolumn badness]: 47
-[6] (./paper.aux)
+[6] (paper.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
  ***********
-
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-)
-
-Here is how much of LuaTeX's memory you used:
- 5671 strings out of 476291
- 244177,552014 words of node,token memory allocated
- 2640 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 3 disc, 10 glue, 246 kern, 1 penalty, 51 glyph, 121
- attribute, 59 glue_spec, 121 attribute_list, 1 write nodes
-   avail lists: 1:1,2:905,3:793,4:160,5:972,6:119,7:28790,8:63,9:832,10:19,11:19
-26
- 27682 multiletter control sequences out of 65536+600000
- 159 fonts using 11897775 bytes
- 72i,14n,75p,1303b,386s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}<C:/U
-sers/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.p
-fb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
-/cmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/
-utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/
-utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times
-/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times
-/utmri8a.pfb>
-Output written on paper.pdf (6 pages, 712129 bytes).
-
-PDF statistics: 100 PDF objects out of 1000 (max. 8388607)
- 0 named destinations out of 1000 (max. 131072)
- 1 words of extra memory for PDF output out of 10000 (max. 100000000)
+ ) 
+Here is how much of TeX's memory you used:
+ 5538 strings out of 468130
+ 87980 string characters out of 5430149
+ 539762 words of memory out of 5000000
+ 34062 multiletter control sequences out of 15000+600000
+ 747490 words of font info for 168 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 72i,14n,79p,1263b,358s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmsy7.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmsy8.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1/
+urw/times/utmb8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/type1
+/urw/times/utmbi8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/urw/times/utmr8a.pfb><C:/Users/Zvijer/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (6 pages, 858124 bytes).
+PDF statistics:
+ 102 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
