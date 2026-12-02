@@ -1,5 +1,7 @@
 # A Pilot Study of Action Quality Assessment with Vision-Language Models on Powerlifting Video Data
 
+**Repository:** <https://github.com/jtoric/powerlifting-vlm-aqa>
+
 Code and dataset for the MIPRO paper (to appear). We evaluate open-source
 vision-language models (via [Ollama](https://ollama.com), zero-shot, no
 fine-tuning) on technique assessment of the three competition powerlifts —
@@ -72,6 +74,8 @@ blurred clips it re-runs the models instead of reusing those saved answers;
 ## Setup
 
 ```bash
+git clone https://github.com/jtoric/powerlifting-vlm-aqa
+cd powerlifting-vlm-aqa
 pip install -r requirements.txt        # ollama, opencv-python, matplotlib
 # plus: an Ollama server with the models you want, e.g.
 ollama pull qwen3-vl:8b
